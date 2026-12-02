@@ -86,6 +86,14 @@
   #tl label{font-size:12.5px;display:flex;gap:5px;align-items:center;white-space:nowrap;color:var(--muted)}
   #tlPlay{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:50%;width:32px;height:32px;font-size:13px}
   #tlCount{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  /* time buttons replace the slider */
+  #tl{flex-wrap:wrap;border-radius:16px!important;row-gap:6px;padding:8px 10px!important}
+  #tlPlay,#tlTime,#tlRange,#tl label{display:none!important}
+  #tlBtns{order:-1;flex:1 1 100%;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+  #tlBtns button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+  #tlBtns button small{color:var(--muted);font-weight:400;margin-left:3px}
+  #tlBtns button.on{background:linear-gradient(180deg,#e7c25a,#b98a1f);color:#2a1a05;border-color:var(--gold2)}
+  #tlBtns button.on small{color:#4a3208}
   #mfSel{background:#2a2016;color:#fff;border:1px solid var(--gold);border-radius:8px;font-family:inherit;font-size:13px;padding:4px 6px;max-width:220px}
   @media (max-width:760px){ #mfSel{max-width:none;flex:1 1 100%;font-size:15px;padding:6px} }
   @media (max-width:760px){ #tl{bottom:14px;left:10px;right:166px;transform:none;width:auto;border-radius:14px;flex-wrap:wrap;gap:6px;padding:6px 10px} #tlCount{display:none} #pinBadge{top:auto;bottom:180px} }
@@ -351,6 +359,7 @@
   <button id="tlPlay" title="เล่น/หยุด">▶</button>
   <span id="tlTime">--:--</span>
   <input type="range" id="tlRange" min="0" max="1" step="1" value="0">
+  <div id="tlBtns"></div>
   <span id="tlCount"></span>
   <select id="mfSel" title="กรองภารกิจ"><option value="">📌 ทุกภารกิจ</option></select>
   <label><input type="checkbox" id="tlAll" checked> ทุกช่วงเวลา</label>
@@ -1431,7 +1440,7 @@ function setupTimeline() {
   if (ms.tMax <= ms.tMin) ms.tMax = ms.tMin + 60;
   const r = $('#tlRange'); r.min = ms.tMin; r.max = ms.tMax;
   if (ms.time < ms.tMin || ms.time > ms.tMax) ms.time = ms.tMin;
-  r.value = ms.time; $('#tl').classList.toggle('show', layers.mission); updateTimeUI();
+  r.value = ms.time; $('#tl').classList.toggle('show', layers.mission); buildTimeBtns(); updateTimeUI();
 }
 function updateTimeUI() {
   $('#tlTime').textContent = ms.all ? 'ทั้งหมด' : fmt(ms.time);
@@ -1441,10 +1450,28 @@ function updateTimeUI() {
   $('#tlCount').textContent = `${n} คน` + (ms.all ? '' : ` · ${ms.pins.filter(p => okPin.has(p.id) && pinCount(p) > 0).length} จุด`);
 }
 $('#tlRange').addEventListener('input', e => { ms.time = +e.target.value; if (ms.all) { ms.all = false; $('#tlAll').checked = false; } updateTimeUI(); refreshPins(); });
+function buildTimeBtns() {
+  const okPin = new Set(ms.pins.filter(p => !ms.f || pinMis(p) === ms.f).map(p => p.id));
+  const L = ms.staff.filter(x => x.start != null && (!ms.f || okPin.has(x.pin)));
+  const ts = [...new Set(L.map(x => x.start))].sort((a, b) => a - b);
+  if (!ms.all && !ts.includes(ms.time)) { ms.all = true; $('#tlAll').checked = true; }
+  const cnt = t => new Set(L.filter(x => activeAt(x, t)).map(x => x.name)).size;
+  const box = $('#tlBtns');
+  box.innerHTML = `<button data-t="all" class="${ms.all ? 'on' : ''}">ทั้งวัน</button>` + ts.map(t => `<button data-t="${t}" class="${!ms.all && ms.time === t ? 'on' : ''}" title="เริ่ม/เปลี่ยนภารกิจเวลา ${fmt(t)} น.">${fmt(t)}<small>${cnt(t)} คน</small></button>`).join('');
+  const on = box.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+$('#tlBtns').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); e.currentTarget.scrollLeft += e.deltaY; } }, { passive: false });
+$('#tlBtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t === 'all') { ms.all = true; } else { ms.all = false; ms.time = +b.dataset.t; }
+  $('#tlAll').checked = ms.all; $('#tlRange').value = ms.time;
+  for (const x of $('#tlBtns').children) x.classList.toggle('on', x === b);
+  updateTimeUI(); refreshPins();
+});
 $('#mfSel').addEventListener('change', e => {
   ms.f = e.target.value || null; if (me) closeMe();
   if (pinInfo && !fOk(pinInfo)) closeInfo();
-  refreshPins(); updateTimeUI();
+  buildTimeBtns(); refreshPins(); updateTimeUI();
   const pts = ms.pins.filter(p => ms.f && pinMis(p) === ms.f);
   if (pts.length && mode === 'map') { const xs = pts.map(p => p.x), zs = pts.map(p => p.z); focusMap((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2, clamp(Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) * 1.6 + 40, 45, 130)); }
   if (pts.length === 1) openPinInfo(pts[0]);
