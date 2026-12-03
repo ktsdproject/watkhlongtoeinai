@@ -52,6 +52,9 @@
   #penToggle{width:100%;margin-bottom:10px}
   #penBadge{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:8;display:none;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:999px;font-size:14px;font-weight:600}
   #penBadge.show{display:flex}
+  #laser{position:fixed;inset:0;z-index:4;pointer-events:none;touch-action:none}
+  body.laser #laser{pointer-events:auto;cursor:crosshair}
+  #bPen.on{background:#c62828;border-color:#ff8a80}
   #penBadge .dot{width:14px;height:14px;border-radius:50%}
   body.pen #app canvas{cursor:crosshair!important}
   @media (max-width:760px){ #penBadge{top:auto;bottom:180px} }
@@ -266,12 +269,12 @@
   <div id="tools">
     <button class="tbtn" id="bPlaces" title="สถานที่">📍<span class="t"> สถานที่</span></button>
     <button class="tbtn" id="bLayers" title="เลเยอร์">🗂️<span class="t"> เลเยอร์</span></button>
-    <button class="tbtn" id="bPen" title="ปากกา">🖊️<span class="t"> ปากกา</span></button>
+    <button class="tbtn" id="bPen" title="เลเซอร์ชี้จุด">🔴<span class="t"> เลเซอร์</span></button>
     <button class="tbtn" id="bMission" title="ภารกิจ">📌<span class="t"> ภารกิจ</span></button>
     <button class="tbtn" id="bHelp">❔</button>
   </div>
   <div id="dPlaces" class="drop panel"><h3>ไปยังสถานที่</h3><div id="placeList"></div></div>
-  <div id="dPen" class="drop panel">
+  <div id="dPen" class="drop panel" style="display:none!important">
     <h3>ปากกาเมจิก (ขีดเขียนบนพื้นแผนที่)</h3>
     <button class="abtn" id="penToggle">✏️ เริ่มขีดเขียน</button>
     <div style="font-size:12.5px;color:var(--muted)">สี</div>
@@ -286,7 +289,8 @@
     <div style="font-size:12px;color:var(--muted);line-height:1.45">เส้นที่ขีดจะติดอยู่บนพื้นและหมุนตามแผนที่ · ขณะเปิดปากกา จะหมุน/ซูมแผนที่ไม่ได้ ให้กดปิดปากกาก่อน</div>
   </div>
   <div id="dMission" class="drop panel">
-    <h3>จุดภารกิจ & เจ้าหน้าที่</h3>
+    <h3>จุดภารกิจ</h3>
+    <div style="display:none">
     <button class="abtn" id="placeToggle" style="width:100%">📌 เริ่มปักหมุด</button>
     <div class="small" style="margin-top:6px">เปิดโหมดปักหมุดแล้วคลิกพื้นเพื่อวางหมุด · ลากหมุดเพื่อย้ายตำแหน่ง · ตั้งรหัสจุดให้ตรงกับไฟล์รายชื่อ</div>
     <div id="pinEdit" style="display:none;margin-top:10px">
@@ -294,8 +298,10 @@
       <div class="row"><label>ชื่อจุด</label><input type="text" id="pinName" maxlength="60" placeholder="เช่น จุดคัดกรองทางเข้า"></div>
       <div class="row"><button class="psz" id="pinDel">🗑️ ลบหมุดนี้</button><button class="psz" id="pinDone">✔ เสร็จ</button></div>
     </div>
-    <h4>หมุดทั้งหมด (<span id="pinCount">0</span>)</h4>
+    </div>
+    <div class="small" style="margin-bottom:6px">กดเพื่อไปยังจุดและดูรายชื่อ · <span id="pinCount">0</span> จุด</div>
     <div id="pinList"></div>
+    <div style="display:none">
     <h4>นำเข้ารายชื่อเจ้าหน้าที่</h4>
     <div class="small">คัดลอกตารางจาก Excel (รวมแถวหัวตาราง) แล้ววางในช่องนี้ · คอลัมน์: รหัสจุด, ภารกิจ, ชื่อ, นามสกุล, เวลาเริ่ม, เวลาสิ้นสุด · นามสกุลจะถูกปิดบางตัวอัตโนมัติ เช่น ราชโส → ร**โส</div>
     <textarea id="staffPaste" placeholder="รหัสจุด&#9;ภารกิจ&#9;ชื่อ&#9;นามสกุล&#9;เวลาเริ่ม&#9;เวลาสิ้นสุด&#10;P01&#9;คัดกรองทางเข้า&#9;ยุทธศาสตร์&#9;ราชโส&#9;13:00&#9;15:30"></textarea>
@@ -315,12 +321,13 @@
       <input type="file" id="msFile" accept=".json,.csv,.txt" style="display:none">
     </div>
     <div class="small">ข้อมูลบันทึกไว้ในเบราว์เซอร์นี้อัตโนมัติ · กด "ส่งออก" แล้วส่งไฟล์ให้ผู้จัดทำเพื่อฝังลงในแผนที่</div>
+    </div>
   </div>
   <div id="dLayers" class="drop panel">
     <h3>แสดงบนแผนที่</h3>
     <label><input type="checkbox" id="lyLabels" checked> ป้ายชื่อสถานที่</label>
-    <label><input type="checkbox" id="lyCar" checked> <span class="sw" style="background:#f4d03f"></span> เส้นทางรถรับ–ส่ง</label>
-    <label><input type="checkbox" id="lyWalk" checked> <span class="sw" style="background:#2ecc71"></span> เส้นทางเดิน (~70 ม.)</label>
+    <label><input type="checkbox" id="lyCar" checked> <span class="sw" style="background:#f4d03f"></span> เส้นทางประชาชนเดินเข้าถวายดอกไม้จันทน์</label>
+    <label><input type="checkbox" id="lyWalk" checked> <span class="sw" style="background:#2ecc71"></span> เส้นทางเจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บหลังถวาย (~70 ม.)</label>
     <label><input type="checkbox" id="lyTrees" checked> 🌳 ต้นไม้</label>
     <label><input type="checkbox" id="lyMission" checked> 📌 จุดภารกิจ</label>
     <label><input type="checkbox" id="lyWp" checked> ⚪ จุดวาร์ป (Waypoints)</label>
@@ -364,7 +371,7 @@
   <select id="mfSel" title="กรองภารกิจ"><option value="">📌 ทุกภารกิจ</option></select>
   <label><input type="checkbox" id="tlAll" checked> ทุกช่วงเวลา</label>
 </div>
-<div id="penBadge" class="panel"><span class="dot" id="penDot"></span>โหมดปากกา — ลากเพื่อขีดเขียน<button class="abtn" id="penOff" style="padding:5px 11px">ปิดปากกา</button></div>
+<div id="penBadge" class="panel"><span class="dot" id="penDot"></span>โหมดเลเซอร์ — ลากเพื่อชี้ (เส้นจางหายเอง)<button class="abtn" id="penOff" style="padding:5px 11px">ปิดเลเซอร์</button></div>
 
 <div id="joy"><div id="knob"></div>
   <span class="ar" style="left:57px;top:6px">▲</span><span class="ar" style="left:57px;bottom:6px">▼</span>
@@ -387,11 +394,11 @@
       <li>ลากเมาส์ (หรือลากนิ้วบนจอ) เพื่อหันมองรอบตัว</li>
       <li>คลิกจุดวงกลมบนพื้น หรือคลิกพื้นที่ต้องการ เพื่อวาร์ปไปยังจุดนั้น</li>
       <li>บนมือถือ ใช้จอยสติ๊กมุมซ้ายล่างเพื่อเดิน · แตะมินิแมพเพื่อวาร์ป</li>
-      <li>ปุ่ม 🖊️ ปากกา: เลือกสีและขนาด แล้วลากบนแผนที่เพื่อขีดเขียน (ย้อนกลับ / ล้าง / บันทึกภาพได้)</li>
-      <li>ปุ่ม 📌 ภารกิจ: ปักหมุดจุดภารกิจ วางรายชื่อเจ้าหน้าที่จาก Excel แล้วใช้แถบเวลาด้านล่างดูว่าแต่ละช่วงเวลามีใครประจำจุดไหน</li>
+      <li>ปุ่ม 🔴 เลเซอร์: กดเปิด แล้วลากบนจอเพื่อชี้จุด เส้นจะจางหายเอง (กดอีกครั้งหรือ Esc เพื่อปิด)</li>
+      <li>ปุ่ม 📌 ภารกิจ: รายการจุดภารกิจ กดเพื่อไปยังจุดและดูรายชื่อเจ้าหน้าที่ · ตัวกรองภารกิจและปุ่มเวลาอยู่ที่แถบด้านล่าง</li>
       <li>กด <kbd>M</kbd> เพื่อสลับโหมด · <kbd>Esc</kbd> ปิดหน้าต่างข้อมูล</li>
     </ul>
-    <div class="note">หมายเหตุ: โมเดลจำลองจากภาพผังทางอากาศและภาพถ่ายที่แนบมา ตำแหน่งและขนาดอาคารเป็นค่าประมาณ (มาตราส่วนโดยประมาณ 1 ช่องกริดพื้น ≈ 4 เมตร) ทิศเหนืออ้างอิงด้านบนของภาพผัง · เส้นสีเหลือง = เส้นทางรถวนมาส่งหน้าศาลาแก้ว, เส้นสีเขียว = เส้นทางเดินไปจุดเก็บดอกไม้จันทน์หลังถวาย, หุ่นสีแดง = จุดเจ้าหน้าที่ตามผัง · หมุดสี = จุดภารกิจตามแผนฉบับปรับปรุง (ชื่อแสดงเฉพาะชื่อจริงและนามสกุลแบบปิดบางตัว)</div>
+    <div class="note">หมายเหตุ: โมเดลจำลองจากภาพผังทางอากาศและภาพถ่ายที่แนบมา ตำแหน่งและขนาดอาคารเป็นค่าประมาณ (มาตราส่วนโดยประมาณ 1 ช่องกริดพื้น ≈ 4 เมตร) ทิศเหนืออ้างอิงด้านบนของภาพผัง · เส้นสีเหลือง = เส้นทางประชาชนเดินเข้าถวายดอกไม้จันทน์, เส้นสีเขียว = เส้นทางเจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บหลังถวาย · หมุดสี = จุดภารกิจตามแผนฉบับปรับปรุง (ชื่อแสดงเฉพาะชื่อจริงและนามสกุลแบบปิดบางตัว)</div>
     <div style="margin-top:14px;text-align:right"><button class="abtn" id="helpOk">เริ่มสำรวจ</button></div>
   </div>
 </div>
@@ -629,14 +636,14 @@ const pickables = [];
 
 const POIS = [
   { id: 'vip', name: 'ศาลาแก้ว (จุดรับรองบุคคลสำคัญ)', type: 'อาคารรับรอง', color: '#e9974e', go: [360, 422], face: [367, 300],
-    desc: 'อาคารรับรองข้าราชการผู้ใหญ่ ผนังกระจกกรอบสีส้ม ฐานสีฟ้า หลังคาจั่วซ้อนชั้นสีแดง มีมุขยื่นด้านหน้าสำหรับรถจอดเทียบส่ง',
-    notes: ['มีเจ้าหน้าที่ประจำรอบอาคาร 4 จุด', 'รถวนตามเส้นทางสีเหลืองเข้ามาส่งหน้าอาคาร', 'เป็นจุดเริ่มต้นเส้นทางเดินสีเขียวไปจุดเก็บดอกไม้จันทน์หลังถวาย'] },
+    desc: 'อาคารรับรองข้าราชการผู้ใหญ่ ผนังกระจกกรอบสีส้ม ฐานสีฟ้า หลังคาจั่วซ้อนชั้นสีแดง มีมุขยื่นด้านหน้า',
+    notes: ['มีเจ้าหน้าที่ประจำรอบอาคาร 4 จุด', 'ประชาชนเดินตามเส้นสีเหลืองผ่านหน้าอาคารเข้าจุดถวายดอกไม้จันทน์', 'เป็นจุดเริ่มต้นเส้นสีเขียวที่เจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บหลังถวาย'] },
   { id: 'garden', name: 'จุดถวายดอกไม้จันทน์', type: 'จุดพิธี', color: '#5c8a3a', go: [232, 345], face: [178, 290],
-    desc: 'จุดถวายดอกไม้จันทน์ บริเวณสวนหย่อมกลางวงเวียนหน้าศาลาแก้ว มีซุ้มพระบรมฉายาลักษณ์และเสาธง รถวนรอบวงเวียนเพื่อจอดส่ง',
-    notes: ['เจ้าหน้าที่ประจำ 1 จุดบริเวณวงเวียน', 'รถวนรอบแล้วออกสู่ถนนภายในด้านทิศตะวันตก (เส้นสีเหลือง)'] },
+    desc: 'จุดถวายดอกไม้จันทน์ บริเวณสวนหย่อมกลางวงเวียนหน้าศาลาแก้ว มีซุ้มพระบรมฉายาลักษณ์และเสาธง ประชาชนเดินตามเส้นสีเหลืองเข้ามาถวาย',
+    notes: ['เจ้าหน้าที่ประจำ 1 จุดบริเวณวงเวียน', 'ประชาชนถวายแล้วเดินออกตามเส้นสีเหลือง'] },
   { id: 'monk', name: 'ศาลาปิ่นแก้ว', type: 'อาคารรับรอง', color: '#d9b07a', go: [257, 470], face: [162, 600],
     desc: 'อาคารยาวแนวเหนือ–ใต้ ทางทิศตะวันตกของเมรุ ใช้เป็นที่รับรองพระสงฆ์',
-    notes: ['เจ้าหน้าที่ประจำแถวหน้าอาคาร 4 จุด', 'เส้นทางเดินสีเขียวผ่านทางเดินระหว่างอาคารนี้กับเมรุ'] },
+    notes: ['เจ้าหน้าที่ประจำแถวหน้าอาคาร 4 จุด', 'เส้นสีเขียว (เจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บ) ผ่านทางเดินระหว่างอาคารนี้กับเมรุ'] },
   { id: 'meru', name: 'เมรุ', type: 'สถานที่ประกอบพิธี', color: '#efe4c8', go: [360, 838], face: [365, 470],
     desc: 'เมรุทรงปราสาทยอดปรางค์สีขาว–ทอง พร้อมปล่องควันคู่ ด้านหน้า (ทิศใต้) เป็นศาลาโถงหลังคาจั่วซ้อนชั้นสำหรับประกอบพิธี',
     notes: ['ตั้งอยู่กึ่งกลางผังวัด', 'ทางเดินรอบอาคารเชื่อมไปยังจุดเก็บดอกไม้จันทน์หลังถวาย'] },
@@ -644,19 +651,19 @@ const POIS = [
     desc: 'อาคารโถงขนาดใหญ่ทางทิศตะวันออก ด้านข้างเปิดโล่ง สำหรับประชาชนนั่งพักคอยก่อนเข้าร่วมพิธี',
     notes: ['เดินเข้าไปภายในอาคารได้ในโหมดเดินสำรวจ', 'อยู่ติดกับจุดเก็บดอกไม้จันทน์และห้องน้ำ'] },
   { id: 'flower', name: 'จุดเก็บดอกไม้จันทน์หลังถวาย', type: 'จุดบริการ', color: '#e74c3c', go: [450, 640], face: [492, 705],
-    desc: 'โต๊ะรับ/เก็บดอกไม้จันทน์หลังถวาย อยู่ปลายเส้นทางเดินสีเขียว ห่างจากหน้าศาลาแก้วประมาณ 70 เมตร (ตามผัง)',
+    desc: 'โต๊ะรับ/เก็บดอกไม้จันทน์หลังถวาย อยู่ปลายเส้นสีเขียวที่เจ้าหน้าที่เชิญดอกไม้จันทน์มาเก็บ ห่างจากหน้าศาลาแก้วประมาณ 70 เมตร (ตามผัง)',
     notes: ['เจ้าหน้าที่ประจำ 4 คน', 'ใกล้ห้องน้ำและศาลาคล้ายอินทร์ (จุดประชาชนพักคอย)'] },
   { id: 'wc', name: 'ห้องน้ำ', type: 'สิ่งอำนวยความสะดวก', color: '#8fa4b5', go: [552, 878], face: [552, 820],
     desc: 'ห้องน้ำบริการ อยู่ทางทิศใต้ของศาลาคล้ายอินทร์ (จุดประชาชนพักคอย)', notes: ['เดินจากจุดเก็บดอกไม้จันทน์หลังถวายไปทางทิศใต้ประมาณ 15 เมตร'] },
   { id: 'n1', name: 'ศาลาชูเกตุ (จุดจัดเตรียมดอกไม้จันทน์ก่อนถวาย)', type: 'จุดบริการ', color: '#e0a04a', go: [375, 222], face: [375, 100],
-    desc: 'ศาลาแถวทิศเหนือหลังแรก (ฝั่งตะวันตก) ใช้เป็นจุดจัดเตรียมดอกไม้จันทน์ก่อนนำไปถวาย หลังคาจั่วซ้อนชั้นโทนส้ม–เหลือง', notes: ['อยู่ติดเส้นทางรถสีเหลืองด้านทิศเหนือ', 'หลังถวายแล้ว ดอกไม้จันทน์ไปเก็บที่จุดเก็บดอกไม้จันทน์หลังถวาย (ข้างเมรุ)'] },
+    desc: 'ศาลาแถวทิศเหนือหลังแรก (ฝั่งตะวันตก) ใช้เป็นจุดจัดเตรียมดอกไม้จันทน์ก่อนนำไปถวาย หลังคาจั่วซ้อนชั้นโทนส้ม–เหลือง', notes: ['อยู่ติดเส้นสีเหลือง (ทางประชาชนเดินเข้าถวาย) ด้านทิศเหนือ', 'หลังถวายแล้ว ดอกไม้จันทน์ไปเก็บที่จุดเก็บดอกไม้จันทน์หลังถวาย (ข้างเมรุ)'] },
   { id: 'n2', name: 'ศาลาทิศเหนือ หลังที่ 2', type: 'ศาลา', color: '#e6b04f', go: [543, 222], face: [543, 100],
     desc: 'อาคารศาลาแถวทิศเหนือของวัด อยู่ติดกับหลังที่ 1', notes: ['ชื่ออาคารไม่ได้ระบุไว้ในผัง'] },
   { id: 'n3', name: 'ศาลาทิศเหนือ หลังที่ 3', type: 'ศาลา', color: '#d0603a', go: [713, 255], face: [713, 100],
     desc: 'อาคารศาลาหลังคาสีแดงทางมุมตะวันออกเฉียงเหนือของวัด', notes: ['ชื่ออาคารไม่ได้ระบุไว้ในผัง'] },
   { id: 'gate', name: 'ซุ้มประตูวัดคลองเตยใน', type: 'ทางเข้า', color: '#a3a8ab', go: [65, 22], face: [65, -27],
     desc: 'ซุ้มประตูทางเข้าวัด ลวดลายปูนปั้นแบบไทยโทนสีเทา พร้อมป้ายชื่อ "วัดคลองเตยใน" พื้นแดงอักษรทอง',
-    notes: ['อยู่ปลายถนนภายในด้านทิศเหนือ', 'รถเข้าทางซุ้มประตูแล้ววนไปส่งหน้าศาลาแก้ว (เส้นสีเหลือง)'] },
+    notes: ['อยู่ปลายถนนภายในด้านทิศเหนือ', 'ประชาชนเดินเข้าทางซุ้มประตูตามเส้นสีเหลืองไปจุดถวายดอกไม้จันทน์'] },
 ];
 const POI = Object.fromEntries(POIS.map(p => [p.id, p]));
 
@@ -847,8 +854,10 @@ function makeHall(o) {
     c.fillStyle = '#1f5fbf'; c.beginPath(); c.ellipse(w / 2, 130, 27, 39, 0, 0, Math.PI * 2); c.fill();
   });
   const fr = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.8), new THREE.MeshStandardMaterial({ map: frameTex, side: THREE.DoubleSide, roughness: .5 }));
-  fr.position.set(0, 2.5, .2); g.add(fr, box(2.1, .6, .6, M(0xffffff), 0, .7, .2));
-  for (const x of [-2.4, -1.6, 1.6, 2.4]) { g.add(box(.06, 4.2, .06, M(0xeeeeee), x, 2.1, -.6)); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.9, .6), new THREE.MeshStandardMaterial({ color: x < 0 ? 0xf1c40f : 0xf1c40f, side: THREE.DoubleSide })); fl.position.set(x + .45, 3.9, -.6); g.add(fl); }
+  // หมุนซุ้มพระบรมฉายาลักษณ์ 45° ให้หันไปทางเมรุ
+  const sh = new THREE.Group(); sh.rotation.y = Math.PI / 4; g.add(sh);
+  fr.position.set(0, 2.5, .2); sh.add(fr, box(2.1, .6, .6, M(0xffffff), 0, .7, .2));
+  for (const x of [-2.4, -1.6, 1.6, 2.4]) { sh.add(box(.06, 4.2, .06, M(0xeeeeee), x, 2.1, -.6)); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.9, .6), new THREE.MeshStandardMaterial({ color: x < 0 ? 0xf1c40f : 0xf1c40f, side: THREE.DoubleSide })); fl.position.set(x + .45, 3.9, -.6); sh.add(fl); }
   addCollider(cx, cz, 8.6, 6.4);
   registerPOI('garden', shadowed(g), [{ cx, cz, w: 9, d: 6.8, ellipse: true }]);
   // red–white bollards
@@ -1056,7 +1065,7 @@ for (const p of POIS) {
   p.center = c; p.topY = b.max.y;
   if (!NO_LABEL.includes(p.id)) makeLabel(p.name, new THREE.Vector3(c.x, b.max.y + (p.id === 'meru' ? .5 : 1.2), c.z), p.id);
 }
-makeLabel('ทางเดิน ~70 เมตร', new THREE.Vector3(WX(350), 1.6, WZ(780)), null, '#2ecc71').isRoute = 'walk';
+makeLabel('ทางเชิญดอกไม้จันทน์ไปเก็บ ~70 ม.', new THREE.Vector3(WX(350), 1.6, WZ(780)), null, '#2ecc71').isRoute = 'walk';
 function measureLabels() { for (const L of labels) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; } }
 
 /* =========================================================
@@ -1519,7 +1528,7 @@ function updatePinLabels() {
 /* ---- load saved ---- */
 {
   let d = null; try { d = JSON.parse(localStorage.getItem(MS_KEY) || 'null'); } catch (e) { }
-  if (!d || (!d.pins?.length && !d.staff?.length) || (EMBEDDED_MISSIONS && d.rev !== EMBEDDED_MISSIONS.rev)) d = EMBEDDED_MISSIONS;
+  if (EMBEDDED_MISSIONS) d = EMBEDDED_MISSIONS; // fixed plan: always use embedded data
   if (d) loadMS(d); else renderPinList();
 }
 
@@ -1592,7 +1601,7 @@ function applyMe() {
     const dense = [];
     for (let i = 0; i < mePts.length - 1; i++) { const a = mePts[i], b = mePts[i + 1], d = a.distanceTo(b), k = Math.max(1, Math.ceil(d / .5)); for (let j = 0; j < k; j++) dense.push(a.clone().lerp(b, j / k)); }
     dense.push(mePts[mePts.length - 1]);
-    mePath = new THREE.Mesh(strokeGeo(dense, .7), new THREE.MeshBasicMaterial({ color: 0xffca28, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    mePath = new THREE.Mesh(strokeGeo(dense, .7), new THREE.MeshBasicMaterial({ color: 0x40c4ff, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
     mePath.position.y = .16; mePath.renderOrder = 6; pinGroup.add(mePath);
   }
 }
@@ -1618,7 +1627,7 @@ function renderMe() {
     html += `<li class="slot${cls}" data-i="${all.indexOf(x)}" style="border-left-color:${taskColor(x.task)}"><div class="tm">${fmt(x.start)}<br><small>ถึง ${fmt(x.end)}</small></div><div><div class="tk">${i + 1}. ${esc(x.task)}</div>${x.what ? `<div class="wh">${esc(x.what)}</div>` : ''}<div class="pl">📍 ${esc(x.place || (x.pin ? '' : 'ไม่ประจำจุด'))}</div></div></li>`;
     prevEnd = Math.max(prevEnd ?? 0, x.end);
   });
-  html += `</ol><div class="meHint">แตะแต่ละช่วงเพื่อดูจุดบนแผนที่ · เส้นสีเหลือง = ลำดับการเดินระหว่างจุด</div>`;
+  html += `</ol><div class="meHint">แตะแต่ละช่วงเพื่อดูจุดบนแผนที่ · เส้นสีฟ้า = ลำดับการเดินระหว่างจุด</div>`;
   $('#meBody').innerHTML = html;
 }
 $('#meBody').addEventListener('click', e => {
@@ -1764,7 +1773,7 @@ function highlight(id) {
   if (id && poiGroups[id]) poiGroups[id].traverse(m => { if (m.isMesh && m.material.emissive) { m.userData.em = m.material; m.material = m.material.clone(); m.material.emissive = new THREE.Color(0x553300); m.material.emissiveIntensity = .55; } });
 }
 
-const drops = { bPlaces: 'dPlaces', bLayers: 'dLayers', bPen: 'dPen', bMission: 'dMission' };
+const drops = { bPlaces: 'dPlaces', bLayers: 'dLayers', bMission: 'dMission' };
 function closeDrops() { for (const [b, d] of Object.entries(drops)) { $('#' + d).classList.remove('show'); $('#' + b).classList.remove('on'); } }
 for (const [b, d] of Object.entries(drops)) $('#' + b).onclick = e => { e.stopPropagation(); const open = !$('#' + d).classList.contains('show'); closeDrops(); if (open) { $('#' + d).classList.add('show'); $('#' + b).classList.add('on'); } };
 $('#placeList').innerHTML = POIS.map(p => `<button class="place" data-id="${p.id}">${p.name}<small>${p.type}</small></button>`).join('');
@@ -2014,6 +2023,54 @@ requestAnimationFrame(t => { last = t; loop(t); });
 window.__sceneReady = true;
 setTimeout(() => $('#loading').classList.add('done'), 300);
 window.__debug = { ms, importStaff, maskSurname, addPin, setPlacing, setMode, player, POI, warpTo, goToPOI, camera, controls, colliders, blocked };
+
+/* ===== laser pointer (screen overlay, on top of the map) ===== */
+const lz = { on: false, down: false, pts: [], hover: null };
+const lc = document.createElement('canvas'); lc.id = 'laser'; document.body.appendChild(lc);
+const lctx = lc.getContext('2d');
+function lzSize() { const r = devicePixelRatio || 1; lc.width = innerWidth * r; lc.height = innerHeight * r; lctx.setTransform(r, 0, 0, r, 0, 0); }
+lzSize(); addEventListener('resize', lzSize);
+function setLaser(on) {
+  lz.on = on; lz.down = false; lz.hover = null; if (!on) lz.pts.length = 0;
+  document.body.classList.toggle('laser', on); $('#bPen').classList.toggle('on', on);
+  $('#penBadge').classList.toggle('show', on);
+  if (mode === 'map' && !trans) controls.enabled = !on;
+}
+$('#bPen').onclick = e => { e.stopPropagation(); closeDrops(); setLaser(!lz.on); };
+$('#penOff').onclick = () => setLaser(false);
+$('#penDot').style.background = '#ff1744';
+addEventListener('keydown', e => { if (e.key === 'Escape' && lz.on) setLaser(false); });
+lc.addEventListener('pointerdown', e => { lz.down = true; lc.setPointerCapture(e.pointerId); lz.pts.push({ x: e.clientX, y: e.clientY, t: performance.now(), brk: true }); });
+lc.addEventListener('pointermove', e => {
+  lz.hover = { x: e.clientX, y: e.clientY, t: performance.now() };
+  if (lz.down) lz.pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+});
+const lzUp = () => { lz.down = false; };
+lc.addEventListener('pointerup', lzUp); lc.addEventListener('pointercancel', lzUp);
+lc.addEventListener('pointerleave', () => { if (!lz.down) lz.hover = null; });
+const LZ_LIFE = 1600;
+(function lzLoop() {
+  requestAnimationFrame(lzLoop);
+  const now = performance.now();
+  if (!lz.pts.length && !lz.hover) { if (lz.dirty) { lctx.clearRect(0, 0, innerWidth, innerHeight); lz.dirty = false; } return; }
+  lz.dirty = true; lctx.clearRect(0, 0, innerWidth, innerHeight);
+  while (lz.pts.length && now - lz.pts[0].t > LZ_LIFE) { lz.pts.shift(); if (lz.pts.length) lz.pts[0].brk = true; }
+  lctx.lineCap = 'round'; lctx.lineJoin = 'round';
+  for (let i = 1; i < lz.pts.length; i++) {
+    const a = lz.pts[i - 1], b = lz.pts[i]; if (b.brk) continue;
+    const al = Math.max(0, 1 - (now - b.t) / LZ_LIFE);
+    lctx.strokeStyle = `rgba(255,23,68,${al * .55})`; lctx.lineWidth = 11; lctx.shadowColor = '#ff1744'; lctx.shadowBlur = 16;
+    lctx.beginPath(); lctx.moveTo(a.x, a.y); lctx.lineTo(b.x, b.y); lctx.stroke();
+    lctx.shadowBlur = 0; lctx.strokeStyle = `rgba(255,235,238,${al})`; lctx.lineWidth = 3.5;
+    lctx.beginPath(); lctx.moveTo(a.x, a.y); lctx.lineTo(b.x, b.y); lctx.stroke();
+  }
+  const h = lz.down && lz.pts.length ? lz.pts[lz.pts.length - 1] : lz.hover;
+  if (h) {
+    lctx.shadowColor = '#ff1744'; lctx.shadowBlur = 22; lctx.fillStyle = '#ff1744';
+    lctx.beginPath(); lctx.arc(h.x, h.y, 8, 0, Math.PI * 2); lctx.fill();
+    lctx.shadowBlur = 0; lctx.fillStyle = '#fff'; lctx.beginPath(); lctx.arc(h.x, h.y, 3, 0, Math.PI * 2); lctx.fill();
+  }
+})();
 </script>
 </body>
 </html>
