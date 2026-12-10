@@ -1619,7 +1619,7 @@ function renderMe() {
     (it.length ? `<ol class="slots">` : '<ol class="slots">');
   let prevEnd = null;
   it.forEach((x, i) => {
-    if (prevEnd != null && x.start - prevEnd >= 20) html += `<li class="gap">☕ ${day.length ? 'กลับไปทำงานประจำ' : 'พัก'} ${fmt(prevEnd)}–${fmt(x.start)} น.</li>`;
+    if (!day.length && prevEnd != null && x.start - prevEnd >= 20) html += `<li class="gap">☕ พัก ${fmt(prevEnd)}–${fmt(x.start)} น.</li>`;
     const cls = t == null ? '' : (x.start <= t && t < x.end ? ' now' : (x.end <= t ? ' past' : ''));
     html += `<li class="slot${cls}" data-i="${all.indexOf(x)}" style="border-left-color:${taskColor(x.task)}"><div class="tm">${fmt(x.start)}<br><small>ถึง ${fmt(x.end)}</small></div><div><div class="tk">${i + 1}. ${esc(x.task)}</div>${x.what ? `<div class="wh">${hlH(x.what)}</div>` : ''}<div class="pl">📍 ${esc(x.place || (x.pin ? '' : 'ไม่ประจำจุด'))}</div></div></li>`;
     prevEnd = Math.max(prevEnd ?? 0, x.end);
