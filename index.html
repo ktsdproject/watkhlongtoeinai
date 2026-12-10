@@ -264,14 +264,14 @@
 <div id="toolbar">
   <div id="modes" class="panel">
     <button id="bMap" class="on">🗺️<span class="t"> แผนที่มุมสูง</span><span class="m"> แผนที่</span></button>
-    <button id="bWalk">🚶<span class="t"> เดินสำรวจ</span><span class="m"> เดิน</span></button>
+    <a id="bWalk" href="mission-info.html" title="ข้อมูลประกอบ: รายละเอียดภารกิจและรายชื่อ" style="text-decoration:none;border:0;background:transparent;color:var(--txt);padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600;display:flex;gap:7px;align-items:center;white-space:nowrap">📋<span class="t"> ข้อมูลประกอบ</span><span class="m"> ข้อมูล</span></a>
   </div>
   <div id="tools">
     <button class="tbtn" id="bPlaces" title="สถานที่">📍<span class="t"> สถานที่</span></button>
     <button class="tbtn" id="bLayers" title="เลเยอร์">🗂️<span class="t"> เลเยอร์</span></button>
     <button class="tbtn" id="bPen" title="เลเซอร์ชี้จุด">🔴<span class="t"> เลเซอร์</span></button>
     <button class="tbtn" id="bMission" title="ภารกิจ">📌<span class="t"> ภารกิจ</span></button>
-    <a class="tbtn" id="bDoc" href="mission-info.html" title="ข้อมูลประกอบ: รายละเอียดภารกิจและรายชื่อ" style="text-decoration:none;display:inline-flex;align-items:center">📋<span class="t"> ข้อมูลประกอบ</span></a>
+    
     <button class="tbtn" id="bHelp">❔</button>
   </div>
   <div id="dPlaces" class="drop panel"><h3>ไปยังสถานที่</h3><div id="placeList"></div></div>
@@ -331,7 +331,7 @@
     <label><input type="checkbox" id="lyWalk" checked> <span class="sw" style="background:#2ecc71"></span> เส้นทางเจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บหลังถวาย (~70 ม.)</label>
     <label><input type="checkbox" id="lyTrees" checked> 🌳 ต้นไม้</label>
     <label><input type="checkbox" id="lyMission" checked> 📌 จุดภารกิจ</label>
-    <label><input type="checkbox" id="lyWp" checked> ⚪ จุดวาร์ป (Waypoints)</label>
+    <label style="display:none"><input type="checkbox" id="lyWp"> ⚪ จุดวาร์ป (Waypoints)</label>
     <label><input type="checkbox" id="lyShadow" checked> เงาแสงแดด</label>
   </div>
 </div>
@@ -349,7 +349,7 @@
   <p id="infoDesc"></p>
   <ul id="infoNotes"></ul>
   <div class="acts">
-    <button class="abtn" id="infoGo">🚶 เดินไปที่นี่</button>
+    <button class="abtn" id="infoGo" style="display:none">🚶 เดินไปที่นี่</button>
     <button class="abtn ghost" id="infoFocus">🎯 ดูจากมุมสูง</button>
   </div>
 </div>
@@ -387,17 +387,10 @@
       <li>ลากเมาส์ซ้าย (หรือนิ้วเดียว) เพื่อหมุนมุมมองรอบผังวัด</li>
       <li>ล้อเมาส์ / จีบสองนิ้ว เพื่อซูม · คลิกขวาลาก / สองนิ้วลาก เพื่อเลื่อนแผนที่</li>
       <li>คลิกที่อาคารหรือป้ายชื่อ เพื่อดูชื่อและรายละเอียด</li>
-      <li>คลิกจุดวงกลมสีขาวบนพื้น เพื่อลงไปเดินสำรวจที่จุดนั้นทันที</li>
-    </ul>
-    <h3>🚶 โหมดเดินสำรวจ (Street View)</h3>
-    <ul>
-      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> หรือ <kbd>↑</kbd><kbd>↓</kbd> เดิน · <kbd>←</kbd><kbd>→</kbd> / <kbd>Q</kbd><kbd>E</kbd> หมุนตัว · กด <kbd>Shift</kbd> ค้างเพื่อเดินเร็ว</li>
-      <li>ลากเมาส์ (หรือลากนิ้วบนจอ) เพื่อหันมองรอบตัว</li>
-      <li>คลิกจุดวงกลมบนพื้น หรือคลิกพื้นที่ต้องการ เพื่อวาร์ปไปยังจุดนั้น</li>
-      <li>บนมือถือ ใช้จอยสติ๊กมุมซ้ายล่างเพื่อเดิน · แตะมินิแมพเพื่อวาร์ป</li>
+      <li>ปุ่ม 📋 ข้อมูลประกอบ (ข้างปุ่มแผนที่มุมสูง): เปิดรายละเอียดภารกิจและรายชื่อเจ้าหน้าที่ · ในหน้านั้นกด 🗺️ ผังวัด 3D เพื่อกลับมา</li>
       <li>ปุ่ม 🔴 เลเซอร์: กดเปิด แล้วลากบนจอเพื่อชี้จุด เส้นจะจางหายเอง (กดอีกครั้งหรือ Esc เพื่อปิด)</li>
       <li>ปุ่ม 📌 ภารกิจ: รายการจุดภารกิจ กดเพื่อไปยังจุดและดูรายชื่อเจ้าหน้าที่ · ตัวกรองภารกิจและปุ่มเวลาอยู่ที่แถบด้านล่าง</li>
-      <li>กด <kbd>M</kbd> เพื่อสลับโหมด · <kbd>Esc</kbd> ปิดหน้าต่างข้อมูล</li>
+      <li><kbd>Esc</kbd> ปิดหน้าต่างข้อมูล</li>
     </ul>
     <div class="note">หมายเหตุ: โมเดลจำลองจากภาพผังทางอากาศและภาพถ่ายที่แนบมา ตำแหน่งและขนาดอาคารเป็นค่าประมาณ (มาตราส่วนโดยประมาณ 1 ช่องกริดพื้น ≈ 4 เมตร) ทิศเหนืออ้างอิงด้านบนของภาพผัง · เส้นสีเหลือง = เส้นทางประชาชนเดินเข้าถวายดอกไม้จันทน์, เส้นสีเขียว = เส้นทางเจ้าหน้าที่เชิญดอกไม้จันทน์ไปเก็บหลังถวาย · หมุดสี = จุดภารกิจตามแผนฉบับปรับปรุง (ชื่อแสดงเฉพาะชื่อจริงและนามสกุลแบบปิดบางตัว)</div>
     <div style="margin-top:14px;text-align:right"><button class="abtn" id="helpOk">เริ่มสำรวจ</button></div>
@@ -1031,7 +1024,7 @@ for (const [key, rt] of Object.entries(ROUTES)) {
    ========================================================= */
 const WPS = [[65, 22], [62, 860], [62, 700], [62, 520], [62, 340], [130, 228], [232, 345], [360, 412], [470, 420], [380, 222], [543, 222], [713, 255],
   [257, 470], [257, 620], [257, 770], [360, 838], [450, 640], [600, 560], [700, 450], [700, 700], [552, 878]];
-const wpGroup = new THREE.Group(); scene.add(wpGroup);
+const wpGroup = new THREE.Group(); scene.add(wpGroup); wpGroup.visible = false;
 const waypoints = [];
 {
   const ringG = new THREE.RingGeometry(.55, .78, 40), discG = new THREE.CircleGeometry(.95, 32);
@@ -1087,12 +1080,13 @@ const startWp = POI.gate.go;
 const player = { x: WX(startWp[0]), z: WZ(startWp[1]), yaw: Math.PI, pitch: 0, bob: 0, bobT: 0 };
 let mode = 'map', trans = null, warp = null, focusA = null;
 const keys = {}, joyV = { x: 0, y: 0 };
-const layers = { labels: true, car: true, walk: true, staff: false, wp: true, trees: true, mission: true };
+const layers = { labels: true, car: true, walk: true, staff: false, wp: false, trees: true, mission: true };
 
 function walkPose(p, q) { p.set(player.x, EYE + player.bob, player.z); q.setFromEuler(new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ')); }
 function lookQuat(from, to) { const m = new THREE.Matrix4().lookAt(from, to, new THREE.Vector3(0, 1, 0)); return new THREE.Quaternion().setFromRotationMatrix(m); }
 
 function setMode(m, opt = {}) {
+  if (m === 'walk') { if (opt.x !== undefined) focusMap(opt.x, opt.z, 45); m = 'map'; if (mode === 'map') return; }
   closeDrops();
   if (m === 'walk') {
     if (opt.x !== undefined) { player.x = opt.x; player.z = opt.z; }
@@ -1110,13 +1104,13 @@ function setMode(m, opt = {}) {
   }
   document.body.classList.toggle('walk', mode === 'walk');
   $('#bMap').classList.toggle('on', mode === 'map'); $('#bWalk').classList.toggle('on', mode === 'walk');
-  $('#infoGo').style.display = ''; updateHint();
+  $('#infoGo').style.display = 'none'; updateHint();
 }
 function updateHint() {
   const h = $('#hint'), s = $('#sub');
   if (mode === 'map') {
     s.textContent = 'โหมดแผนที่มุมสูง — คลิกอาคารเพื่อดูรายละเอียด';
-    h.innerHTML = isTouch ? 'ลากหมุน · จีบนิ้วซูม · แตะอาคารดูข้อมูล · แตะวงกลมเพื่อลงเดิน' : 'ลากเมาส์หมุน · ล้อเมาส์ซูม · คลิกขวาลากเลื่อน · คลิกอาคารดูข้อมูล · คลิกวงกลมบนพื้นเพื่อลงไปเดิน';
+    h.innerHTML = isTouch ? 'ลากหมุน · จีบนิ้วซูม · แตะอาคารดูข้อมูล' : 'ลากเมาส์หมุน · ล้อเมาส์ซูม · คลิกขวาลากเลื่อน · คลิกอาคารดูข้อมูล';
   } else {
     s.textContent = 'โหมดเดินสำรวจ — มุมมองระดับสายตา';
     h.innerHTML = isTouch ? 'จอยซ้ายล่างเพื่อเดิน · ลากจอเพื่อหันมอง · แตะวงกลม/พื้นเพื่อวาร์ป' : '<b>W A S D</b> / ลูกศร เดิน · ลากเมาส์หันมอง · คลิกพื้นหรือวงกลมเพื่อวาร์ป · Shift เดินเร็ว · M สลับโหมด';
@@ -1728,7 +1722,7 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   keys[e.code] = true;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
-  if (e.code === 'KeyM') setMode(mode === 'map' ? 'walk' : 'map');
+  
   if (e.code === 'Escape') { closeMe(); setPen(false); setPlacing(false); closeInfo(); closeDrops(); $('#help').classList.add('hide'); }
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
@@ -1784,7 +1778,7 @@ $('#placeList').onclick = e => {
   openInfo(id);
 };
 $('#bMap').onclick = () => setMode('map');
-$('#bWalk').onclick = () => setMode('walk');
+
 $('#bHelp').onclick = () => $('#help').classList.remove('hide');
 $('#helpOk').onclick = () => $('#help').classList.add('hide');
 $('#help').onclick = e => { if (e.target.id === 'help') $('#help').classList.add('hide'); };
