@@ -656,6 +656,8 @@ const POIS = [
     desc: 'อาคารศาลาแถวทิศเหนือของวัด อยู่ติดกับหลังที่ 1', notes: ['ชื่ออาคารไม่ได้ระบุไว้ในผัง'] },
   { id: 'n3', name: 'ศาลาทิศเหนือ หลังที่ 3', type: 'ศาลา', color: '#d0603a', go: [713, 255], face: [713, 100],
     desc: 'อาคารศาลาหลังคาสีแดงทางมุมตะวันออกเฉียงเหนือของวัด', notes: ['ชื่ออาคารไม่ได้ระบุไว้ในผัง'] },
+  { id: 'piphat', name: 'เต็นท์วงปี่พาทย์', type: 'จุดพิธี', color: '#e8e8e8', go: [470, 420], face: [470, 455],
+    desc: 'เต็นท์ทรงสี่เหลี่ยมจัตุรัสสีขาว สำหรับวงปี่พาทย์ ตั้งระหว่างเมรุกับศาลาคล้ายอินทร์ แนวหน้าเต็นท์เสมอกับด้านหน้าเมรุ', notes: ['อยู่ติดเมรุด้านทิศตะวันออก'] },
   { id: 'gate', name: 'ซุ้มประตูวัดคลองเตยใน', type: 'ทางเข้า', color: '#a3a8ab', go: [65, 22], face: [65, -27],
     desc: 'ซุ้มประตูทางเข้าวัด ลวดลายปูนปั้นแบบไทยโทนสีเทา พร้อมป้ายชื่อ "วัดคลองเตยใน" พื้นแดงอักษรทอง',
     notes: ['อยู่ปลายถนนภายในด้านทิศเหนือ', 'ประชาชนเดินเข้าทางซุ้มประตูตามเส้นสีเหลืองไปจุดถวายดอกไม้จันทน์'] },
@@ -903,26 +905,44 @@ function planter(r) {
 planter(R(105, 241, 225, 253));   // แขนด้านทิศเหนือ (ระหว่างวงเวียนกับเส้นทางรถ)
 planter(R(105, 253, 130, 340));   // แขนด้านทิศตะวันตก (ฝั่งถนนภายใน)
 
-/* ---- ทีวี 100 นิ้ว x2 ---- */
-const tvScreenTex = canvasTex(256, 144, (g, w, h) => {
+/* ---- จอทีวี x2 ---- */
+const tvScreenTex = canvasTex(320, 192, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#16233a'); gr.addColorStop(.55, '#0b1220'); gr.addColorStop(1, '#1d3355');
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * .45, 0); g.lineTo(w * .2, h); g.lineTo(0, h); g.fill();
 });
 function tv(px, py, rotY) {
   const g = new THREE.Group(); g.position.set(WX(px), 0, WZ(py)); g.rotation.y = rotY;
-  const blk = M(0x161616, { roughness: .4 });
-  g.add(box(2.3, 1.34, .09, blk, 0, 1.95, 0));
-  const sc = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.24), new THREE.MeshBasicMaterial({ map: tvScreenTex })); sc.position.set(0, 1.95, .05); g.add(sc);
-  for (const x of [-.75, .75]) { g.add(box(.08, 1.3, .08, M(0x555a5e, { metalness: .6 }), x, .65, -.05), box(.12, .05, .9, M(0x555a5e, { metalness: .6 }), x, .03, -.05)); }
-  g.add(box(1.6, .08, .08, M(0x555a5e, { metalness: .6 }), 0, 1.25, -.05));
+  const SW = 5, SH = 3, CY = 1.2 + SH / 2;
+  const blk = M(0x161616, { roughness: .4 }), mt = M(0x555a5e, { metalness: .6 });
+  g.add(box(SW + .2, SH + .2, .14, blk, 0, CY, 0));
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tvScreenTex })); sc.position.set(0, CY, .08); g.add(sc);
+  for (const x of [-SW / 2 + .4, SW / 2 - .4]) g.add(box(.16, CY + SH / 2, .16, mt, x, (CY + SH / 2) / 2, -.16), box(.2, .08, 1.6, mt, x, .04, -.16), box(.08, 1.3, .08, mt, x, .65, -.6));
+  g.add(box(SW - .6, .12, .12, mt, 0, 1.1, -.16), box(SW - .6, .12, .12, mt, 0, CY + SH / 2 - .2, -.16));
   extraGroup.add(shadowed(g));
-  const hz = Math.abs(Math.cos(rotY)) > .5;
-  addCollider(WX(px), WZ(py), hz ? 2.3 : .9, hz ? .9 : 2.3);
-  footprints.push({ cx: WX(px), cz: WZ(py), w: hz ? 2.3 : .6, d: hz ? .6 : 2.3, color: '#111111' });
+  const hz = Math.abs(Math.cos(rotY)) > .5, L = SW + .2;
+  addCollider(WX(px), WZ(py), hz ? L : 1.6, hz ? 1.6 : L);
+  footprints.push({ cx: WX(px), cz: WZ(py), w: hz ? L : .8, d: hz ? .8 : L, color: '#111111' });
 }
-tv(142, 80, -Math.PI / 2);   // ทีวีตัวที่ 1: สนามหญ้าทิศตะวันตกเฉียงเหนือ หันหน้าเข้าถนนภายใน
-tv(457, 448, Math.PI);      // ทีวีตัวที่ 2: ข้างเมรุด้านทิศตะวันออก (ทางเดินระหว่างเมรุกับจุดประชาชนพักคอย) หันจอไปทิศเหนือ
+tv(142, 80, -Math.PI / 2);   // จอที่ 1: สนามหญ้าทิศตะวันตกเฉียงเหนือ หน้าวัด หันหน้าเข้าถนนภายใน
+tv(127, 370, Math.atan2(WX(518) - WX(127), WZ(173) - WZ(370)));   // จอที่ 2: ทิศตะวันตก ใกล้จุดถวายดอกไม้จันทน์ หันจอไปทางจุดภารกิจที่ 2
+
+/* ---- เต็นท์วงปี่พาทย์ (ทรงสี่เหลี่ยมจัตุรัส สีขาว) ---- */
+{
+  const r = R(446, 430, 494, 478), g = new THREE.Group(); g.position.set(r.cx, 0, r.cz);
+  const wm = M(0xffffff, { roughness: .6 }), pm = M(0xdddddd, { metalness: .3 });
+  const H = 2.6, hw = r.w / 2;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(.1, H, .1, pm, sx * hw, H / 2, sz * hw));
+  g.add(box(r.w, .04, r.d, M(0x8b2b22), 0, .02, 0));
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(hw * Math.SQRT2 + .15, 1.5, 4, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide, roughness: .7 }));
+  roof.rotation.y = Math.PI / 4; roof.position.y = H + .75; g.add(roof);
+  for (const [x, z, ry] of [[0, -hw, 0], [0, hw, 0], [-hw, 0, Math.PI / 2], [hw, 0, Math.PI / 2]]) { const v = box(r.w, .35, .03, wm, x, H - .17, z); v.rotation.y = ry; g.add(v); }
+  for (const [x, z] of [[-1.2, .6], [0, .9], [1.2, .6], [-.6, -.6], [.6, -.6]]) g.add(box(.9, .35, .5, M(0x6b4a2a), x, .18, z));
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(4.2, .6), new THREE.MeshBasicMaterial({ map: signTex('เต็นท์วงปี่พาทย์', '#7a120d', '#f3d27a', 768, 110), side: THREE.DoubleSide }));
+  sg.position.set(0, H - .17, -hw - .03); sg.rotation.y = Math.PI; g.add(sg);
+  addCollider(r.cx, r.cz, r.w, r.d, .1);
+  registerPOI('piphat', shadowed(g), [r]);
+}
 
 /* ---- ซุ้มประตูวัด ---- */
 {
