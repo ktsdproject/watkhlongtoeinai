@@ -2099,6 +2099,8 @@ const LZ_LIFE = 1600;
 
 
 
+
+
 <!--M4START--><style id="m4css">
 #m4p{--bg:#120b05;--pan:#1f150b;--pan2:#2a1d10;--ln:rgba(243,210,122,.16);--gold:#f3d27a;--ink:#f7ecd6;--mut:#c8b48c;--on:#3ccf7d;--on2:#123d25;--prep:#ffbf3c;--prep2:#4a3307;--bad:#ff8a5c;
  position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:none;overflow:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.45}
@@ -2146,6 +2148,10 @@ body.m4open #m4p{display:block}
 #m4p .tile .sid{font-size:30px;font-weight:900;line-height:1}
 #m4p .tile .sm2{font-weight:400;font-size:13px;opacity:.85}
 #m4p .t-on{background:var(--on2);border:2px solid var(--on)}#m4p .t-prep{background:var(--prep2);border:2px solid var(--prep)}
+#m4p .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#m4p .t-prep.later{opacity:.72;border-style:dashed}
+#m4p .t-prep.glow{animation:m4glow 1.8s ease-in-out infinite;box-shadow:0 0 14px rgba(255,191,60,.45)}
+@keyframes m4glow{0%,100%{box-shadow:0 0 6px rgba(255,191,60,.25)}50%{box-shadow:0 0 18px rgba(255,191,60,.7)}}
 #m4p .qline{margin:10px 0;font-size:15px}#m4p .qline b{background:var(--pan2);border-radius:8px;padding:2px 8px}#m4p .qline b.q1{background:var(--gold);color:#2a1a05}
 #m4p .gantt{font-size:12px;margin-top:8px}
 #m4p .gr{display:flex;align-items:center;height:24px;gap:6px}
@@ -2224,7 +2230,7 @@ body.m4open #m4p{display:block}
 #bM4:hover{background:rgba(255,255,255,.08)}
 @media (max-width:440px){#modes .m{display:none}#modes>button,#modes>a{padding:9px 12px !important}}
 @media (max-width:640px){#m4p h2{font-size:15px}#m4p .clk{font-size:20px}#m4p .tabs button{padding:7px 10px;font-size:13px}#m4p .ocs{grid-template-columns:1fr}#m4p .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#m4p .tile .sid{font-size:24px}}
-@media (prefers-reduced-motion:reduce){#m4p *,#m4toast{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#m4p *,#m4toast{transition:none!important;animation:none!important}}
 #m4p .absbox summary .muted{font-weight:400;margin-left:6px}
 #m4p .fchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 #m4p .fc{border:1px solid rgba(243,210,122,.35);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
@@ -2342,7 +2348,7 @@ function m4Reduce(S,op){
 
 {
 const M4=JSON.parse(document.getElementById('m4data').textContent);
-const P=M4.people, SETS=M4.sets, PZ=M4.pause, LEAD=15;
+const P=M4.people, SETS=M4.sets, PZ=M4.pause, LEAD=30;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0')};
@@ -2478,10 +2484,10 @@ function renderSim(){
  }
 function phaseBox(t){
  const ph=phase(t);
- if(ph==='pre')return `<div class="phase ph-off">⏳ ยังไม่เริ่ม · เริ่มถวาย ${hm(M4.start)} น. (อีก ${dur(M4.start-t)})</div>`;
- if(ph==='post')return `<div class="phase ph-off">✅ จบการถวายดอกไม้จันทน์แล้ว</div>`;
- if(ph==='pause')return `<div class="phase ph-pause">⏸️ หยุดถวาย ${hm(PZ[0])}–${hm(PZ[1])} น. (พิธีสงฆ์) · รอบที่ 2 เริ่มหลังถวายพระเพลิง</div>`;
- return `<div class="phase ph-run">🟢 กำลังถวาย ${t<PZ[0]?'รอบที่ 1 · หยุด '+hm(PZ[0])+' น.':'รอบที่ 2 · จบ '+hm(M4.end)+' น.'}</div>`;
+ if(ph==='pre')return `<div class="phase ph-off">⏳ ยังไม่เปิดให้ประชาชนถวายดอกไม้จันทน์ · เปิด ${hm(M4.start)} น. (อีก ${dur(M4.start-t)})</div>`;
+ if(ph==='post')return `<div class="phase ph-off">✅ ปิดการถวายดอกไม้จันทน์แล้ว</div>`;
+ if(ph==='pause')return `<div class="phase ph-pause">⏸️ พักการถวายดอกไม้จันทน์ ${hm(PZ[0])}–${hm(PZ[1])} น. (พิธีสงฆ์) · ช่วงที่ 2 เริ่มหลังถวายพระเพลิง</div>`;
+ return `<div class="phase ph-run">🟢 ประชาชนกำลังถวายดอกไม้จันทน์ ${t<PZ[0]?'ช่วงที่ 1 · พักถวาย '+hm(PZ[0])+' น.':'ช่วงที่ 2 · ปิดถวาย '+hm(M4.end)+' น.'}</div>`;
 }
 
 /* ================= ผู้ไม่มาปฏิบัติหน้าที่ ================= */
@@ -2547,18 +2553,18 @@ function gantt(t){
 }
 function renderWorker(){
  const t=now(),ph=phase(t),on=activeSets(t);
- const prep=SETS.filter(s=>{const n=nextShift(s,t);return n&&n[0]-t<=LEAD&&!onDuty(s,t)&&!ovr(s)});
+ const prep=SETS.filter(s=>!onDuty(s,t)&&!ovr(s)&&nextShift(s,t)).sort((a,b)=>nextShift(a,t)[0]-nextShift(b,t)[0]).slice(0,2);
  let h=`<div class="search"><input class="q big" id="m4q" placeholder="🔎 พิมพ์ชื่อตัวเอง หรือเลขชุด เช่น 4.3" value="${esc(q)}" autocomplete="off"></div><div class="res" id="m4res"></div>`;
  h+=phaseBox(t);
  if(ph==='run'){
   h+=`<h3>ประจำจุดตอนนี้</h3>`+(on.length?`<div class="tiles">${on.map(s=>{const c=curShift(s,t),o=ovr(s);return `<div class="tile t-on"><span class="sid">${s.id}</span><span>${o?'ผู้ควบคุมเรียก':c?'ถึง '+hm(c[1]):''}</span><span class="sm2">มา ${present(s).length}/10${live==='on'||live==='local'?' · '+setRounds(s.id)+' รอบ':''}</span></div>`}).join('')}</div>`:'<div class="card muted">ยังไม่มีชุดประจำจุด</div>');
   if(live==='on'||live==='local'){const Q=queue(t);if(Q.length>1)h+=`<div class="qline">คิวเดินรอบถัดไป: ${Q.map((s,i)=>`<b class="${i?'':'q1'}">${s.id}</b>`).join(' → ')}</div>`}
-  h+=`<h3>เตรียมตัว <span class="muted">(ไปรวมที่ศาลาปิ่นแก้ว)</span></h3>`+(prep.length?`<div class="tiles">${prep.map(s=>{const n=nextShift(s,t);return `<div class="tile t-prep"><span class="sid">${s.id}</span><span>เข้าเวร ${hm(n[0])}</span><span class="sm2">อีก ${dur(n[0]-t)}</span></div>`}).join('')}</div>`:'<div class="card muted">ไม่มีชุดที่ต้องเตรียมตัวใน '+LEAD+' นาทีนี้</div>');
+  h+=`<h3>เตรียมตัว <span class="muted">(ก่อนเข้าเวร ${LEAD} นาที ไปรวมที่ศาลาปิ่นแก้ว)</span></h3>`+(prep.length?`<div class="ptiles">${prep.map(s=>{const n=nextShift(s,t),d=n[0]-t,go=d<=LEAD;return `<div class="tile t-prep ${go?'glow':'later'}"><span class="sid">${s.id}</span><span>เข้าเวร ${hm(n[0])}</span><span class="sm2">${go?'เตรียมตัวได้แล้ว · อีก '+dur(d):'เริ่มเตรียมตัว '+hm(n[0]-LEAD)+' · อีก '+dur(d)}</span></div>`}).join('')}</div>`:'<div class="card muted">ไม่มีชุดที่ต้องเตรียมตัว</div>');
   const rested=SETS.filter(s=>{const o=ovr(s);return o&&!o.v});
   if(rested.length)h+=`<div class="infobox">ผู้ควบคุมสั่งพัก: ${rested.map(s=>'ชุด '+s.id+' ('+untilTxt(ovr(s))+')').join(' · ')}</div>`;
  }
- h+=`<details class="card" ${showAll?'open':''} id="m4all"><summary>🗓️ ตารางเวรทั้ง 11 ชุด</summary>${gantt(t)}<p class="muted">เขียว = ตอนนี้ · เส้นแดง = เวลาปัจจุบัน · ลายส้ม = หยุดถวาย · ตารางเป็นตัวอย่าง ให้ฟังคำสั่งผู้ควบคุมเป็นหลัก</p></details>`;
  h+=absHTML();
+ h+=`<details class="card" ${showAll?'open':''} id="m4all"><summary>🗓️ ตารางเวรทั้ง 11 ชุด</summary>${gantt(t)}<p class="muted">เขียว = ตอนนี้ · เส้นแดง = เวลาปัจจุบัน · ลายส้ม = หยุดถวาย · ตารางเป็นตัวอย่าง ให้ฟังคำสั่งผู้ควบคุมเป็นหลัก</p></details>`;
  h+=`<p class="muted center">ผู้ควบคุม: ${M4.heads.map(n=>'<span class="hdB">'+esc(n)+'</span>').join(' ')}</p>`;
  const f=document.activeElement&&document.activeElement.id==='m4q',pos=f?document.activeElement.selectionStart:0;
  $('m4w').innerHTML=h;
