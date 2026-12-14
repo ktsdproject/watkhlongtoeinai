@@ -2092,159 +2092,177 @@ const LZ_LIFE = 1600;
 
 
 
-<!--M4START-->
-<style id="m4css">
-#m4p{position:fixed;inset:0;z-index:60;background:#140c06;color:#f6ead2;font-family:inherit;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+
+
+
+<!--M4START--><style id="m4css">
+#m4p{--bg:#120b05;--pan:#1f150b;--pan2:#2a1d10;--ln:rgba(243,210,122,.16);--gold:#f3d27a;--ink:#f7ecd6;--mut:#c8b48c;--on:#3ccf7d;--on2:#123d25;--prep:#ffbf3c;--prep2:#4a3307;--bad:#ff8a5c;
+ position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:none;overflow:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.45}
 body.m4open #m4p{display:block}
-#m4p *{box-sizing:border-box}
-#m4p .wrap{max-width:1180px;margin:0 auto;padding:10px 12px 90px}
-#m4p header{position:sticky;top:0;z-index:3;background:#140c06;border-bottom:1px solid rgba(243,210,122,.15);margin-bottom:8px;padding:10px 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#m4p h2{margin:0;font-size:18px;color:#f3d27a;flex:1 1 220px;line-height:1.3}
-#m4p h2 small{display:block;font-size:12.5px;color:#cdb991;font-weight:400}
-#m4p .clk{font-size:26px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.5px}
-#m4p .tabs{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
-#m4p .tabs button{border:0;background:transparent;color:#f6ead2;padding:8px 14px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-#m4p .tabs button.on{background:#f3d27a;color:#2a1a05}
-#m4p .x{border:1px solid rgba(243,210,122,.5);background:transparent;color:#f3d27a;border-radius:999px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
-#m4p .simbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(120,90,30,.25);border:1px dashed rgba(243,210,122,.45);border-radius:12px;padding:7px 10px;font-size:13px;margin:2px 0 10px}
-#m4p .simbar input[type=range]{flex:1 1 200px;accent-color:#f3d27a}
-#m4p .simbar button{border:0;border-radius:8px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer;background:#f3d27a;color:#2a1a05}
-#m4p .phase{border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:17px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#m4p .phase .big{font-size:22px}
-#m4p .ph-run{background:#14462b;border:1px solid #2f8a57}
-#m4p .ph-pause{background:#4a2a0a;border:1px solid #c0782a}
-#m4p .ph-off{background:#2b2b2b;border:1px solid #555}
-#m4p .grid{display:grid;gap:10px}
-#m4p .g3{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-#m4p .card{background:rgba(255,255,255,.055);border:1px solid rgba(243,210,122,.18);border-radius:14px;padding:12px}
-#m4p .sec{margin:16px 0 8px;font-size:15px;font-weight:800;color:#f3d27a;display:flex;gap:8px;align-items:center}
-#m4p .sec .hint{font-weight:400;color:#cdb991;font-size:12.5px}
-#m4p .tile{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-#m4p .tile .sid{font-size:26px;font-weight:900}
-#m4p .t-on{background:#1d6b3f;border:2px solid #4fd18a}
-#m4p .t-prep{background:#6b4a0c;border:2px solid #ffc24a}
-#m4p .t-rest{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-#m4p .muted{color:#cdb991;font-size:13px}
-#m4p .cnt{font-size:15px;font-weight:700}
-#m4p input.q{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid rgba(243,210,122,.45);background:rgba(0,0,0,.35);color:#fff}
-#m4p .res{margin-top:8px;display:grid;gap:8px}
-#m4p .me{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-#m4p .me .st{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;margin:4px 0}
-#m4p .st-on{background:#4fd18a;color:#062614}
-#m4p .st-prep{background:#ffc24a;color:#2a1a05}
-#m4p .st-rest{background:#9aa;color:#111}
-#m4p .st-done{background:#555;color:#ddd}
-#m4p .sl{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0}
-#m4p .sl .d{width:10px;height:10px;border-radius:50%;flex:none}
-#m4p .gantt{position:relative;font-size:12px}
-#m4p .gr{display:flex;align-items:center;height:26px}
-#m4p .gr .lb{width:46px;flex:none;font-weight:800}
-#m4p .gr .tr{position:relative;flex:1;height:18px;background:rgba(255,255,255,.04);border-radius:5px}
-#m4p .gr .b{position:absolute;top:0;bottom:0;border-radius:4px;background:#5a7f9f}
-#m4p .gr .b.now{background:#4fd18a}
-#m4p .gr .b.past{background:#3c4650}
+#m4p *{box-sizing:border-box;min-width:0}
+#m4p .wrap{max-width:980px;margin:0 auto;padding:0 12px 96px}
+#m4p header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#m4p h2{margin:0;font-size:18px;color:var(--gold);flex:1 1 180px;line-height:1.25}
+#m4p .clk{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+#m4p .tabs{display:flex;background:var(--pan2);border-radius:999px;padding:3px}
+#m4p .tabs button{border:0;background:transparent;color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+#m4p .tabs button.on{background:var(--gold);color:#2a1a05}
+#m4p .x{border:1px solid rgba(243,210,122,.45);background:transparent;color:var(--gold);border-radius:999px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+#m4sim{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}
+#m4sim input[type=range]{flex:1 1 160px;accent-color:var(--gold)}
+#m4p .live{border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;background:var(--pan2)}
+#m4p .live.on{background:var(--on2);color:#9ff0c4}#m4p .live.off{background:#4a1d12;color:#ffb9a0}#m4p .live.warn{background:var(--prep2);color:#ffe0a0}
+#m4p h3{font-size:16px;margin:18px 0 8px;color:var(--gold);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#m4p h3 .muted{color:var(--mut);font-weight:400}
+#m4p .muted{color:var(--mut);font-size:13px}
+#m4p .center{text-align:center}
+#m4p .card{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0}
+#m4p details.card summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:28px}
+#m4p .phase{border-radius:14px;padding:12px 14px;margin:8px 0;font-weight:700;font-size:16px}
+#m4p .ph-run{background:var(--on2);border:1px solid #2f8a57}#m4p .ph-pause{background:#4a2a0a;border:1px solid #c0782a}#m4p .ph-off{background:#2b2b2b;border:1px solid #555}
+#m4p input.q{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid rgba(243,210,122,.4);background:#0a0603;color:#fff;min-height:46px}
+#m4p input.q.big{font-size:18px;padding:14px 16px;border:2px solid var(--gold)}
+#m4p .search{margin-top:10px}
+#m4p .res{display:grid;gap:10px;margin-top:10px}
+#m4p .me{border-radius:16px;padding:14px;background:var(--pan);border:2px solid var(--ln)}
+#m4p .me.st-on{border-color:var(--on);background:linear-gradient(var(--on2),var(--pan))}
+#m4p .me.st-prep{border-color:var(--prep);background:linear-gradient(var(--prep2),var(--pan))}
+#m4p .mtop{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+#m4p .mn{font-size:18px}
+#m4p .mst{font-size:26px;font-weight:900;margin:6px 0 2px}
+#m4p .me.st-on .mst{color:#8ff0b8}#m4p .me.st-prep .mst{color:#ffd77a}#m4p .me.st-rest .mst{color:#d6dde3}#m4p .me.st-done .mst{color:#999}
+#m4p .mmsg{font-size:15px}
+#m4p .pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+#m4p .pill{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:#33414d}
+#m4p .pill.past{background:#2a2a2a;color:#888;text-decoration:line-through}#m4p .pill.now{background:var(--on);color:#062614}#m4p .pill.prep{background:var(--prep);color:#2a1a05}
+#m4p .warnbox{background:rgba(255,120,60,.14);border:1px solid rgba(255,140,80,.5);border-radius:12px;padding:9px 12px;font-size:14px;margin:8px 0}
+#m4p .infobox{background:rgba(80,140,200,.14);border:1px solid rgba(110,170,230,.4);border-radius:12px;padding:9px 12px;font-size:14px;margin:8px 0}
+#m4p .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#m4p .tile{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;font-weight:700}
+#m4p .tile .sid{font-size:30px;font-weight:900;line-height:1}
+#m4p .tile .sm2{font-weight:400;font-size:13px;opacity:.85}
+#m4p .t-on{background:var(--on2);border:2px solid var(--on)}#m4p .t-prep{background:var(--prep2);border:2px solid var(--prep)}
+#m4p .qline{margin:10px 0;font-size:15px}#m4p .qline b{background:var(--pan2);border-radius:8px;padding:2px 8px}#m4p .qline b.q1{background:var(--gold);color:#2a1a05}
+#m4p .gantt{font-size:12px;margin-top:8px}
+#m4p .gr{display:flex;align-items:center;height:24px;gap:6px}
+#m4p .gr .lb{width:34px;font-weight:800}#m4p .gr .gx{width:34px;font-size:11px;color:var(--prep)}
+#m4p .gr .tr{position:relative;flex:1;height:16px;background:rgba(255,255,255,.04);border-radius:5px}
+#m4p .gr .b{position:absolute;top:0;bottom:0;border-radius:4px;background:#5a7f9f}#m4p .gr .b.now{background:var(--on)}#m4p .gr .b.past{background:#3a4450}
 #m4p .gr .pz{position:absolute;top:-2px;bottom:-2px;background:repeating-linear-gradient(45deg,rgba(255,170,60,.25) 0 4px,transparent 4px 8px)}
-#m4p .nowl{position:absolute;top:0;bottom:0;width:2px;background:#ff5c5c;z-index:2}
-#m4p .axis{display:flex;margin-left:46px;justify-content:space-between;color:#cdb991;font-size:11px}
-/* controller */
-#m4p .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-#m4p .kpi{background:rgba(255,255,255,.06);border-radius:12px;padding:9px 12px}
-#m4p .kpi b{display:block;font-size:22px;color:#fff}
-#m4p .queue{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#m4p .qi{border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.08);font-weight:700}
-#m4p .qi.first{background:#f3d27a;color:#2a1a05;font-size:18px}
-#m4p .sc{border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12)}
-#m4p .sc.on{border:2px solid #4fd18a;background:rgba(40,120,70,.22)}
-#m4p .sc .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#m4p .sc .sid{font-size:22px;font-weight:900}
-#m4p .chip{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12)}
-#m4p .chip.on{background:#4fd18a;color:#062614}
-#m4p .chip.warn{background:#ff8a4a;color:#2a0d00}
-#m4p .chip.ok{background:#2f6d8e;color:#fff}
-#m4p .rnd{display:flex;align-items:center;gap:8px;margin:8px 0}
-#m4p .rnd .num{font-size:30px;font-weight:900;min-width:44px;text-align:center;color:#fff}
-#m4p .rnd button,#m4p .btn{border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
-#m4p .plus{background:#f3d27a;color:#2a1a05;padding:12px 16px;font-size:17px;flex:1}
-#m4p .minus{background:rgba(255,255,255,.12);color:#fff;padding:12px 14px}
-#m4p .btn{background:rgba(255,255,255,.12);color:#fff;padding:8px 12px;font-size:13.5px}
-#m4p .btn.gold{background:#f3d27a;color:#2a1a05}
-#m4p .btn.red{background:#7a1a12;color:#fff}
-#m4p .btn.sm{padding:5px 9px;font-size:12.5px;border-radius:9px}
-#m4p .mem{display:none;margin-top:8px;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
-#m4p .sc.open .mem{display:block}
-#m4p .mr{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.07)}
-#m4p .mr .nm{flex:1}
+#m4p .nowl{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ff5c5c;z-index:2}
+#m4p .axis{display:flex;justify-content:space-between;margin:0 40px;color:var(--mut);font-size:11px}
+#m4p .hdB{display:inline-block;background:var(--gold);color:#2a1a05;font-weight:700;border-radius:6px;padding:1px 7px}
+#m4p .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+#m4p .kpi{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:8px 12px}
+#m4p .kpi span{font-size:12.5px;color:var(--mut)}#m4p .kpi b{display:block;font-size:22px}
+#m4p .alert{background:#3a2a07;border:2px solid var(--gold);border-radius:14px;padding:12px;margin:10px 0;font-size:15px}
+#m4p .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#m4p .right{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+#m4p .btn{border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;background:#3a2c1c;color:#fff;padding:10px 14px;font-size:14px;min-height:42px}
+#m4p .btn.gold{background:var(--gold);color:#2a1a05}#m4p .btn.red{background:#7a1a12}
+#m4p .btn.sm{padding:6px 11px;font-size:13px;min-height:36px;border-radius:10px}
+#m4p .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2)}
+#m4p .ocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+#m4p .oc{background:var(--pan);border:2px solid #2f6b47;border-radius:16px;padding:12px}
+#m4p .oc.q1{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,210,122,.15)}
+#m4p .oh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#m4p .oh .sid{font-size:22px;font-weight:900}#m4p .oh .r{margin-left:auto}
+#m4p .chip{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--pan2)}
+#m4p .chip.gold{background:var(--gold);color:#2a1a05}#m4p .chip.ok{background:#2f6d8e;color:#fff}#m4p .chip.warn{background:var(--bad);color:#2a0d00}
+#m4p .rnd{display:flex;align-items:center;gap:8px;margin:10px 0}
+#m4p .rnd .num{font-size:40px;font-weight:900;line-height:1;min-width:48px;text-align:center}
+#m4p .rnd .nl{color:var(--mut);font-size:13px;margin-left:-4px}
+#m4p .plus{flex:1;border:0;border-radius:14px;background:var(--gold);color:#2a1a05;font:inherit;font-weight:900;font-size:19px;padding:14px;cursor:pointer;min-height:56px}
+#m4p .plus:active{transform:scale(.98)}
+#m4p .ob{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#m4p .cnt{font-weight:800;color:#bff0d3;margin-right:auto}#m4p .cnt.bad{color:var(--bad)}
+#m4p .mem{margin-top:10px;border-top:1px solid var(--ln);padding-top:6px}
+#m4p .w100{flex-basis:100%}
+#m4p .mr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:14px}
+#m4p .mr .nm{flex:1}#m4p .mr small{display:block;font-size:12px}
 #m4p .mr.abs .nm{text-decoration:line-through;color:#ff9b7a}
-#m4p .mr .pr{font-size:12px;color:#cdb991;white-space:nowrap}
-#m4p .tg{border:0;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;min-width:52px}
-#m4p .tg.in{background:#4fd18a;color:#062614}
-#m4p .tg.out{background:#ff6b4a;color:#2a0d00}
+#m4p .mr .pr{font-size:12px;color:var(--mut);min-width:18px;text-align:right}
+#m4p .tg{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-width:58px;min-height:36px}
+#m4p .tg.in{background:var(--on);color:#062614}#m4p .tg.out{background:var(--bad);color:#2a0d00}
+#m4p .wtxt{color:#ffb27a}
+#m4p .list{display:flex;flex-direction:column;gap:2px;padding:6px 12px}
+#m4p .orow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#m4p .orow:last-child{border-bottom:0}
+#m4p .orow .sid{font-size:18px;font-weight:900;width:44px}
+#m4p .orow .rr{min-width:60px}#m4p .orow .rr b{font-size:18px}
+#m4p .sp{flex:1}
 #m4p .bars .br{display:flex;align-items:center;gap:8px;height:24px;font-size:13px}
-#m4p .bars .br .lb{width:42px;font-weight:800}
-#m4p .bars .br .tr{flex:1;position:relative;height:16px;background:rgba(255,255,255,.05);border-radius:4px}
-#m4p .bars .br .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#5a9fd0}
-#m4p .bars .br .f.low{background:#ff8a4a}
-#m4p .bars .br .f.high{background:#c08cff}
-#m4p .bars .avg{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f3d27a}
-#m4p .log{max-height:260px;overflow:auto;font-size:13px}
-#m4p .log div{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-#m4p table.pp{width:100%;border-collapse:collapse;font-size:13px}
+#m4p .bars .lb{width:34px;font-weight:800}
+#m4p .bars .tr{flex:1;position:relative;height:16px;background:rgba(255,255,255,.05);border-radius:4px}
+#m4p .bars .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#5a9fd0}
+#m4p .bars .f.on{background:#2f9d63}#m4p .bars .f.low{background:var(--bad)}#m4p .bars .f.high{background:#c08cff}
+#m4p .bars .avg{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+#m4p .log{max-height:300px;overflow:auto;font-size:13px}#m4p .log div{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#m4p table.pp{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 #m4p table.pp td,#m4p table.pp th{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left}
-#m4p table.pp th{color:#cdb991;font-weight:600}
+#m4p table.pp th{color:var(--mut);font-weight:600}
+#m4p textarea{width:100%;margin-top:8px;background:#0a0603;color:#fff;border-radius:10px;font:inherit;font-size:13px}
 #m4p .dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none;align-items:flex-end;justify-content:center}
 #m4p .dlg.show{display:flex}
-#m4p .dlg .box{background:#22160b;border:1px solid rgba(243,210,122,.4);border-radius:18px 18px 0 0;width:min(560px,100%);max-height:80vh;overflow:auto;padding:14px}
-#m4p .warnbox{background:rgba(255,120,60,.15);border:1px solid rgba(255,140,80,.5);border-radius:12px;padding:9px 12px;font-size:13.5px;margin:8px 0}
-#m4p .infobox{background:rgba(80,140,200,.14);border:1px solid rgba(110,170,230,.4);border-radius:12px;padding:9px 12px;font-size:13px;margin:8px 0;color:#dfeaf5}
-#m4p .hdB{display:inline-block;background:#f3d27a;color:#2a1a05;font-weight:700;border-radius:6px;padding:1px 7px}
-#m4p .live{border-radius:999px;padding:3px 10px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.1)}
-#m4p .live.on{background:#14462b;color:#9ff0c4}#m4p .live.off{background:#4a1d12;color:#ffb9a0}
-#m4toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:#f3d27a;color:#2a1a05;font-weight:800;padding:11px 18px;border-radius:999px;z-index:80;transition:transform .2s;max-width:92vw;text-align:center}
+#m4p .dlg .box{background:#22160b;border:1px solid rgba(243,210,122,.4);border-radius:18px 18px 0 0;width:min(560px,100%);max-height:86vh;overflow:auto;padding:14px 14px 22px}
+#m4p .dh{display:flex;align-items:center;gap:8px;margin-bottom:4px}#m4p .dh b{font-size:18px;color:var(--gold)}#m4p .dh .x{margin-left:auto}
+#m4p .durs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#m4p .durs label{cursor:pointer}#m4p .durs input{position:absolute;opacity:0;pointer-events:none}
+#m4p .durs span{display:inline-block;border:1px solid rgba(243,210,122,.4);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px}
+#m4p .durs input:checked+span{background:var(--gold);color:#2a1a05}
+#m4p .durs input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+#m4p .pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--ln);background:var(--pan);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;margin:4px 0;min-height:52px}
+#m4p .pick .sid{font-size:20px;font-weight:900;width:46px}#m4p .pick .go{margin-left:auto;background:var(--gold);color:#2a1a05;border-radius:999px;padding:4px 10px;font-weight:800;font-size:13px}
+#m4p button:focus-visible,#m4p input:focus-visible,#m4p summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#m4toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:#f3d27a;color:#2a1a05;font-weight:800;padding:12px 18px;border-radius:999px;z-index:80;transition:transform .2s;max-width:92vw;text-align:center}
 #m4toast.show{transform:translateX(-50%)}#m4toast.bad{background:#ff8a6a}
 #bM4{border:0;background:transparent;color:var(--txt);padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600;display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer;font-family:inherit}
 #bM4:hover{background:rgba(255,255,255,.08)}
-@media (max-width:640px){#m4p h2 small{display:none}#m4p header{padding:8px 0 6px}#m4p .clk{font-size:22px}#m4p h2{font-size:16px}#m4p .tabs button{padding:7px 11px;font-size:13px}#m4p .g3{grid-template-columns:1fr 1fr}#m4p .tile .sid{font-size:22px}}
 @media (max-width:440px){#modes .m{display:none}#modes>button,#modes>a{padding:9px 12px !important}}
-@media (max-width:640px){#m4p .g3.scg{grid-template-columns:1fr}}
-@media (max-width:380px){#m4p .g3{grid-template-columns:1fr}}
+@media (max-width:640px){#m4p h2{font-size:15px}#m4p .clk{font-size:20px}#m4p .tabs button{padding:7px 10px;font-size:13px}#m4p .ocs{grid-template-columns:1fr}#m4p .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#m4p .tile .sid{font-size:24px}}
+@media (prefers-reduced-motion:reduce){#m4p *,#m4toast{transition:none!important}}
 </style>
 
 <div id="m4p" aria-label="สถานะภารกิจที่ 4">
  <div class="wrap">
   <header>
-   <h2>ภารกิจที่ 4 · สถานะการสับเปลี่ยนและเชิญพาน<small>11 ชุด × 10 คน · ประจำจุดพร้อมกันครั้งละ 3 ชุด · หน้าซุ้มถวายดอกไม้จันทน์</small></h2>
+   <h2>ภารกิจ 4 · เชิญพาน</h2>
    <div class="clk" id="m4clk">--.--</div>
    <div class="tabs"><button data-v="w" class="on">👥 ผู้ปฏิบัติ</button><button data-v="c">📋 ผู้ควบคุม</button></div>
-   <button class="x" id="m4close">✕ กลับผัง</button>
+   <button class="x" id="m4close" aria-label="กลับผังวัด">✕</button>
   </header>
-  <div class="simbar" id="m4sim"></div>
+  <div id="m4sim"></div>
   <div id="m4w"></div>
   <div id="m4c" style="display:none"></div>
  </div>
- <div id="m4toast" role="status"></div><div class="dlg" id="m4dlg"><div class="box" id="m4dlgb"></div></div>
+ <div id="m4toast" role="status" aria-live="polite"></div>
+ <div class="dlg" id="m4dlg"><div class="box" id="m4dlgb" role="dialog" aria-modal="true"></div></div>
 </div>
-<script type="application/json" id="m4data">{"sets": [{"id": "4.1", "plan": [[600, 660], [820, 880], [1100, 1160]], "m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}, {"id": "4.2", "plan": [[620, 680], [840, 900], [1120, 1180]], "m": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}, {"id": "4.3", "plan": [[640, 700], [860, 920], [1140, 1200]], "m": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}, {"id": "4.4", "plan": [[660, 720], [880, 940], [1160, 1220]], "m": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40]}, {"id": "4.5", "plan": [[680, 740], [900, 960], [1180, 1240]], "m": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]}, {"id": "4.6", "plan": [[700, 760], [920, 980], [1200, 1260]], "m": [51, 52, 53, 54, 55, 56, 57, 58, 59, 60]}, {"id": "4.7", "plan": [[540, 560], [720, 780], [940, 990], [1050, 1060], [1220, 1260]], "m": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70]}, {"id": "4.8", "plan": [[540, 580], [740, 800], [960, 990], [1050, 1080], [1240, 1260]], "m": [71, 72, 73, 74, 0, 75, 76, 77, 78, 79]}, {"id": "4.9", "plan": [[540, 600], [760, 820], [980, 990], [1050, 1100]], "m": [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]}, {"id": "4.10", "plan": [[560, 620], [780, 840], [1060, 1120]], "m": [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]}, {"id": "4.11", "plan": [[580, 640], [800, 860], [1080, 1140]], "m": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]}], "people": [{"id": 0, "n": "นิตยา อิ****ชติ", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 1, "n": "รัฐภรณ์ แ***าง", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 2, "n": "กิตติยา ไ***านี", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 3, "n": "วีณา มั่**อย", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 4, "n": "กิตติมา ยั****นธ์", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 5, "n": "รชนีกร ลั****งศ์", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 6, "n": "เมธพนธ์ คำ*น", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 7, "n": "อธิ ล**กุล", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 8, "n": "เอกชัย อ***ทธิ์", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 9, "n": "ศรศักดิ์ บุ***ลิ่น", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.1", "o": [[1020, 1065, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · ก่อน 17.30 เตรียมโคม / 17.30 ส่งพานประธานต่อไฟ"], [1290, 1305, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · 21.30 เชิญโคมขึ้นเมรุ"], [1320, 1335, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · 22.00 ประธานต่อไฟวางในเมรุ"]]}, {"id": 10, "n": "วุฒิกรณ์ อ่**ตา", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.1", "o": []}, {"id": 11, "n": "วนิดา แ**ฮ้ง", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 12, "n": "ธิติพร อุ*", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 13, "n": "ธวัลรัตน์ กุ****ยม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 14, "n": "เมสินี ว*ชุม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 15, "n": "ประวัลภา อุ****หม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 16, "n": "สิริพาณิชพงศ์ ม***ชติ", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": []}, {"id": 17, "n": "สิทธิชัย ร**คุ้ม", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 18, "n": "ยุทธศาสตร์ ร**โส", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[960, 1050, "ภารกิจ 20.1 ศาสนพิธี / ถวายเครื่องไทยธรรม · เตรียมการ 16.00 / พิธีสงฆ์ 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 19, "n": "ณัฐพงษ์ ฉุ**าย", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 20, "n": "ธนภัทร สุ*****งค์", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.2", "o": []}, {"id": 21, "n": "พันธิภา ต*****จน์", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 22, "n": "ศิริภร คำ*ตะ", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 23, "n": "อริศรา ชู*ศ", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 24, "n": "ยุภาวดี พั*ธัง", "u": "โรงเรียนวัดคลองเตย", "g": "ญ", "s": "4.3", "o": []}, {"id": 25, "n": "วราพร ทุ**าย", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.3", "o": []}, {"id": 26, "n": "เกรียงศักดิ์ ภ***ตน์", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 27, "n": "อภินัทธ์ เ**ศิริ", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 28, "n": "ณัฐพงษ์ เ**รล้ำ", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 29, "n": "ธนาคาร น**นุ่น", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 30, "n": "ณัฐพล พุ่**ย้ม", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.3", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 31, "n": "อนุธิดา อู*ถา", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 32, "n": "ศศิมา โ****ขา", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 33, "n": "นพมาศ บุ***ตร์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 34, "n": "สาธิตา ซิ***จิน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 35, "n": "ณัฏฐ์รดา ป******กุล", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 36, "n": "สถาพร สั*วร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 37, "n": "นครชัย เ***อง", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 38, "n": "นันทพัทธ์ ส***ทศ", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 39, "n": "ณัฐปคัลภ์ จั****มัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 40, "n": "อิสรา ช*******ธิน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 41, "n": "นพรัตน์ ว*******ษฐ์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 42, "n": "มทิรา ผิ**อน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 43, "n": "อรวรรณ ภู*****ชัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 44, "n": "ณปภัช ม***าว", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 45, "n": "ระวี อ******นต์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 46, "n": "เฉลิมเกียรติ เ*******ทร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 47, "n": "นิทัศน์ สุ**ตร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 48, "n": "สมชัย พ***กร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 49, "n": "เธียรวิชญ์ บุ**กิด", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.5", "o": []}, {"id": 50, "n": "ตะวัน จ*****กร์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.5", "o": []}, {"id": 51, "n": "ปาจรีย์ วั*คูณ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.6", "o": []}, {"id": 52, "n": "ณัชพร แ**สุ่ย", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.6", "o": []}, {"id": 53, "n": "ตติยา ย**สง", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 54, "n": "ชนิสรา ศ**ชัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 55, "n": "อนงค์นาฏ เ**กุล", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 56, "n": "มณฑล ท**ทวี", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 57, "n": "กัญจน์พิสิษฐ์ อั******ตน์", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 58, "n": "ทศวรรษ สิ*ธิ", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 59, "n": "สัญชัย นิ**มล", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 60, "n": "เอกสิษฐ์ หิ********นท์", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 61, "n": "พัทธนันท์ บุ*******นท์", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 62, "n": "วิจิตรา ห******อก", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 63, "n": "อนัญพร ก*รุธ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 64, "n": "สิรินภา น*คุณ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 65, "n": "กรรณิการ์ บุ*มา", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 66, "n": "บงกช ก*****ษม", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 67, "n": "คณสิธ เ***งค์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 68, "n": "เสกสรรค์ ก****ทร์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 69, "n": "ธีรภัทร แ**นุ่ม", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 70, "n": "ธีรภัทร์ ม***นธ์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 71, "n": "สุชะฎา เ***วง", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 72, "n": "อัญชลี อ่*****อง", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 73, "n": "มนัสนันท์ ร****นท์", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 74, "n": "กิติยา อิ*****นา", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 75, "n": "นที ศ****กษ์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": []}, {"id": 76, "n": "มงคลชัย เ***คน", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 77, "n": "ขจรเกียรติ อ******งศ์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": []}, {"id": 78, "n": "เทพวรา ส*ามิ", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 79, "n": "อานันท์ ลื******ณิช", "u": "ฝ่ายการคลัง", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 80, "n": "วราพร แ**มณี", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 81, "n": "บุญญารักษ์ เ***จ่ม", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 82, "n": "วรรณี ส*บ", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 83, "n": "วณิชชา บุ**รณ์", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 84, "n": "พรทิพา ชุ*มา", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 85, "n": "ยศกร ศ**อน", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 86, "n": "นพณัฐ อิ**ศร", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 87, "n": "จิรกฤต ดำ******กูล", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 88, "n": "ธนกฤต แ***ยา", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 89, "n": "ปรมัตถ์ สั***ชัย", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 90, "n": "ประสิตา สุ****มา", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 91, "n": "พรพิมล พิ*ก", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 92, "n": "ปิยวรรณ ก****าย", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 93, "n": "พรพรรณ์ ค****คล", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 94, "n": "สริณี ฤ***ดช", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 95, "n": "พิชิตชัย ส***าก", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 96, "n": "สุธากร พ*****ลัก", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 97, "n": "ทวีสิทธิ์ วั****งค์", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 98, "n": "สมประสงค์ ปิ่**ก้ว", "u": "ฝ่ายรายได้", "g": "ช", "s": "4.10", "o": [[960, 1050, "ภารกิจ 20.1 ศาสนพิธี / ถวายเครื่องไทยธรรม · เตรียมการ 16.00 / พิธีสงฆ์ 16.30–17.30"]]}, {"id": 99, "n": "ประเสริฐ อ*****ยา", "u": "ฝ่ายรายได้", "g": "ช", "s": "4.10", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 100, "n": "ปรารถนา ด้******ยะ", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 101, "n": "จุฑารัตน์ ป*******งษ์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 102, "n": "พรพรรณ เ***นสี", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 103, "n": "ธนานิษฐ์ ช*********งษ์", "u": "ฝ่ายการศึกษา", "g": "ญ", "s": "4.11", "o": []}, {"id": 104, "n": "เกศกมล ชู***ยง", "u": "ฝ่ายการศึกษา", "g": "ญ", "s": "4.11", "o": []}, {"id": 105, "n": "จเด็จ จั***าล", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 106, "n": "สมภพ ต******ตร", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 107, "n": "บดินทร์เดชา เ***นธุ์", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 108, "n": "ธนบดี เ*******สม", "u": "ฝ่ายการศึกษา", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 109, "n": "สิทธิพัฒน์ พ******อด", "u": "ฝ่ายการศึกษา", "g": "ช", "s": "4.11", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}], "heads": ["ศิรวิทย์ หั**ทย", "สุรสิทธิ์ ติ***าล"], "pause": [990, 1050], "start": 540, "end": 1260, "date": "2026-12-16", "place": "หน้าซุ้มถวายดอกไม้จันทน์ · รวมพลที่เต็นท์พิธีการ"}</script><script id="m4cfg">
+<script type="application/json" id="m4data">{"sets": [{"id": "4.1", "plan": [[600, 660], [820, 880], [1100, 1160]], "m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}, {"id": "4.2", "plan": [[620, 680], [840, 900], [1120, 1180]], "m": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}, {"id": "4.3", "plan": [[640, 700], [860, 920], [1140, 1200]], "m": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}, {"id": "4.4", "plan": [[660, 720], [880, 940], [1160, 1220]], "m": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40]}, {"id": "4.5", "plan": [[680, 740], [900, 960], [1180, 1240]], "m": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]}, {"id": "4.6", "plan": [[700, 760], [920, 980], [1200, 1260]], "m": [51, 52, 53, 54, 55, 56, 57, 58, 59, 60]}, {"id": "4.7", "plan": [[540, 560], [720, 780], [940, 990], [1050, 1060], [1220, 1260]], "m": [61, 62, 63, 64, 65, 66, 67, 68, 69, 70]}, {"id": "4.8", "plan": [[540, 580], [740, 800], [960, 990], [1050, 1080], [1240, 1260]], "m": [71, 72, 73, 74, 0, 75, 76, 77, 78, 79]}, {"id": "4.9", "plan": [[540, 600], [760, 820], [980, 990], [1050, 1100]], "m": [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]}, {"id": "4.10", "plan": [[560, 620], [780, 840], [1060, 1120]], "m": [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]}, {"id": "4.11", "plan": [[580, 640], [800, 860], [1080, 1140]], "m": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]}], "people": [{"id": 0, "n": "นิตยา อิ****ชติ", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 1, "n": "รัฐภรณ์ แ***าง", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 2, "n": "กิตติยา ไ***านี", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 3, "n": "วีณา มั่**อย", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 4, "n": "กิตติมา ยั****นธ์", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 5, "n": "รชนีกร ลั****งศ์", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.1", "o": []}, {"id": 6, "n": "เมธพนธ์ คำ*น", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 7, "n": "อธิ ล**กุล", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 8, "n": "เอกชัย อ***ทธิ์", "u": "ฝ่ายปกครอง", "g": "ช", "s": "4.1", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 9, "n": "ศรศักดิ์ บุ***ลิ่น", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.1", "o": [[1020, 1065, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · ก่อน 17.30 เตรียมโคม / 17.30 ส่งพานประธานต่อไฟ"], [1290, 1305, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · 21.30 เชิญโคมขึ้นเมรุ"], [1320, 1335, "ภารกิจ 21 เชิญโคมไฟหลวง/พานช่อประธาน · 22.00 ประธานต่อไฟวางในเมรุ"]]}, {"id": 10, "n": "วุฒิกรณ์ อ่**ตา", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.1", "o": []}, {"id": 11, "n": "วนิดา แ**ฮ้ง", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 12, "n": "ธิติพร อุ*", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 13, "n": "ธวัลรัตน์ กุ****ยม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 14, "n": "เมสินี ว*ชุม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 15, "n": "ประวัลภา อุ****หม", "u": "โรงเรียนศูนย์รวมน้ำใจ", "g": "ญ", "s": "4.2", "o": []}, {"id": 16, "n": "สิริพาณิชพงศ์ ม***ชติ", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": []}, {"id": 17, "n": "สิทธิชัย ร**คุ้ม", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 18, "n": "ยุทธศาสตร์ ร**โส", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[960, 1050, "ภารกิจ 20.1 ศาสนพิธี / ถวายเครื่องไทยธรรม · เตรียมการ 16.00 / พิธีสงฆ์ 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 19, "n": "ณัฐพงษ์ ฉุ**าย", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.2", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 20, "n": "ธนภัทร สุ*****งค์", "u": "ฝ่ายรักษาความสะอาดฯ", "g": "ช", "s": "4.2", "o": []}, {"id": 21, "n": "พันธิภา ต*****จน์", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 22, "n": "ศิริภร คำ*ตะ", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 23, "n": "อริศรา ชู*ศ", "u": "ฝ่ายการคลัง", "g": "ญ", "s": "4.3", "o": []}, {"id": 24, "n": "ยุภาวดี พั*ธัง", "u": "โรงเรียนวัดคลองเตย", "g": "ญ", "s": "4.3", "o": []}, {"id": 25, "n": "วราพร ทุ**าย", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.3", "o": []}, {"id": 26, "n": "เกรียงศักดิ์ ภ***ตน์", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 27, "n": "อภินัทธ์ เ**ศิริ", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 28, "n": "ณัฐพงษ์ เ**รล้ำ", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 29, "n": "ธนาคาร น**นุ่น", "u": "โรงเรียนวัดคลองเตย", "g": "ช", "s": "4.3", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 30, "n": "ณัฐพล พุ่**ย้ม", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.3", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 31, "n": "อนุธิดา อู*ถา", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 32, "n": "ศศิมา โ****ขา", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 33, "n": "นพมาศ บุ***ตร์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 34, "n": "สาธิตา ซิ***จิน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 35, "n": "ณัฏฐ์รดา ป******กุล", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.4", "o": []}, {"id": 36, "n": "สถาพร สั*วร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 37, "n": "นครชัย เ***อง", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 38, "n": "นันทพัทธ์ ส***ทศ", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 39, "n": "ณัฐปคัลภ์ จั****มัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 40, "n": "อิสรา ช*******ธิน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.4", "o": []}, {"id": 41, "n": "นพรัตน์ ว*******ษฐ์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 42, "n": "มทิรา ผิ**อน", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 43, "n": "อรวรรณ ภู*****ชัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 44, "n": "ณปภัช ม***าว", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 45, "n": "ระวี อ******นต์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.5", "o": []}, {"id": 46, "n": "เฉลิมเกียรติ เ*******ทร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 47, "n": "นิทัศน์ สุ**ตร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 48, "n": "สมชัย พ***กร", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ช", "s": "4.5", "o": []}, {"id": 49, "n": "เธียรวิชญ์ บุ**กิด", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.5", "o": []}, {"id": 50, "n": "ตะวัน จ*****กร์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.5", "o": []}, {"id": 51, "n": "ปาจรีย์ วั*คูณ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.6", "o": []}, {"id": 52, "n": "ณัชพร แ**สุ่ย", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.6", "o": []}, {"id": 53, "n": "ตติยา ย**สง", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 54, "n": "ชนิสรา ศ**ชัย", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 55, "n": "อนงค์นาฏ เ**กุล", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.6", "o": []}, {"id": 56, "n": "มณฑล ท**ทวี", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 57, "n": "กัญจน์พิสิษฐ์ อั******ตน์", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 58, "n": "ทศวรรษ สิ*ธิ", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 59, "n": "สัญชัย นิ**มล", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 60, "n": "เอกสิษฐ์ หิ********นท์", "u": "ฝ่ายพัฒนาชุมชนฯ", "g": "ช", "s": "4.6", "o": []}, {"id": 61, "n": "พัทธนันท์ บุ*******นท์", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 62, "n": "วิจิตรา ห******อก", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 63, "n": "อนัญพร ก*รุธ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 64, "n": "สิรินภา น*คุณ", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 65, "n": "กรรณิการ์ บุ*มา", "u": "โรงเรียนวัดสะพาน", "g": "ญ", "s": "4.7", "o": []}, {"id": 66, "n": "บงกช ก*****ษม", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 67, "n": "คณสิธ เ***งค์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 68, "n": "เสกสรรค์ ก****ทร์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 69, "n": "ธีรภัทร แ**นุ่ม", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 70, "n": "ธีรภัทร์ ม***นธ์", "u": "โรงเรียนวัดสะพาน", "g": "ช", "s": "4.7", "o": []}, {"id": 71, "n": "สุชะฎา เ***วง", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 72, "n": "อัญชลี อ่*****อง", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 73, "n": "มนัสนันท์ ร****นท์", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 74, "n": "กิติยา อิ*****นา", "u": "ฝ่ายทะเบียน", "g": "ญ", "s": "4.8", "o": []}, {"id": 75, "n": "นที ศ****กษ์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": []}, {"id": 76, "n": "มงคลชัย เ***คน", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 77, "n": "ขจรเกียรติ อ******งศ์", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": []}, {"id": 78, "n": "เทพวรา ส*ามิ", "u": "ฝ่ายทะเบียน", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 79, "n": "อานันท์ ลื******ณิช", "u": "ฝ่ายการคลัง", "g": "ช", "s": "4.8", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 80, "n": "วราพร แ**มณี", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 81, "n": "บุญญารักษ์ เ***จ่ม", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 82, "n": "วรรณี ส*บ", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 83, "n": "วณิชชา บุ**รณ์", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 84, "n": "พรทิพา ชุ*มา", "u": "ฝ่ายโยธา", "g": "ญ", "s": "4.9", "o": []}, {"id": 85, "n": "ยศกร ศ**อน", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 86, "n": "นพณัฐ อิ**ศร", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 87, "n": "จิรกฤต ดำ******กูล", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 88, "n": "ธนกฤต แ***ยา", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": []}, {"id": 89, "n": "ปรมัตถ์ สั***ชัย", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.9", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 90, "n": "ประสิตา สุ****มา", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 91, "n": "พรพิมล พิ*ก", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 92, "n": "ปิยวรรณ ก****าย", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 93, "n": "พรพรรณ์ ค****คล", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 94, "n": "สริณี ฤ***ดช", "u": "ฝ่ายรายได้", "g": "ญ", "s": "4.10", "o": []}, {"id": 95, "n": "พิชิตชัย ส***าก", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 96, "n": "สุธากร พ*****ลัก", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 97, "n": "ทวีสิทธิ์ วั****งค์", "u": "ฝ่ายโยธา", "g": "ช", "s": "4.10", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 98, "n": "สมประสงค์ ปิ่**ก้ว", "u": "ฝ่ายรายได้", "g": "ช", "s": "4.10", "o": [[960, 1050, "ภารกิจ 20.1 ศาสนพิธี / ถวายเครื่องไทยธรรม · เตรียมการ 16.00 / พิธีสงฆ์ 16.30–17.30"]]}, {"id": 99, "n": "ประเสริฐ อ*****ยา", "u": "ฝ่ายรายได้", "g": "ช", "s": "4.10", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 100, "n": "ปรารถนา ด้******ยะ", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 101, "n": "จุฑารัตน์ ป*******งษ์", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 102, "n": "พรพรรณ เ***นสี", "u": "โรงเรียนชุมชนหมู่บ้านพัฒนา", "g": "ญ", "s": "4.11", "o": []}, {"id": 103, "n": "ธนานิษฐ์ ช*********งษ์", "u": "ฝ่ายการศึกษา", "g": "ญ", "s": "4.11", "o": []}, {"id": 104, "n": "เกศกมล ชู***ยง", "u": "ฝ่ายการศึกษา", "g": "ญ", "s": "4.11", "o": []}, {"id": 105, "n": "จเด็จ จั***าล", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 106, "n": "สมภพ ต******ตร", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 107, "n": "บดินทร์เดชา เ***นธุ์", "u": "ฝ่ายสิ่งแวดล้อมฯ", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 108, "n": "ธนบดี เ*******สม", "u": "ฝ่ายการศึกษา", "g": "ช", "s": "4.11", "o": [[990, 1050, "ภารกิจ 20.2 ศาสนพิธี / ถวายเครื่องไทยธรรม · ถวายเครื่องไทยธรรม 16.30–17.30"], [1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}, {"id": 109, "n": "สิทธิพัฒน์ พ******อด", "u": "ฝ่ายการศึกษา", "g": "ช", "s": "4.11", "o": [[1290, 1305, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานเข้าเผา 21.30"], [1320, 1335, "ภารกิจ 11 เชิญพานเข้าเผา ณ เมรุ · เชิญพานส่วนที่เหลือ 22.00"]]}], "heads": ["ศิรวิทย์ หั**ทย", "สุรสิทธิ์ ติ***าล"], "pause": [990, 1050], "start": 540, "end": 1260, "date": "2026-12-16", "place": "หน้าซุ้มถวายดอกไม้จันทน์ · จุดรวมพลที่ศาลาปิ่นแก้ว"}</script><script id="m4cfg">
 /* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ระหว่างเครื่องหมาย ' ' ด้านล่าง ===== */
-window.M4_API = 'https://script.google.com/macros/s/AKfycbxBEbkBcYiLgCyCc77Odc6nvdG8KCryhyprMwSxiFrpx-tAVQt-vtnn21gSrZSdl68ceQ/exec';
+window.M4_SERVER = 'https://watkhlongtoeinai.kt-sd-project.workers.dev';   // Cloudflare Worker (แนะนำ) เช่น https://mission4-live.xxxx.workers.dev
+window.M4_API = 'https://script.google.com/macros/s/AKfycbxBEbkBcYiLgCyCc77Odc6nvdG8KCryhyprMwSxiFrpx-tAVQt-vtnn21gSrZSdl68ceQ/exec';      // Apps Script (สำรอง) ลงท้าย /exec
 </script>
 <script id="m4js">
-/* ===== M4 shared reducer (ใช้ร่วมกันทั้งหน้าเว็บและ Apps Script — แก้ให้ตรงกันทั้งสองที่) ===== */
-function m4Blank(){return {v:1,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[]}}
+/* ===== M4 shared reducer — ใช้ร่วมกันทั้งหน้าเว็บ, Apps Script และ Cloudflare Worker (แก้ให้ตรงกันทุกที่) =====
+   ผลลัพธ์ต้องขึ้นกับ op เท่านั้น (ไม่อ่านนาฬิกาเอง) เพื่อให้ทุกเครื่องคำนวณได้เหมือนกัน */
+function m4Blank(){return {v:2,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[]}}
 function m4Reduce(S,op){
   var okSet=function(x){return typeof x==='string'&&/^4\.\d{1,2}$/.test(x)};
   var okP=function(x){return (typeof x==='number'&&x>=0&&x<1000)||(typeof x==='string'&&/^x:[a-z0-9]{4,20}$/.test(x))};
   var str=function(x,n){return String(x==null?'':x).slice(0,n)};
   var num=function(x){x=Number(x);return isFinite(x)?x:0};
+  var until=function(u){return u==null||u===''?null:num(u)};
   if(!op||typeof op.op!=='string')throw new Error('bad op');
-  var sid=op.set, t=op.op;
-  if(t!=='reset'&&!okSet(sid))throw new Error('bad set');
+  var sid=op.set, t=op.op, at=num(op.at);
+  if(t!=='reset'&&t!=='dutyresetall'&&!okSet(sid))throw new Error('bad set');
   var arr=function(k){return (S[k][sid]=(S[k][sid]||[]).slice())};
   if(t==='plus'){
     var ppl=(op.ppl||[]).filter(okP).slice(0,30);
     if(S.rounds.some(function(r){return r.id===op.id}))return S;
-    S.rounds.push({id:str(op.id,30),set:sid,tm:num(op.tm),at:num(op.at)||Date.now(),ppl:ppl,n:ppl.length});
+    S.rounds.push({id:str(op.id,30),set:sid,tm:num(op.tm),at:at,ppl:ppl,n:ppl.length});
   } else if(t==='undo'){
-    S.rounds=S.rounds.filter(function(r){return !(r.id===op.id&&r.set===sid)});
+    S.rounds=S.rounds.filter(function(r){return !(r.id===op.rid&&r.set===sid)});
   } else if(t==='abs'){
     if(!okP(op.pid))throw new Error('bad pid');
     var a=arr('absent'),k=a.indexOf(op.pid); if(k<0)a.push(op.pid); else a.splice(k,1);
@@ -2255,72 +2273,128 @@ function m4Reduce(S,op){
   } else if(t==='unsub'){
     S.subs[sid]=(S.subs[sid]||[]).filter(function(x){return x!==op.pid});
   } else if(t==='duty'){
-    S.duty[sid]={v:!!op.v,at:num(op.tm)};
+    S.duty[sid]={v:!!op.v,at:num(op.tm),until:until(op.until)};
+  } else if(t==='swap'){
+    if(!okSet(op.set2)||op.set2===sid)throw new Error('bad set2');
+    S.duty[sid]={v:false,at:num(op.tm),until:until(op.until)};
+    S.duty[op.set2]={v:true,at:num(op.tm),until:until(op.until)};
   } else if(t==='dutyreset'){
     delete S.duty[sid];
+  } else if(t==='dutyresetall'){
+    S.duty={};
   } else if(t==='reset'){
     var b=m4Blank(); for(var key in b)S[key]=b[key];
   } else throw new Error('unknown op');
-  if(op.log){S.log.unshift({id:str(op.id||(Date.now().toString(36)),30)+'L',at:Date.now(),tm:num(op.tm),t:str(op.log,160)});S.log=S.log.slice(0,300)}
+  if(op.log){S.log.unshift({id:str(op.id,30)+'L',at:at,tm:num(op.tm),t:str(op.log,160)});S.log=S.log.slice(0,300)}
   return S;
 }
 
 {
 const M4=JSON.parse(document.getElementById('m4data').textContent);
-const P=M4.people, SETS=M4.sets, PZ=M4.pause, LEAD=15, OVR=60;
+const P=M4.people, SETS=M4.sets, PZ=M4.pause, LEAD=15;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0')};
-const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+' ชม. '+(m%60?m%60+' นาที':''):m+' นาที'};
+const dur=m=>{m=Math.max(0,Math.round(m));return m>=60?Math.floor(m/60)+' ชม.'+(m%60?' '+m%60+' นาที':''):m+' นาที'};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const isDay=()=>today()===M4.date;
-let sim=isDay()?null:600, view='w', openSet=null, q='';
+const beforeDay=()=>today()<M4.date;
+let sim=beforeDay()?600:null, view='w', openSet=null, q='', showAll=false;
 const realNow=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
 const now=()=>sim==null?realNow():sim;
-/* ---------- shared state ---------- */
-const API=String(window.M4_API||'').trim(), PKEY='m4pin', LKEY='m4state-v2';
-let S=m4Blank(), rev=null, live=API?'wait':'local', lastSync=null, pin=null, busy=0;
+
+/* ================= การเชื่อมต่อ =================
+   M4_SERVER = URL ของ Cloudflare Worker (แนะนำ: สด ส่งถึงทุกเครื่องทันที)
+   M4_API    = URL ของ Apps Script (สำรอง: ดึงข้อมูลเป็นรอบ)
+   ไม่ใส่ทั้งคู่ = บันทึกในเครื่องนี้เท่านั้น */
+const SERVER=String(window.M4_SERVER||'').trim().replace(/\/+$/,''), GAS=String(window.M4_API||'').trim();
+const MODE=SERVER?'ws':GAS?'gas':'local', PKEY='m4pin', LKEY='m4state-v3';
+let base=m4Blank(), pend=[], S=m4Blank(), rev=0, live=MODE==='local'?'local':'wait', lastSync=null, viewers=null, pin=null;
 try{pin=localStorage.getItem(PKEY)}catch(e){}
-if(!API){try{const x=JSON.parse(localStorage.getItem(LKEY));if(x)S=Object.assign(m4Blank(),x)}catch(e){}}
-const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}};
+if(MODE==='local'){try{const x=JSON.parse(localStorage.getItem(LKEY));if(x)base=Object.assign(m4Blank(),x)}catch(e){}}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function recompute(){S=clone(base);for(const op of pend){try{m4Reduce(S,clone(op))}catch(e){}}}
+recompute();
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(base))}catch(e){}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(t,bad){const el=$('m4toast');el.textContent=t;el.className='show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',3200)}
+function toast(t,bad){const el=$('m4toast');el.textContent=t;el.className='show'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',3000)}
 const dlgOpen=()=>$('m4dlg').classList.contains('show');
-const typing=()=>{const a=document.activeElement;return a&&a.id==='m4q'&&a.value};
-function applyState(st,r){S=Object.assign(m4Blank(),st||{});rev=r;lastSync=Date.now();live='on'}
-async function pull(){
- if(!API)return;
- try{const r=await fetch(API+'?a=state&since='+encodeURIComponent(rev||''),{cache:'no-store'});const j=await r.json();
-  if(j.ok){if(j.same){lastSync=Date.now();live='on'}else applyState(j.state,j.rev)}else live='off'}catch(e){live='off'}
- renderSim();if(!busy&&!dlgOpen())renderBody();
+let rt=null;const soon=()=>{clearTimeout(rt);rt=setTimeout(()=>{renderSim();if(!dlgOpen())renderBody()},60)};
+function setBase(st,r){base=Object.assign(m4Blank(),st||{});rev=+r||0;lastSync=Date.now();live='on';recompute()}
+
+/* ---- Cloudflare Worker (WebSocket) ---- */
+let ws=null,backoff=800,calls={},hb=null,wantWS=false;
+function wsUrl(){return SERVER.replace(/^http/i,'ws')+'/ws'}
+function wsConnect(){
+ if(!wantWS||(ws&&(ws.readyState===0||ws.readyState===1)))return;
+ try{ws=new WebSocket(wsUrl())}catch(e){live='off';soon();return}
+ ws.onopen=()=>{backoff=800;clearInterval(hb);hb=setInterval(()=>{try{ws.send(JSON.stringify({t:'ping'}))}catch(e){}},25000)};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.n!=null)viewers=m.n;
+  if(m.rid&&calls[m.rid]){const f=calls[m.rid];delete calls[m.rid];f(m);soon();return}
+  if(m.t==='state'){setBase(m.state,m.rev)}
+  else if(m.t==='op'){
+   if(+m.rev===rev+1){try{m4Reduce(base,m.op)}catch(x){}rev=+m.rev;lastSync=Date.now();live='on';pend=pend.filter(o=>o.id!==m.op.id);recompute()}
+   else if(+m.rev>rev+1){try{ws.send(JSON.stringify({t:'sync'}))}catch(x){}}
+  }
+  else if(m.t==='pong'){lastSync=Date.now();live='on';if(+m.rev!==rev){try{ws.send(JSON.stringify({t:'sync'}))}catch(x){}}}
+  soon();
+ };
+ ws.onclose=()=>{clearInterval(hb);live=live==='on'||live==='re'?'re':'off';soon();for(const k in calls){calls[k]({ok:false,err:'net'});delete calls[k]}
+  if(wantWS)setTimeout(wsConnect,backoff);backoff=Math.min(backoff*2,10000)};
+ ws.onerror=()=>{};
 }
+function wsCall(msg){return new Promise(res=>{
+ if(!ws||ws.readyState!==1){httpOp(msg).then(res);return}
+ const rid=uid();msg.rid=rid;calls[rid]=res;
+ setTimeout(()=>{if(calls[rid]){delete calls[rid];res({ok:false,err:'timeout'})}},9000);
+ try{ws.send(JSON.stringify(msg))}catch(e){delete calls[rid];res({ok:false,err:'net'})}
+})}
+async function httpOp(msg){
+ try{const r=await fetch(SERVER+'/op',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:msg.pin,op:msg.t==='login'?{op:'login'}:msg.op})});
+  const j=await r.json();if(j.ok&&j.state){pend=pend.filter(o=>!msg.op||o.id!==msg.op.id);setBase(j.state,j.rev)}return j}catch(e){return {ok:false,err:'net'}}
+}
+async function httpState(){try{const r=await fetch(SERVER+'/state',{cache:'no-store'});const j=await r.json();if(j.ok){setBase(j.state,j.rev);if(j.n!=null)viewers=j.n}}catch(e){}soon()}
+
+/* ---- Apps Script (สำรอง) ---- */
+async function gasPull(){
+ try{const r=await fetch(GAS+'?a=state&since='+encodeURIComponent(rev||''),{cache:'no-store'});const j=await r.json();
+  if(j.ok){if(j.same){lastSync=Date.now();live='on'}else setBase(j.state,j.rev)}else live='off'}catch(e){live='off'}
+ soon();
+}
+async function gasPost(body){try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(j.ok&&j.state){pend=pend.filter(o=>!body.op||o.id!==body.op.id);setBase(j.state,j.rev)}return j}catch(e){return {ok:false,err:'net'}}}
+
+/* ---- ส่งคำสั่ง ---- */
 async function send(op,okMsg){
- op.id=op.id||uid();if(op.tm==null)op.tm=now();op.at=Date.now();
- if(!API){try{m4Reduce(S,op);saveLocal();renderBody();if(okMsg)toast(okMsg);return true}catch(e){toast('บันทึกไม่สำเร็จ',1);return false}}
+ op.id=uid();if(op.tm==null)op.tm=now();op.at=Date.now();
+ if(MODE==='local'){try{m4Reduce(base,clone(op));saveLocal();recompute();soon();if(okMsg)toast(okMsg);return true}catch(e){toast('บันทึกไม่สำเร็จ',1);return false}}
  if(!pin){askPin();return false}
- const prev=JSON.stringify(S);try{m4Reduce(S,JSON.parse(JSON.stringify(op)))}catch(e){}renderBody();busy++;
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin,op})});const j=await r.json();busy--;
-  if(j.ok){applyState(j.state,j.rev);renderSim();renderBody();if(okMsg)toast(okMsg);return true}
-  S=JSON.parse(prev);renderBody();
-  if(j.err==='pin'){pin=null;try{localStorage.removeItem(PKEY)}catch(e){}toast('PIN ไม่ถูกต้อง — ใส่ใหม่',1);askPin()}
-  else if(j.err==='locked')toast('ใส่ PIN ผิดหลายครั้ง ระบบล็อก 10 นาที',1);else toast('บันทึกไม่สำเร็จ: '+(j.err||'ลองใหม่'),1);
-  return false;
- }catch(e){busy--;S=JSON.parse(prev);renderBody();toast('ส่งข้อมูลไม่สำเร็จ — ตรวจสัญญาณเน็ตแล้วกดใหม่',1);return false}
+ pend.push(op);recompute();renderBody();
+ const res=MODE==='ws'?await wsCall({t:'op',pin,op}):await gasPost({pin,op});
+ if(res.ok){if(okMsg)toast(okMsg);soon();return true}
+ pend=pend.filter(o=>o!==op);recompute();renderBody();
+ if(res.err==='pin'){pin=null;try{localStorage.removeItem(PKEY)}catch(e){}toast('PIN ไม่ถูกต้อง — ใส่ใหม่',1);askPin()}
+ else if(res.err==='locked')toast('ใส่ PIN ผิดหลายครั้ง ระบบล็อก 10 นาที',1);
+ else if(res.err==='nopin')toast('เซิร์ฟเวอร์ยังไม่ได้ตั้ง PIN',1);
+ else if(res.err==='net'||res.err==='timeout')toast('ส่งไม่สำเร็จ — ตรวจสัญญาณเน็ตแล้วกดใหม่',1);
+ else toast('บันทึกไม่สำเร็จ: '+res.err,1);
+ return false;
 }
 function askPin(){
- $('m4dlgb').innerHTML=`<b style="font-size:17px;color:#f3d27a">ใส่ PIN ผู้ควบคุม</b><div class="muted" style="margin:6px 0 10px">เฉพาะหัวหน้าชุด-ควบคุม กำกับดูแล · ใส่ครั้งเดียว เครื่องนี้จะจำไว้</div><form id="m4pf" style="display:flex;gap:8px"><input class="q" id="m4pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" style="flex:1"><button class="btn gold" type="submit">เข้าสู่โหมดผู้ควบคุม</button></form><div style="text-align:right;margin-top:10px"><button class="btn" id="m4pno">ยกเลิก</button></div>`;
+ $('m4dlgb').innerHTML=`<div class="dh"><b>ใส่ PIN ผู้ควบคุม</b></div><p class="muted">เฉพาะหัวหน้าชุด-ควบคุม กำกับดูแล · ใส่ครั้งเดียว เครื่องนี้จะจำไว้</p><form id="m4pf" class="row"><input class="q" id="m4pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><button class="btn gold" type="submit">เข้าสู่ระบบ</button></form><div class="right"><button class="btn" id="m4pno">ยกเลิก</button></div>`;
  $('m4dlg').classList.add('show');setTimeout(()=>$('m4pin').focus(),50);$('m4pno').onclick=closeDlg;
  $('m4pf').onsubmit=async e=>{e.preventDefault();const v=$('m4pin').value.trim();if(!v)return;
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:v,op:{op:'login'}})});const j=await r.json();
-   if(j.ok){pin=v;try{localStorage.setItem(PKEY,v)}catch(e){}closeDlg();toast('เข้าสู่โหมดผู้ควบคุมแล้ว');if(j.state)applyState(j.state,j.rev);renderSim();renderBody()}
-   else toast(j.err==='locked'?'ใส่ PIN ผิดหลายครั้ง ระบบล็อก 10 นาที':'PIN ไม่ถูกต้อง',1)}catch(e){toast('เชื่อมต่อไม่ได้',1)}};
+  const j=MODE==='ws'?await wsCall({t:'login',pin:v}):await gasPost({pin:v,op:{op:'login'}});
+  if(j.ok){pin=v;try{localStorage.setItem(PKEY,v)}catch(e){}closeDlg();toast('เข้าสู่โหมดผู้ควบคุมแล้ว');soon()}
+  else toast(j.err==='locked'?'ใส่ PIN ผิดหลายครั้ง ระบบล็อก 10 นาที':j.err==='nopin'?'เซิร์ฟเวอร์ยังไม่ได้ตั้ง PIN (Secret ชื่อ PIN ใน Cloudflare)':j.err==='net'||j.err==='timeout'?'เชื่อมต่อไม่ได้':'PIN ไม่ถูกต้อง',1)};
 }
+
+/* ================= ตารางเวรและการคำนวณ ================= */
 const pname=id=>{if(typeof id==='string'&&id.startsWith('x:')){const e=S.extra.find(x=>x.id===id);return e?e.n+' (นอกรายชื่อ)':'คนนอกรายชื่อ'}return P[id]?P[id].n:String(id)};
 const pset=id=>typeof id==='number'&&P[id]?P[id].s:'';
-/* ---------- schedule ---------- */
 const setById=id=>SETS.find(s=>s.id===id);
 const inPlan=(s,t)=>s.plan.some(([a,b])=>t>=a&&t<b);
-const ovr=s=>{const o=S.duty[s.id];const t=now();return o&&t>=o.at&&t-o.at<OVR?o:null};
+const ovr=s=>{const o=S.duty[s.id];if(!o)return null;const t=now();return (o.until==null||t<o.until)?o:null};
 const onDuty=(s,t)=>{const o=ovr(s);return o?o.v:inPlan(s,t)};
 const curShift=(s,t)=>s.plan.find(([a,b])=>t>=a&&t<b);
 const nextShift=(s,t)=>s.plan.find(([a])=>a>t);
@@ -2331,183 +2405,232 @@ const personRounds=pid=>S.rounds.filter(r=>(r.ppl||[]).includes(pid)).length;
 const lastRoundAt=id=>{const r=S.rounds.filter(r=>r.set===id);return r.length?r[r.length-1].tm:-1};
 const present=s=>{const ab=S.absent[s.id]||[];return s.m.filter(p=>!ab.includes(p)).concat(S.subs[s.id]||[])};
 const activeSets=t=>SETS.filter(s=>onDuty(s,t));
-/* ---------- top bars ---------- */
+const queue=t=>activeSets(t).slice().sort((a,b)=>setRounds(a.id)-setRounds(b.id)||lastRoundAt(a.id)-lastRoundAt(b.id));
+const untilTxt=o=>o.until==null?'จนกว่าจะสั่งคืน':'ถึง '+hm(o.until)+' น.';
+function suggestion(t){
+ if(phase(t)!=='run')return null;
+ const on=activeSets(t),off=SETS.filter(s=>!onDuty(s,t));
+ if(!on.length||!off.length)return null;
+ const hi=on.slice().sort((a,b)=>setRounds(b.id)-setRounds(a.id))[0];
+ const lo=off.slice().sort((a,b)=>setRounds(a.id)-setRounds(b.id)||(nextShift(a,t)?.[0]??9999)-(nextShift(b,t)?.[0]??9999))[0];
+ const d=setRounds(hi.id)-setRounds(lo.id);
+ return d>=3?{hi,lo,d}:null;
+}
+
+/* ================= ส่วนหัว ================= */
 function renderSim(){
  const el=$('m4sim');
- const st=live==='on'?`<span class="live on">● ข้อมูลสด${lastSync?' · อัปเดต '+new Date(lastSync).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):''}${API&&pin?' · ผู้ควบคุม':''}</span>`:live==='wait'?'<span class="live">กำลังเชื่อมต่อข้อมูลกลาง…</span>':live==='local'?'<span class="live">บันทึกในเครื่องนี้ (ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์)</span>':'<span class="live off">เชื่อมต่อข้อมูลกลางไม่ได้ — แสดงข้อมูลล่าสุดที่มี / ตามตารางเวร</span>';
- if(sim==null){el.innerHTML=st+`<span>🕒 เวลาจริงของเครื่อง</span>`;return}
- el.innerHTML=st+`<span><b>จำลองเวลา</b>${isDay()?'':' (ยังไม่ถึงวันงาน 16 ธ.ค.)'}</span><input type="range" min="${M4.start-60}" max="${M4.end+30}" step="5" value="${sim}" id="m4rng" aria-label="เลื่อนเวลา"><b id="m4rv">${hm(sim)} น.</b>${isDay()?'<button id="m4simOff">กลับเวลาจริง</button>':''}`;
- $('m4rng').oninput=e=>{sim=+e.target.value;$('m4rv').textContent=hm(sim)+' น.';renderBody()};
- if($('m4simOff'))$('m4simOff').onclick=()=>{sim=null;render()};
-}
+ const conn=live==='on'?`<span class="live on">● สด${viewers!=null&&pin?' · เปิดดู '+viewers+' เครื่อง':''}</span>`:live==='wait'?'<span class="live">กำลังเชื่อมต่อ…</span>':live==='re'?'<span class="live warn">กำลังเชื่อมต่อใหม่…</span>':live==='local'?'<span class="live">บันทึกในเครื่องนี้</span>':'<span class="live off">ออฟไลน์ — แสดงข้อมูลล่าสุด</span>';
+ if(sim==null){el.innerHTML=conn;return}
+ el.innerHTML=conn+`<span class="muted">จำลองเวลา (ก่อนวันงาน · วันที่ 16 ธ.ค. จะใช้เวลาจริงอัตโนมัติ)</span><input type="range" min="${M4.start-60}" max="${M4.end+30}" step="5" value="${sim}" id="m4rng" aria-label="เลื่อนเวลา"><b id="m4rv">${hm(sim)}</b>`;
+ $('m4rng').oninput=e=>{sim=+e.target.value;$('m4rv').textContent=hm(sim);renderBody()};
+ }
 function phaseBox(t){
  const ph=phase(t);
- if(ph==='pre')return `<div class="phase ph-off"><span class="big">⏳</span>ยังไม่เริ่มถวาย · เริ่ม ${hm(M4.start)} น. (อีก ${dur(M4.start-t)}) — ชุดแรกเตรียมตัวที่เต็นท์พิธีการ</div>`;
- if(ph==='post')return `<div class="phase ph-off"><span class="big">✅</span>สิ้นสุดการถวายดอกไม้จันทน์ของภารกิจ 4 แล้ว</div>`;
- if(ph==='pause')return `<div class="phase ph-pause"><span class="big">⏸️</span>หยุดถวาย ${hm(PZ[0])}–${hm(PZ[1])} น. (พิธีบำเพ็ญกุศล) · รอบที่ 2 เริ่มหลังถวายพระเพลิงตามการถ่ายทอดสด (ประมาณ ${hm(PZ[1])} น.)</div>`;
- return `<div class="phase ph-run"><span class="big">🟢</span>กำลังถวายดอกไม้จันทน์ ${t<PZ[0]?'รอบที่ 1':'รอบที่ 2'} · ${t<PZ[0]?'หยุดถวาย '+hm(PZ[0])+' น. (อีก '+dur(PZ[0]-t)+')':'สิ้นสุด '+hm(M4.end)+' น. (อีก '+dur(M4.end-t)+')'}</div>`;
+ if(ph==='pre')return `<div class="phase ph-off">⏳ ยังไม่เริ่ม · เริ่มถวาย ${hm(M4.start)} น. (อีก ${dur(M4.start-t)})</div>`;
+ if(ph==='post')return `<div class="phase ph-off">✅ จบการถวายดอกไม้จันทน์แล้ว</div>`;
+ if(ph==='pause')return `<div class="phase ph-pause">⏸️ หยุดถวาย ${hm(PZ[0])}–${hm(PZ[1])} น. (พิธีสงฆ์) · รอบที่ 2 เริ่มหลังถวายพระเพลิง</div>`;
+ return `<div class="phase ph-run">🟢 กำลังถวาย ${t<PZ[0]?'รอบที่ 1 · หยุด '+hm(PZ[0])+' น.':'รอบที่ 2 · จบ '+hm(M4.end)+' น.'}</div>`;
 }
-/* ---------- worker ---------- */
+
+/* ================= หน้าผู้ปฏิบัติ ================= */
 function personStatus(pid,t){
- const p=P[pid],s=setById(p.s),cur=curShift(s,t),nx=nextShift(s,t),o=ovr(s);let st,cls,msg;
- const absent=(S.absent[s.id]||[]).includes(pid), subIn=Object.entries(S.subs).find(([k,a])=>a.includes(pid)&&setById(k)&&onDuty(setById(k),t));
+ const p=P[pid],s=setById(p.s),cur=curShift(s,t),nx=nextShift(s,t),o=ovr(s);
+ const absent=(S.absent[s.id]||[]).includes(pid),subIn=Object.entries(S.subs).find(([k,a])=>a.includes(pid)&&setById(k)&&onDuty(setById(k),t));
+ let st,cls,msg;
  if(phase(t)==='pause'){st='หยุดถวาย';cls='st-rest';msg=nx?`เวรถัดไป ${hm(nx[0])} น.`:''}
- else if(subIn){st='ไปช่วยชุด '+subIn[0];cls='st-on';msg='ผู้ควบคุมให้ไปแทนในชุด '+subIn[0]+' ตอนนี้'}
- else if(o&&o.v){st='ประจำจุดตอนนี้';cls='st-on';msg='ผู้ควบคุมสั่งให้เข้าประจำจุด'}
- else if(o&&!o.v){st='พัก';cls='st-rest';msg='ผู้ควบคุมสั่งให้ชุดนี้พัก'+(nx?` · เวรถัดไป ${hm(nx[0])} น.`:'')}
- else if(cur){st='ประจำจุดตอนนี้';cls='st-on';msg=`ถึง ${hm(cur[1])} น. (เหลือ ${dur(cur[1]-t)})`}
- else if(nx&&nx[0]-t<=LEAD){st='เตรียมตัว';cls='st-prep';msg=`เข้าประจำจุด ${hm(nx[0])} น. — อีก ${dur(nx[0]-t)} · ไปรวมที่เต็นท์พิธีการ`}
- else if(nx){st='พัก';cls='st-rest';msg=`เวรถัดไป ${hm(nx[0])} น. (อีก ${dur(nx[0]-t)}) · เตรียมตัว ${hm(nx[0]-LEAD)} น.`}
+ else if(subIn){st='ไปช่วยชุด '+subIn[0];cls='st-on';msg='ผู้ควบคุมให้ไปแทนในชุด '+subIn[0]}
+ else if(o&&o.v){st='ประจำจุดตอนนี้';cls='st-on';msg='ผู้ควบคุมเรียกเข้าประจำจุด · '+untilTxt(o)}
+ else if(o&&!o.v){st='พัก';cls='st-rest';msg='ผู้ควบคุมสั่งพัก · '+untilTxt(o)}
+ else if(cur){st='ประจำจุดตอนนี้';cls='st-on';msg=`ถึง ${hm(cur[1])} น. · เหลือ ${dur(cur[1]-t)}`}
+ else if(nx&&nx[0]-t<=LEAD){st='เตรียมตัว';cls='st-prep';msg=`เข้าเวร ${hm(nx[0])} น. (อีก ${dur(nx[0]-t)}) · ไปรวมที่ศาลาปิ่นแก้ว`}
+ else if(nx){st='พัก';cls='st-rest';msg=`เวรถัดไป ${hm(nx[0])} น. (อีก ${dur(nx[0]-t)})`}
  else {st='ครบเวรแล้ว';cls='st-done';msg='ไม่มีเวรภารกิจ 4 เหลือ'}
  return {st,cls,msg,oth:otherNow(pid,t),s,absent};
 }
 function meCard(pid,t){
- const p=P[pid],x=personStatus(pid,t),row=p.g==='ญ'?'แถวที่ 1 (หญิง) · เชิญผ้าขาว / พานที่เต็ม':p.g==='ช'?'แถวที่ 2 (ชาย) · เชิญพานเปล่า':'';
- const sl=x.s.plan.map(([a,b])=>{const c=t>=b?'#666':t>=a?'#4fd18a':(a-t<=LEAD?'#ffc24a':'#5a7f9f');return `<div class="sl"><span class="d" style="background:${c}"></span><b>${hm(a)}–${hm(b)} น.</b><span class="muted">${t>=b?'ผ่านแล้ว':t>=a?'ตอนนี้':''}</span></div>`}).join('');
- const oth=p.o.length?`<div class="muted" style="margin-top:6px">ภารกิจอื่น: ${p.o.map(o=>esc(hm(o[0])+'–'+hm(o[1])+' '+o[2])).join(' · ')}</div>`:'';
- return `<div class="me"><div><b style="font-size:17px">${esc(p.n)}</b> <span class="muted">${esc(p.u)}</span></div><div>ชุด <b style="font-size:18px">${p.s}</b> ${row?'· '+row:''}</div><span class="st ${x.cls}">${esc(x.st)}</span><div>${esc(x.msg)}</div>${x.absent?'<div class="warnbox">ผู้ควบคุมบันทึกว่าคุณยังไม่อยู่ที่จุด — ถ้ามาแล้วแจ้งผู้ควบคุม</div>':''}${x.oth?`<div class="warnbox">ตอนนี้มีภารกิจอื่น: ${esc(x.oth[2])} (${hm(x.oth[0])}–${hm(x.oth[1])} น.)</div>`:''}<div style="margin-top:6px">${sl}</div>${live!=='off'&&live!=='wait'?`<div class="muted">เดินแล้ว ${personRounds(pid)} รอบ</div>`:''}${oth}</div>`;
+ const p=P[pid],x=personStatus(pid,t),row=p.g==='ญ'?'แถว 1 · เชิญผ้าขาว/พานเต็ม':p.g==='ช'?'แถว 2 · เชิญพานเปล่า':'';
+ const sl=x.s.plan.map(([a,b])=>`<span class="pill ${t>=b?'past':t>=a?'now':a-t<=LEAD?'prep':''}">${hm(a)}–${hm(b)}</span>`).join('');
+ return `<div class="me ${x.cls}"><div class="mtop"><b class="mn">${esc(p.n)}</b><span class="muted">ชุด ${p.s} · ${esc(row)}</span></div>
+  <div class="mst">${esc(x.st)}</div><div class="mmsg">${esc(x.msg)}</div>
+  ${x.absent?'<div class="warnbox">ผู้ควบคุมบันทึกว่ายังไม่อยู่ที่จุด — ถ้ามาแล้วแจ้งผู้ควบคุม</div>':''}
+  ${x.oth?`<div class="warnbox">ตอนนี้มีภารกิจอื่น: ${esc(x.oth[2])}</div>`:''}
+  <div class="pills">${sl}</div>${live!=='off'&&live!=='wait'?`<div class="muted">เดินแล้ว ${personRounds(pid)} รอบ</div>`:''}</div>`;
 }
 function gantt(t){
  const a=M4.start,b=M4.end,W=b-a,pc=m=>((m-a)/W*100).toFixed(2)+'%';
  let h='<div class="gantt">';
- for(const s of SETS){h+=`<div class="gr"><span class="lb">${s.id}</span><div class="tr"><div class="pz" style="left:${pc(PZ[0])};width:${((PZ[1]-PZ[0])/W*100).toFixed(2)}%"></div>`;
+ for(const s of SETS){const o=ovr(s);h+=`<div class="gr"><span class="lb">${s.id}</span><div class="tr"><div class="pz" style="left:${pc(PZ[0])};width:${((PZ[1]-PZ[0])/W*100).toFixed(2)}%"></div>`;
   for(const [x,y] of s.plan)h+=`<div class="b ${t>=y?'past':t>=x?'now':''}" style="left:${pc(x)};width:${((y-x)/W*100).toFixed(2)}%"></div>`;
-  if(t>=a&&t<=b)h+=`<div class="nowl" style="left:${pc(t)}"></div>`;h+='</div></div>'}
- return h+`<div class="axis">${[9,11,13,15,17,19,21].map(x=>'<span>'+String(x).padStart(2,'0')+'.00</span>').join('')}</div></div>`;
+  if(t>=a&&t<=b)h+=`<div class="nowl" style="left:${pc(t)}"></div>`;h+=`</div><span class="gx">${o?(o.v?'เรียก':'พัก'):''}</span></div>`}
+ return h+`<div class="axis">${[9,11,13,15,17,19,21].map(x=>'<span>'+String(x).padStart(2,'0')+'</span>').join('')}</div></div>`;
 }
-function queue(t){return activeSets(t).slice().sort((a,b)=>setRounds(a.id)-setRounds(b.id)||lastRoundAt(a.id)-lastRoundAt(b.id)||(curShift(a,t)?.[0]??0)-(curShift(b,t)?.[0]??0))}
 function renderWorker(){
- const t=now(),ph=phase(t);
- const on=activeSets(t),prep=SETS.filter(s=>{const n=nextShift(s,t);return n&&n[0]-t<=LEAD&&!onDuty(s,t)&&!ovr(s)});
- let h=phaseBox(t);
- if((live==='on'||live==='local')&&ph==='run'){const Q=queue(t);if(Q.length)h+=`<div class="sec">➡️ ชุดที่ต้องเดินรอบถัดไป <span class="hint">ตามที่ผู้ควบคุมบันทึก</span></div><div class="queue">${Q.map((s,i)=>`<span class="qi ${i===0?'first':''}">${i===0?'คิวแรก ':''}ชุด ${s.id}</span>`).join('<span>→</span>')}</div>`}
- h+=`<div class="sec">🔎 ค้นหาชื่อตัวเอง <span class="hint">พิมพ์ชื่อหรือชุด เช่น 4.3</span></div><input class="q" id="m4q" placeholder="พิมพ์ชื่อ หรือ หมายเลขชุด…" value="${esc(q)}"><div class="res" id="m4res"></div>`;
- h+=`<div class="sec">🟢 ประจำจุดตอนนี้</div>`;
- h+= ph==='run'&&on.length?`<div class="grid g3">${on.map(s=>{const c=curShift(s,t),o=ovr(s),ab=(S.absent[s.id]||[]).length;return `<div class="tile t-on"><span class="sid">ชุด ${s.id}</span><span class="cnt">${o?'ผู้ควบคุมสั่งเข้าประจำจุด':c?'ถึง '+hm(c[1])+' น. · เหลือ '+dur(c[1]-t):''}</span><span class="muted" style="color:#d6f5e3">มา ${present(s).length}/10 คน${live!=='off'&&live!=='wait'?' · เดินแล้ว '+setRounds(s.id)+' รอบ':''}${ab?' · ขาด '+ab:''}</span></div>`}).join('')}</div>`:`<div class="card muted">${ph==='pause'?'หยุดถวาย — ทุกชุดพัก (ผู้มีชื่อในภารกิจ 20 ไปพิธีสงฆ์)':'ยังไม่มีชุดประจำจุด'}</div>`;
- h+=`<div class="sec">🟡 เตรียมตัว <span class="hint">ไปรวมที่เต็นท์พิธีการก่อนเวลา ${LEAD} นาที</span></div>`;
- h+= prep.length?`<div class="grid g3">${prep.map(s=>{const n=nextShift(s,t);return `<div class="tile t-prep"><span class="sid">ชุด ${s.id}</span><span class="cnt">เข้าประจำจุด ${hm(n[0])} น.</span><span>อีก ${dur(n[0]-t)}</span></div>`}).join('')}</div>`:'<div class="card muted">ยังไม่มีชุดที่ต้องเตรียมตัวใน '+LEAD+' นาทีนี้</div>';
- const nexts=SETS.map(s=>({s,n:nextShift(s,t)})).filter(x=>x.n&&!prep.includes(x.s)&&!onDuty(x.s,t)).sort((a,b)=>a.n[0]-b.n[0]).slice(0,6);
- if(nexts.length)h+=`<div class="sec">⏭️ คิวเวรถัดไป</div><div class="grid g3">${nexts.map(({s,n})=>`<div class="tile t-rest"><span class="sid" style="font-size:20px">ชุด ${s.id}</span><span>${hm(n[0])}–${hm(n[1])} น.</span><span class="muted">อีก ${dur(n[0]-t)}</span></div>`).join('')}</div>`;
- h+=`<div class="sec">🗓️ ตารางเวรทั้ง 11 ชุด <span class="hint">เขียว = ตอนนี้ · เส้นแดง = เวลาปัจจุบัน · ลายส้ม = หยุดถวาย</span></div><div class="card">${gantt(t)}</div>`;
- h+=`<div class="infobox">ตารางเป็นตัวอย่าง หัวหน้าชุดอาจปรับเวรหน้างาน — ถ้าผู้ควบคุมสั่งเปลี่ยน หน้านี้จะแสดงตามที่สั่งทันที<br>ผู้ควบคุม: ${M4.heads.map(n=>'<span class="hdB">'+esc(n)+'</span>').join(' ')} (หัวหน้าชุด-ควบคุม กำกับดูแล)</div>`;
+ const t=now(),ph=phase(t),on=activeSets(t);
+ const prep=SETS.filter(s=>{const n=nextShift(s,t);return n&&n[0]-t<=LEAD&&!onDuty(s,t)&&!ovr(s)});
+ let h=`<div class="search"><input class="q big" id="m4q" placeholder="🔎 พิมพ์ชื่อตัวเอง หรือเลขชุด เช่น 4.3" value="${esc(q)}" autocomplete="off"></div><div class="res" id="m4res"></div>`;
+ h+=phaseBox(t);
+ if(ph==='run'){
+  h+=`<h3>ประจำจุดตอนนี้</h3>`+(on.length?`<div class="tiles">${on.map(s=>{const c=curShift(s,t),o=ovr(s);return `<div class="tile t-on"><span class="sid">${s.id}</span><span>${o?'ผู้ควบคุมเรียก':c?'ถึง '+hm(c[1]):''}</span><span class="sm2">มา ${present(s).length}/10${live==='on'||live==='local'?' · '+setRounds(s.id)+' รอบ':''}</span></div>`}).join('')}</div>`:'<div class="card muted">ยังไม่มีชุดประจำจุด</div>');
+  if(live==='on'||live==='local'){const Q=queue(t);if(Q.length>1)h+=`<div class="qline">คิวเดินรอบถัดไป: ${Q.map((s,i)=>`<b class="${i?'':'q1'}">${s.id}</b>`).join(' → ')}</div>`}
+  h+=`<h3>เตรียมตัว <span class="muted">(ไปรวมที่ศาลาปิ่นแก้ว)</span></h3>`+(prep.length?`<div class="tiles">${prep.map(s=>{const n=nextShift(s,t);return `<div class="tile t-prep"><span class="sid">${s.id}</span><span>เข้าเวร ${hm(n[0])}</span><span class="sm2">อีก ${dur(n[0]-t)}</span></div>`}).join('')}</div>`:'<div class="card muted">ไม่มีชุดที่ต้องเตรียมตัวใน '+LEAD+' นาทีนี้</div>');
+  const rested=SETS.filter(s=>{const o=ovr(s);return o&&!o.v});
+  if(rested.length)h+=`<div class="infobox">ผู้ควบคุมสั่งพัก: ${rested.map(s=>'ชุด '+s.id+' ('+untilTxt(ovr(s))+')').join(' · ')}</div>`;
+ }
+ h+=`<details class="card" ${showAll?'open':''} id="m4all"><summary>🗓️ ตารางเวรทั้ง 11 ชุด</summary>${gantt(t)}<p class="muted">เขียว = ตอนนี้ · เส้นแดง = เวลาปัจจุบัน · ลายส้ม = หยุดถวาย · ตารางเป็นตัวอย่าง ให้ฟังคำสั่งผู้ควบคุมเป็นหลัก</p></details>`;
+ h+=`<p class="muted center">ผู้ควบคุม: ${M4.heads.map(n=>'<span class="hdB">'+esc(n)+'</span>').join(' ')}</p>`;
  const f=document.activeElement&&document.activeElement.id==='m4q',pos=f?document.activeElement.selectionStart:0;
  $('m4w').innerHTML=h;
- const qi=$('m4q');qi.oninput=()=>{q=qi.value;renderRes()};if(f){qi.focus();try{qi.setSelectionRange(pos,pos)}catch(e){}}renderRes();
+ const qi=$('m4q');qi.oninput=()=>{q=qi.value;renderRes()};if(f){qi.focus();try{qi.setSelectionRange(pos,pos)}catch(e){}}
+ $('m4all').ontoggle=e=>{showAll=e.target.open};renderRes();
 }
 function renderRes(){
  const el=$('m4res');if(!el)return;const t=now(),k=q.trim();
  if(!k){el.innerHTML='';return}
  let ids;if(/^4\.\d{1,2}$/.test(k)){const s=setById(k);ids=s?s.m:[]}else ids=P.filter(p=>p.n.includes(k)).map(p=>p.id);
- el.innerHTML=ids.length?ids.slice(0,12).map(id=>meCard(id,t)).join(''):'<div class="muted">ไม่พบชื่อในภารกิจ 4</div>';
+ el.innerHTML=ids.length?ids.slice(0,12).map(id=>meCard(id,t)).join(''):'<div class="card muted">ไม่พบชื่อในภารกิจ 4</div>';
 }
-/* ---------- controller ---------- */
-function fairness(){
- const t=now(),r=SETS.map(s=>setRounds(s.id)),tot=r.reduce((a,b)=>a+b,0),avg=tot/SETS.length;
- const dm=SETS.map(s=>s.plan.reduce((a,[x,y])=>a+Math.max(0,Math.min(y,t)-x),0)),dsum=dm.reduce((a,b)=>a+b,0)||1;
- const ex=dm.map(d=>tot*d/dsum),mx=Math.max(1,...r,...ex);
- const rows=SETS.map((s,i)=>{const v=r[i],e=ex[i],cls=tot>=SETS.length&&v<=e-2?'low':tot>=SETS.length&&v>=e+2?'high':'';return `<div class="br"><span class="lb">${s.id}</span><div class="tr"><div class="f ${cls}" style="width:${v/mx*100}%"></div><div class="avg" style="left:${e/mx*100}%"></div></div><b style="width:24px;text-align:right">${v}</b></div>`}).join('');
- return {tot,avg,html:`<div class="bars">${rows}</div><div class="muted" style="margin-top:6px">ขีดทอง = จำนวนรอบที่ควรได้ตามเวลาที่ชุดนั้นประจำจุดมาแล้ว · ส้ม = น้อยกว่าที่ควร 2 รอบขึ้นไป · ม่วง = มากกว่าที่ควร 2 รอบขึ้นไป</div>`};
-}
-function lowPeople(){const out=[];for(const s of SETS){const sr=setRounds(s.id);if(sr<2)continue;for(const pid of s.m){const pr=S.rounds.filter(r=>r.set===s.id&&(r.ppl||[]).includes(pid)).length;if(pr/sr<0.6)out.push({pid,s:s.id,pr,sr})}}return out.sort((a,b)=>a.pr/a.sr-b.pr/b.sr)}
-function setCard(s,t,isQ){
- const on=onDuty(s,t),cur=curShift(s,t),nx=nextShift(s,t),ab=S.absent[s.id]||[],sb=S.subs[s.id]||[],pres=s.m.length-ab.length+sb.length,o=ovr(s);
- const chips=[on?'<span class="chip on">ประจำจุด</span>':'<span class="chip">พัก</span>'];
- if(o)chips.push('<span class="chip ok">ปรับเวรหน้างาน</span>');
- if(ab.length)chips.push(`<span class="chip warn">ขาด ${ab.length}</span>`);
- if(sb.length)chips.push(`<span class="chip ok">คนแทน ${sb.length}</span>`);
- if(isQ)chips.push('<span class="chip" style="background:#f3d27a;color:#2a1a05">คิวเดินถัดไป</span>');
- const tm=cur?`ถึง ${hm(cur[1])} น.`:nx?`เวรถัดไป ${hm(nx[0])} น.`:'ครบเวรตามตาราง';
- const mem=s.m.map(pid=>{const a=ab.includes(pid),oth=otherNow(pid,t);return `<div class="mr ${a?'abs':''}"><span class="nm">${esc(P[pid].n)} <span class="muted">${P[pid].g==='ญ'?'(ญ)':P[pid].g==='ช'?'(ช)':''}</span>${oth?`<br><span class="muted" style="color:#ffb27a">มีภารกิจอื่นตอนนี้: ${esc(oth[2])}</span>`:''}</span><span class="pr">${personRounds(pid)} รอบ</span><button class="tg ${a?'out':'in'}" data-act="abs" data-s="${s.id}" data-p="${pid}">${a?'ขาด':'มา'}</button></div>`}).join('');
- const subs=sb.map(pid=>`<div class="mr"><span class="nm">↪ ${esc(pname(pid))} <span class="muted">${pset(pid)?'จากชุด '+pset(pid):''}</span></span><span class="pr">${personRounds(pid)} รอบ</span><button class="tg out" data-act="unsub" data-s="${s.id}" data-p="${esc(pid)}">เอาออก</button></div>`).join('');
- return `<div class="sc ${on?'on':''} ${openSet===s.id?'open':''}">
-  <div class="top"><span class="sid">ชุด ${s.id}</span>${chips.join('')}<span class="muted" style="margin-left:auto">${tm}</span></div>
-  <div class="rnd"><button class="minus" data-act="undo" data-s="${s.id}" aria-label="ยกเลิกรอบล่าสุดของชุด ${s.id}">−1</button><span class="num">${setRounds(s.id)}</span><button class="plus" data-act="plus" data-s="${s.id}">✓ เดินแล้ว +1 รอบ</button></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="cnt" style="color:${pres<10?'#ffb27a':'#bff0d3'}">มา ${pres}/10 คน</span><span class="muted">${s.m.length-ab.length} ในชุด${sb.length?' + แทน '+sb.length:''}</span><button class="btn sm" data-act="open" data-s="${s.id}" style="margin-left:auto">${openSet===s.id?'ซ่อนรายชื่อ':'เช็กชื่อ / คนแทน'}</button></div>
-  <div class="mem">${mem}${subs}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm gold" data-act="sub" data-s="${s.id}">+ ใช้คนแทน</button><button class="btn sm" data-act="duty" data-s="${s.id}">${on?'สั่งพัก (ออกจากจุด)':'สั่งเข้าประจำจุด'}</button>${o?`<button class="btn sm" data-act="dutyreset" data-s="${s.id}">คืนตามตาราง</button>`:''}</div>${o?`<div class="muted" style="margin-top:4px">คำสั่งนี้มีผล ${OVR} นาที (ถึง ${hm(o.at+OVR)} น.) แล้วกลับไปตามตาราง</div>`:''}</div>
+
+/* ================= หน้าผู้ควบคุม ================= */
+function onCard(s,t,isQ){
+ const ab=S.absent[s.id]||[],sb=S.subs[s.id]||[],pres=s.m.length-ab.length+sb.length,o=ovr(s),cur=curShift(s,t),op=openSet===s.id;
+ const mem=s.m.map(pid=>{const a=ab.includes(pid),oth=otherNow(pid,t);return `<div class="mr ${a?'abs':''}"><span class="nm">${esc(P[pid].n)} <span class="muted">${P[pid].g==='ญ'?'ญ':P[pid].g==='ช'?'ช':''}</span>${oth?`<small class="wtxt">มีภารกิจอื่น: ${esc(oth[2])}</small>`:''}</span><span class="pr">${personRounds(pid)}</span><button class="tg ${a?'out':'in'}" data-act="abs" data-s="${s.id}" data-p="${pid}">${a?'ขาด':'มา'}</button></div>`}).join('')
+  +sb.map(pid=>`<div class="mr"><span class="nm">↪ ${esc(pname(pid))} <span class="muted">${pset(pid)?'จาก '+pset(pid):''}</span></span><span class="pr">${personRounds(pid)}</span><button class="tg out" data-act="unsub" data-s="${s.id}" data-p="${esc(pid)}">ลบ</button></div>`).join('');
+ return `<div class="oc ${isQ?'q1':''}">
+  <div class="oh"><span class="sid">ชุด ${s.id}</span>${isQ?'<span class="chip gold">คิวถัดไป</span>':''}${o?'<span class="chip ok">เรียกหน้างาน</span>':''}<span class="muted r">${o?untilTxt(o):cur?'ถึง '+hm(cur[1]):''}</span></div>
+  <div class="rnd"><span class="num">${setRounds(s.id)}</span><span class="nl">รอบ</span><button class="plus" data-act="plus" data-s="${s.id}">✓ เดินแล้ว +1</button></div>
+  <div class="ob"><span class="cnt ${pres<10?'bad':''}">มา ${pres}/10</span><button class="btn sm" data-act="open" data-s="${s.id}">${op?'ซ่อน':'เช็กชื่อ'}</button><button class="btn sm" data-act="rest" data-s="${s.id}">พักชุดนี้</button><button class="btn sm ghost" data-act="undo" data-s="${s.id}" aria-label="ยกเลิกรอบล่าสุด">−1</button></div>
+  ${op?`<div class="mem">${mem}<div class="row"><button class="btn sm gold" data-act="sub" data-s="${s.id}">+ ใช้คนแทน</button></div></div>`:''}
  </div>`;
 }
+function offRow(s,t){
+ const o=ovr(s),nx=nextShift(s,t),ab=(S.absent[s.id]||[]).length,op=openSet===s.id;
+ const note=o&&!o.v?`<span class="chip warn">สั่งพัก · ${untilTxt(o)}</span>`:nx?`<span class="muted">เวร ${hm(nx[0])}</span>`:'<span class="muted">ครบเวร</span>';
+ return `<div class="orow"><span class="sid">${s.id}</span><span class="rr"><b>${setRounds(s.id)}</b> รอบ</span>${note}${ab?`<span class="chip warn">ขาด ${ab}</span>`:''}<span class="sp"></span><button class="btn sm" data-act="open" data-s="${s.id}">${op?'ซ่อน':'เช็กชื่อ'}</button><button class="btn sm gold" data-act="call" data-s="${s.id}">เรียกเข้า</button>${op?`<div class="mem w100">${s.m.map(pid=>{const a=(S.absent[s.id]||[]).includes(pid);return `<div class="mr ${a?'abs':''}"><span class="nm">${esc(P[pid].n)}</span><span class="pr">${personRounds(pid)}</span><button class="tg ${a?'out':'in'}" data-act="abs" data-s="${s.id}" data-p="${pid}">${a?'ขาด':'มา'}</button></div>`}).join('')}</div>`:''}</div>`;
+}
+function fairness(){
+ const t=now(),r=SETS.map(s=>setRounds(s.id)),tot=r.reduce((a,b)=>a+b,0),mx=Math.max(1,...r),avg=tot/SETS.length;
+ const rows=SETS.map((s,i)=>`<div class="br"><span class="lb">${s.id}</span><div class="tr"><div class="f ${tot>=SETS.length&&r[i]<=avg-2?'low':tot>=SETS.length&&r[i]>=avg+2?'high':''} ${onDuty(s,t)?'on':''}" style="width:${r[i]/mx*100}%"></div><div class="avg" style="left:${avg/mx*100}%"></div></div><b>${r[i]}</b></div>`).join('');
+ return {tot,avg,html:`<div class="bars">${rows}</div><p class="muted">ขีดทอง = ค่าเฉลี่ย ${avg.toFixed(1)} รอบ · ส้ม = น้อยกว่าเฉลี่ย 2 รอบขึ้นไป · ม่วง = มากกว่าเฉลี่ย 2 รอบขึ้นไป · แถบเขียว = ประจำจุดอยู่</p>`};
+}
+function lowPeople(){const out=[];for(const s of SETS){const sr=setRounds(s.id);if(sr<2)continue;for(const pid of s.m){const pr=S.rounds.filter(r=>r.set===s.id&&(r.ppl||[]).includes(pid)).length;if(pr/sr<0.6)out.push({pid,s:s.id,pr,sr})}}return out.sort((a,b)=>a.pr/a.sr-b.pr/b.sr)}
 function renderCtl(){
- const t=now(),Q=queue(t),fa=fairness(),lp=lowPeople(),short=SETS.filter(s=>onDuty(s,t)&&present(s).length<10);
- let h=API&&!pin?`<div class="warnbox">ดูได้อย่างเดียว — กดปุ่มใดก็ได้เพื่อใส่ PIN ผู้ควบคุม</div>`:live==='off'?`<div class="warnbox">เชื่อมต่อข้อมูลกลางไม่ได้ — ตรวจสัญญาณเน็ต</div>`:'';
+ const t=now(),ph=phase(t),Q=queue(t),on=activeSets(t),off=SETS.filter(s=>!onDuty(s,t)).sort((a,b)=>(nextShift(a,t)?.[0]??9999)-(nextShift(b,t)?.[0]??9999)),fa=fairness(),sg=suggestion(t);
+ let h='';
+ if(MODE!=='local'&&!pin)h+=`<div class="warnbox">ดูได้อย่างเดียว · <button class="btn sm gold" data-act="login">ใส่ PIN ผู้ควบคุม</button></div>`;
  h+=phaseBox(t);
- h+=`<div class="kpis"><div class="kpi">เดินรวม<b>${fa.tot} รอบ</b></div><div class="kpi">เฉลี่ย/ชุด<b>${fa.avg.toFixed(1)}</b></div><div class="kpi">ประจำจุดตอนนี้<b>${activeSets(t).map(s=>s.id).join(', ')||'–'}</b></div><div class="kpi">ขาดรวม<b>${Object.values(S.absent).reduce((a,b)=>a+b.length,0)} คน</b></div></div>`;
- h+=`<div class="sec">➡️ คิวเดินรอบถัดไป <span class="hint">ชุดที่ประจำจุดและเดินน้อยที่สุดไปก่อน · เท่ากันให้ชุดที่เดินนานแล้วไปก่อน</span></div>`;
- h+= Q.length?`<div class="queue">${Q.map((s,i)=>`<span class="qi ${i===0?'first':''}">${i===0?'ส่ง ':''}ชุด ${s.id} <span style="font-weight:400">(${setRounds(s.id)} รอบ)</span></span>`).join('<span>→</span>')}</div>`:'<div class="card muted">ไม่มีชุดประจำจุดตอนนี้</div>';
- if(short.length)h+=`<div class="warnbox">⚠️ ชุดที่ประจำจุดแต่คนไม่ครบ 10: ${short.map(s=>'ชุด '+s.id+' (มา '+present(s).length+')').join(' · ')} — กด "เช็กชื่อ / คนแทน" เพื่อเลือกคนแทนจากชุดที่พักอยู่</div>`;
- const sorted=SETS.slice().sort((a,b)=>(onDuty(b,t)-onDuty(a,t))||((nextShift(a,t)?.[0]??9999)-(nextShift(b,t)?.[0]??9999)));
- h+=`<div class="sec">🧾 เช็กการเดินแต่ละชุด <span class="hint">กด "เดินแล้ว +1" ทุกครั้งที่ชุดสับเปลี่ยนพานเสร็จ 1 รอบ · นับให้ทุกคนที่มาในรอบนั้น · ทุกเครื่องเห็นพร้อมกัน</span></div><div class="grid g3 scg">${sorted.map(s=>setCard(s,t,Q[0]===s)).join('')}</div>`;
- h+=`<div class="sec">⚖️ ความเท่าเทียม (รอบต่อชุด)</div><div class="card">${fa.html}</div>`;
- h+=`<div class="sec">👀 คนที่ร่วมเดินน้อยกว่าชุดตัวเอง <span class="hint">ไม่ถึง 60% ของรอบที่ชุดเดิน (นับเมื่อชุดเดินแล้ว 2 รอบขึ้นไป)</span></div>`;
- h+= lp.length?`<div class="card"><table class="pp"><tr><th>ชื่อ</th><th>ชุด</th><th>ร่วมเดิน</th></tr>${lp.map(x=>`<tr><td>${esc(P[x.pid].n)}</td><td>${x.s}</td><td><b style="color:#ffb27a">${x.pr}/${x.sr}</b></td></tr>`).join('')}</table></div>`:'<div class="card muted">ยังไม่มี — ทุกคนร่วมเดินตามชุดของตัวเอง</div>';
+ h+=`<div class="kpis"><div class="kpi"><span>เดินรวม</span><b>${fa.tot}</b></div><div class="kpi"><span>ขาดรวม</span><b>${Object.values(S.absent).reduce((a,b)=>a+b.length,0)}</b></div><div class="kpi"><span>ประจำจุด</span><b>${on.length} ชุด</b></div></div>`;
+ if(sg)h+=`<div class="alert"><div>⚖️ <b>ชุด ${sg.hi.id}</b> เดินแล้ว <b>${setRounds(sg.hi.id)}</b> รอบ แต่ <b>ชุด ${sg.lo.id}</b> ที่พักอยู่เพิ่งเดิน <b>${setRounds(sg.lo.id)}</b> รอบ (ต่างกัน ${sg.d})</div><div class="row"><button class="btn gold" data-act="swapq" data-s="${sg.hi.id}" data-p="${sg.lo.id}">ให้ ${sg.hi.id} พัก · เรียก ${sg.lo.id} เข้าแทน</button><button class="btn sm" data-act="rest" data-s="${sg.hi.id}">ตัวเลือกอื่น</button></div></div>`;
+ const short=on.filter(s=>present(s).length<10);
+ if(short.length)h+=`<div class="warnbox">⚠️ คนไม่ครบ: ${short.map(s=>'ชุด '+s.id+' (มา '+present(s).length+')').join(' · ')} — กด "เช็กชื่อ" แล้ว "+ ใช้คนแทน"</div>`;
+ h+=`<h3>ประจำจุดตอนนี้ ${Q.length>1?`<span class="muted">· คิวเดิน: ${Q.map(s=>s.id).join(' → ')}</span>`:''}</h3>`;
+ h+=on.length?`<div class="ocs">${Q.map((s,i)=>onCard(s,t,i===0&&ph==='run')).join('')}</div>`:`<div class="card muted">${ph==='pause'?'หยุดถวาย':'ไม่มีชุดประจำจุด'}</div>`;
+ h+=`<h3>ชุดที่พักอยู่ <span class="muted">· กด "เรียกเข้า" เพื่อสลับกับชุดที่เดินเยอะ</span></h3><div class="card list">${off.map(s=>offRow(s,t)).join('')||'<span class="muted">–</span>'}</div>`;
+ const ov=SETS.filter(s=>ovr(s));
+ if(ov.length)h+=`<h3>ปรับเวรหน้างานอยู่ <button class="btn sm" data-act="resetall">คืนตารางทั้งหมด</button></h3><div class="card list">${ov.map(s=>{const o=ovr(s);return `<div class="orow"><span class="sid">${s.id}</span><span class="chip ${o.v?'ok':'warn'}">${o.v?'เรียกเข้า':'พัก'}</span><span class="muted">${untilTxt(o)}</span><span class="sp"></span><button class="btn sm" data-act="dutyreset" data-s="${s.id}">คืนตาราง</button></div>`}).join('')}</div>`;
+ h+=`<details class="card"><summary>⚖️ ความเท่าเทียมรายชุด</summary>${fa.html}</details>`;
+ const lp=lowPeople();
+ h+=`<details class="card" ${lp.length?'open':''}><summary>👀 คนที่ร่วมเดินน้อยกว่าชุดตัวเอง ${lp.length?'('+lp.length+')':''}</summary>${lp.length?`<table class="pp"><tr><th>ชื่อ</th><th>ชุด</th><th>ร่วมเดิน</th></tr>${lp.map(x=>`<tr><td>${esc(P[x.pid].n)}</td><td>${x.s}</td><td><b class="wtxt">${x.pr}/${x.sr}</b></td></tr>`).join('')}</table>`:'<p class="muted">ยังไม่มี (นับคนที่ร่วมเดินไม่ถึง 60% ของรอบของชุด เมื่อชุดเดินแล้ว 2 รอบขึ้นไป)</p>'}</details>`;
  const helpers=Object.entries(S.subs).flatMap(([sid,arr])=>arr.map(p=>({p,sid})));
- if(helpers.length)h+=`<div class="sec">🤝 คนที่ไปช่วยชุดอื่น</div><div class="card"><table class="pp"><tr><th>ชื่อ</th><th>ชุดเดิม</th><th>ไปช่วยชุด</th><th>รอบรวม</th></tr>${helpers.map(x=>`<tr><td>${esc(pname(x.p))}</td><td>${pset(x.p)||'–'}</td><td>${x.sid}</td><td>${personRounds(x.p)}</td></tr>`).join('')}</table></div>`;
- h+=`<div class="sec">🕘 บันทึกล่าสุด <span class="hint">จากผู้ควบคุมทุกเครื่อง</span></div><div class="card log">${S.log.length?S.log.slice(0,60).map(l=>`<div><b>${hm(l.tm)}</b> ${esc(l.t)}</div>`).join(''):'<span class="muted">ยังไม่มีบันทึก</span>'}</div>`;
- h+=`<div class="sec">📤 สรุป</div><div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn gold" data-act="copy">📋 คัดลอกสรุปส่งกลุ่มไลน์</button><button class="btn" data-act="export">⬇️ สำรองข้อมูล (.json)</button>${API?'':'<button class="btn" data-act="import">⬆️ นำเข้าไฟล์สำรอง</button>'}<button class="btn red" data-act="reset">ล้างข้อมูลทั้งหมด</button>${API&&pin?'<button class="btn" data-act="logout">ออกจากโหมดผู้ควบคุม</button>':''}</div><textarea id="m4sum" readonly style="display:none"></textarea><input type="file" id="m4file" accept=".json,application/json" style="display:none"><div class="infobox">${API?'ข้อมูลเก็บที่ Google Sheet ผ่าน Apps Script · ทุกเครื่องที่เปิดหน้านี้เห็นข้อมูลเดียวกัน (ผู้ควบคุมอัปเดตทุก 4 วินาที ผู้ปฏิบัติทุก 10 วินาที)':'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ (M4_API) — ข้อมูลเก็บในเครื่องนี้เท่านั้น'}</div></div>`;
- const sy=$('m4p').scrollTop;$('m4c').innerHTML=h;$('m4p').scrollTop=sy;
+ if(helpers.length)h+=`<details class="card"><summary>🤝 คนที่ไปช่วยชุดอื่น (${helpers.length})</summary><table class="pp"><tr><th>ชื่อ</th><th>ชุดเดิม</th><th>ไปช่วย</th><th>รอบ</th></tr>${helpers.map(x=>`<tr><td>${esc(pname(x.p))}</td><td>${pset(x.p)||'–'}</td><td>${x.sid}</td><td>${personRounds(x.p)}</td></tr>`).join('')}</table></details>`;
+ h+=`<details class="card"><summary>🕘 บันทึกล่าสุด</summary><div class="log">${S.log.length?S.log.slice(0,80).map(l=>`<div><b>${hm(l.tm)}</b> ${esc(l.t)}</div>`).join(''):'<span class="muted">ยังไม่มีบันทึก</span>'}</div></details>`;
+ h+=`<details class="card"><summary>🛠️ เครื่องมือ</summary><div class="row"><button class="btn gold" data-act="copy">📋 คัดลอกสรุปส่งไลน์</button><button class="btn" data-act="export">⬇️ สำรองข้อมูล</button>${MODE==='local'?'<button class="btn" data-act="import">⬆️ นำเข้า</button>':''}<button class="btn red" data-act="reset">ล้างข้อมูลทั้งหมด</button>${pin?'<button class="btn" data-act="logout">ออกจากโหมดผู้ควบคุม</button>':''}</div><textarea id="m4sum" readonly hidden></textarea><input type="file" id="m4file" accept=".json,application/json" hidden><p class="muted">${MODE==='ws'?'เชื่อมต่อแบบสดผ่าน Cloudflare — ทุกเครื่องเห็นทันที':MODE==='gas'?'เชื่อมต่อผ่าน Apps Script — อัปเดตทุก 4–10 วินาที':'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ข้อมูลเก็บในเครื่องนี้เท่านั้น'}</p></div></details>`;
+ const sy=$('m4p').scrollTop,keep=[...document.querySelectorAll('#m4c details')].map(d=>d.open);
+ $('m4c').innerHTML=h;$('m4p').scrollTop=sy;
+ const ds=[...document.querySelectorAll('#m4c details')];if(keep.length===ds.length)ds.forEach((d,i)=>{d.open=keep[i]});
 }
-/* ---------- actions ---------- */
-async function act(a,sid,pid){
- const s=sid?setById(sid):null,t=now();
- if(a==='open'){openSet=openSet===sid?null:sid;renderBody();return}
- if(a==='copy'){copySummary();return}
- if(a==='export'){exportFile();return}
- if(a==='import'){$('m4file').click();return}
- if(a==='logout'){pin=null;try{localStorage.removeItem(PKEY)}catch(e){}renderSim();renderBody();return}
- if(API&&!pin){askPin();return}
- if(a==='sub'){subDialog(sid);return}
- if(a==='plus'){const ppl=present(s),n=setRounds(sid)+1;send({op:'plus',set:sid,ppl,log:`ชุด ${sid} เดินรอบที่ ${n} (มา ${ppl.length} คน)`},`ชุด ${sid} รอบที่ ${n} ✓`);return}
- if(a==='undo'){const r=S.rounds.filter(r=>r.set===sid);if(!r.length)return;const last=r[r.length-1];ask(`ยกเลิกรอบล่าสุดของชุด ${sid} (${hm(last.tm)} น.)?`,()=>send({op:'undo',set:sid,id:last.id,log:`ยกเลิกรอบล่าสุดของชุด ${sid}`},'ยกเลิกแล้ว'));return}
- if(a==='abs'){pid=+pid;const k=(S.absent[sid]||[]).includes(pid);send({op:'abs',set:sid,pid,log:`${P[pid].n} (ชุด ${sid}) ${k?'กลับมาแล้ว':'ขาด/ไม่อยู่'}`});return}
- if(a==='unsub'){const p=isNaN(+pid)?pid:+pid;send({op:'unsub',set:sid,pid:p,log:`เอา ${pname(p)} ออกจากคนแทนชุด ${sid}`});return}
- if(a==='duty'){const on=onDuty(s,t);send({op:'duty',set:sid,v:!on,log:on?`สั่งชุด ${sid} พัก`:`สั่งชุด ${sid} เข้าประจำจุด`});return}
- if(a==='dutyreset'){send({op:'dutyreset',set:sid,log:`ชุด ${sid} กลับไปใช้ตารางเวร`});return}
- if(a==='reset'){ask('ล้างบันทึกทั้งหมด? (รอบ การขาด คนแทน คำสั่งเวร และบันทึก) — ควรกดสำรองข้อมูลไว้ก่อน',()=>send({op:'reset',set:'',log:'ล้างข้อมูลทั้งหมด'},'ล้างข้อมูลแล้ว'));return}
+
+/* ================= คำสั่ง ================= */
+const DURS=[[30,'30 นาที'],[60,'1 ชั่วโมง'],[null,'จนกว่าจะสั่งคืน']];
+function durPick(){return `<div class="durs" role="radiogroup" aria-label="นานเท่าไร">${DURS.map(([v,l],i)=>`<label><input type="radio" name="m4dur" value="${v??''}" ${i===1?'checked':''}><span>${l}</span></label>`).join('')}</div>`}
+const pickedUntil=()=>{const v=(document.querySelector('input[name=m4dur]:checked')||{}).value;return v?now()+Number(v):null};
+const uTxt=u=>u==null?'จนกว่าจะสั่งคืน':'ถึง '+hm(u);
+function restDialog(sid){
+ const t=now(),cands=SETS.filter(s=>s.id!==sid&&!onDuty(s,t)).sort((a,b)=>setRounds(a.id)-setRounds(b.id)||(nextShift(a,t)?.[0]??9999)-(nextShift(b,t)?.[0]??9999));
+ $('m4dlgb').innerHTML=`<div class="dh"><b>ให้ชุด ${sid} พัก</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">ชุด ${sid} เดินแล้ว ${setRounds(sid)} รอบ · เลือกชุดที่จะเรียกเข้าแทน (เรียงจากเดินน้อยที่สุด)</p>${durPick()}
+ <div class="list">${cands.map(s=>{const nx=nextShift(s,t),ab=(S.absent[s.id]||[]).length;return `<button class="pick" data-swap="${s.id}"><span class="sid">${s.id}</span><span><b>${setRounds(s.id)}</b> รอบ</span><span class="muted">${nx?'เวร '+hm(nx[0]):'ครบเวร'}${ab?' · ขาด '+ab:''}</span><span class="go">เรียกเข้าแทน</span></button>`}).join('')}</div>
+ <div class="row"><button class="btn" id="m4restonly">พักอย่างเดียว ไม่เรียกชุดอื่น</button></div>`;
+ $('m4dlg').classList.add('show');$('m4dx').onclick=closeDlg;
+ $('m4dlgb').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const u=pickedUntil(),s2=b.dataset.swap;closeDlg();send({op:'swap',set:sid,set2:s2,until:u,log:`สลับ: ชุด ${sid} พัก · เรียกชุด ${s2} เข้าแทน (${uTxt(u)})`},`ชุด ${sid} พัก · ชุด ${s2} เข้าแทน`)});
+ $('m4restonly').onclick=()=>{const u=pickedUntil();closeDlg();send({op:'duty',set:sid,v:false,until:u,log:`สั่งชุด ${sid} พัก (${uTxt(u)})`},`ชุด ${sid} พัก`)};
 }
-function exportFile(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mission4-'+hm(now()).replace('.','')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function importFile(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);S=Object.assign(m4Blank(),o);saveLocal();renderBody();toast('นำเข้าแล้ว')}catch(e){toast('ไฟล์ไม่ถูกต้อง',1)}};r.readAsText(f)}
-function ask(msg,yes){$('m4dlgb').innerHTML=`<div style="font-size:16px;margin-bottom:12px">${esc(msg)}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="m4no">ยกเลิก</button><button class="btn red" id="m4yes">ยืนยัน</button></div>`;$('m4dlg').classList.add('show');$('m4no').onclick=closeDlg;$('m4yes').onclick=()=>{closeDlg();yes()}}
+function callDialog(sid){
+ const t=now(),on=activeSets(t).sort((a,b)=>setRounds(b.id)-setRounds(a.id));
+ $('m4dlgb').innerHTML=`<div class="dh"><b>เรียกชุด ${sid} เข้าประจำจุด</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">ชุด ${sid} เดินแล้ว ${setRounds(sid)} รอบ · เลือกชุดที่จะให้พักแทน (เรียงจากเดินมากที่สุด)</p>${durPick()}
+ <div class="list">${on.map(s=>`<button class="pick" data-swap="${s.id}"><span class="sid">${s.id}</span><span><b>${setRounds(s.id)}</b> รอบ</span><span class="muted">มา ${present(s).length}/10</span><span class="go">ให้พัก</span></button>`).join('')}</div>
+ <div class="row"><button class="btn" id="m4callonly">เรียกเพิ่มอย่างเดียว ไม่ให้ชุดไหนพัก</button></div>`;
+ $('m4dlg').classList.add('show');$('m4dx').onclick=closeDlg;
+ $('m4dlgb').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const u=pickedUntil(),s1=b.dataset.swap;closeDlg();send({op:'swap',set:s1,set2:sid,until:u,log:`สลับ: ชุด ${s1} พัก · เรียกชุด ${sid} เข้าแทน (${uTxt(u)})`},`ชุด ${s1} พัก · ชุด ${sid} เข้าแทน`)});
+ $('m4callonly').onclick=()=>{const u=pickedUntil();closeDlg();send({op:'duty',set:sid,v:true,until:u,log:`เรียกชุด ${sid} เข้าประจำจุด (${uTxt(u)})`},`เรียกชุด ${sid} แล้ว`)};
+}
 function subDialog(sid){
  const t=now(),used=new Set(Object.values(S.subs).flat());
  const need={};for(const pid of (S.absent[sid]||[]))need[P[pid].g]=(need[P[pid].g]||0)+1;for(const pid of (S.subs[sid]||[]))if(typeof pid==='number')need[P[pid].g]=(need[P[pid].g]||0)-1;
  const want=g=>(need[g]||0)>0?0:1;
  const cands=P.filter(p=>p.s!==sid&&!used.has(p.id)&&!(S.absent[p.s]||[]).includes(p.id)).map(p=>({p,busy:onDuty(setById(p.s),t),oth:otherNow(p.id,t),r:personRounds(p.id)})).sort((a,b)=>(a.busy-b.busy)||(!!a.oth-!!b.oth)||(want(a.p.g)-want(b.p.g))||(a.r-b.r));
  const needTxt=Object.entries(need).filter(([g,n])=>n>0).map(([g,n])=>(g==='ญ'?'หญิง (แถวผ้าขาว)':g==='ช'?'ชาย (แถวพานเปล่า)':'ไม่ระบุ')+' '+n+' คน').join(' · ');
- const row=c=>`<div class="mr"><span class="nm">${esc(c.p.n)} <span class="muted">ชุด ${c.p.s} ${c.p.g==='ญ'?'(ญ)':c.p.g==='ช'?'(ช)':''}</span>${c.busy?'<br><span class="muted" style="color:#ffb27a">ชุดตัวเองประจำจุดอยู่</span>':''}${c.oth?`<br><span class="muted" style="color:#ffb27a">มีภารกิจอื่น: ${esc(c.oth[2])}</span>`:''}</span><span class="pr">${c.r} รอบ</span><button class="tg in" data-pick="${c.p.id}">เลือก</button></div>`;
- $('m4dlgb').innerHTML=`<div style="display:flex;align-items:center;gap:8px"><b style="font-size:17px;color:#f3d27a">เลือกคนแทนให้ชุด ${sid}</b><button class="x" style="margin-left:auto" id="m4dx">ปิด</button></div><div class="muted" style="margin:6px 0">เรียงจากคนที่ว่าง (ชุดพักอยู่ ไม่มีภารกิจอื่น) และเดินน้อยที่สุดก่อน${needTxt?'<br><b style="color:#ffc24a">ชุดนี้ขาด: '+needTxt+'</b> — คนที่ตรงแถวขึ้นก่อน':''}</div><input class="q" id="m4dq" placeholder="ค้นหาชื่อ…"><div id="m4dl" style="margin-top:6px"></div><div style="margin-top:10px;display:flex;gap:6px"><input class="q" id="m4dx2" placeholder="หรือพิมพ์ชื่อคนนอกรายชื่อ"><button class="btn gold" id="m4dadd">เพิ่ม</button></div>`;
- const draw=()=>{const k=$('m4dq').value.trim();$('m4dl').innerHTML=cands.filter(c=>!k||c.p.n.includes(k)||c.p.s===k).slice(0,40).map(row).join('')||'<div class="muted">ไม่พบ</div>'};
+ const row=c=>`<div class="mr"><span class="nm">${esc(c.p.n)} <span class="muted">ชุด ${c.p.s} ${c.p.g}</span>${c.busy?'<small class="wtxt">ชุดตัวเองประจำจุดอยู่</small>':''}${c.oth?`<small class="wtxt">มีภารกิจอื่น: ${esc(c.oth[2])}</small>`:''}</span><span class="pr">${c.r}</span><button class="tg in" data-pick="${c.p.id}">เลือก</button></div>`;
+ $('m4dlgb').innerHTML=`<div class="dh"><b>คนแทนให้ชุด ${sid}</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">คนที่ว่างและเดินน้อยที่สุดขึ้นก่อน${needTxt?` · <b class="wtxt">ขาด ${needTxt}</b> คนที่ตรงแถวขึ้นก่อน`:''}</p><input class="q" id="m4dq" placeholder="ค้นหาชื่อ…"><div id="m4dl"></div><div class="row"><input class="q" id="m4dx2" placeholder="หรือพิมพ์ชื่อคนนอกรายชื่อ"><button class="btn gold" id="m4dadd">เพิ่ม</button></div>`;
+ const draw=()=>{const k=$('m4dq').value.trim();$('m4dl').innerHTML=cands.filter(c=>!k||c.p.n.includes(k)||c.p.s===k).slice(0,40).map(row).join('')||'<p class="muted">ไม่พบ</p>'};
  draw();$('m4dq').oninput=draw;
  $('m4dl').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const pid=+b.dataset.pick;closeDlg();send({op:'sub',set:sid,pid,log:`${P[pid].n} (ชุด ${P[pid].s}) ไปแทนในชุด ${sid}`},'เพิ่มคนแทนแล้ว')};
- $('m4dadd').onclick=()=>{const n=$('m4dx2').value.trim().slice(0,60);if(!n)return;const id='x:'+uid();closeDlg();send({op:'sub',set:sid,pid:id,n,log:`${n} (นอกรายชื่อ) ไปแทนในชุด ${sid}`},'เพิ่มคนแทนแล้ว')};
+ $('m4dadd').onclick=()=>{const n=$('m4dx2').value.trim().slice(0,60);if(!n)return;closeDlg();send({op:'sub',set:sid,pid:'x:'+uid(),n,log:`${n} (นอกรายชื่อ) ไปแทนในชุด ${sid}`},'เพิ่มคนแทนแล้ว')};
  $('m4dx').onclick=closeDlg;$('m4dlg').classList.add('show');
 }
-function closeDlg(){$('m4dlg').classList.remove('show')}
+function ask(msg,yes){$('m4dlgb').innerHTML=`<p style="font-size:16px">${esc(msg)}</p><div class="right"><button class="btn" id="m4no">ยกเลิก</button><button class="btn red" id="m4yes">ยืนยัน</button></div>`;$('m4dlg').classList.add('show');$('m4no').onclick=closeDlg;$('m4yes').onclick=()=>{closeDlg();yes()}}
+function closeDlg(){$('m4dlg').classList.remove('show');soon()}
+function act(a,sid,pid){
+ const s=sid?setById(sid):null,t=now();
+ if(a==='open'){openSet=openSet===sid?null:sid;renderBody();return}
+ if(a==='copy'){copySummary();return}
+ if(a==='export'){exportFile();return}
+ if(a==='import'){$('m4file').click();return}
+ if(a==='login'){askPin();return}
+ if(a==='logout'){pin=null;try{localStorage.removeItem(PKEY)}catch(e){}soon();return}
+ if(MODE!=='local'&&!pin){askPin();return}
+ if(a==='sub'){subDialog(sid);return}
+ if(a==='rest'){restDialog(sid);return}
+ if(a==='call'){callDialog(sid);return}
+ if(a==='swapq'){send({op:'swap',set:sid,set2:pid,until:t+60,log:`สลับ: ชุด ${sid} พัก · เรียกชุด ${pid} เข้าแทน (1 ชั่วโมง)`},`ชุด ${sid} พัก · ชุด ${pid} เข้าแทน`);return}
+ if(a==='plus'){const ppl=present(s),n=setRounds(sid)+1;send({op:'plus',set:sid,ppl,log:`ชุด ${sid} เดินรอบที่ ${n} (มา ${ppl.length})`},`ชุด ${sid} รอบที่ ${n} ✓`);return}
+ if(a==='undo'){const r=S.rounds.filter(r=>r.set===sid);if(!r.length)return;const last=r[r.length-1];ask(`ยกเลิกรอบล่าสุดของชุด ${sid} (${hm(last.tm)} น.)?`,()=>send({op:'undo',set:sid,rid:last.id,log:`ยกเลิกรอบล่าสุดของชุด ${sid}`},'ยกเลิกแล้ว'));return}
+ if(a==='abs'){pid=+pid;const k=(S.absent[sid]||[]).includes(pid);send({op:'abs',set:sid,pid,log:`${P[pid].n} (ชุด ${sid}) ${k?'กลับมาแล้ว':'ขาด'}`});return}
+ if(a==='unsub'){const p=isNaN(+pid)?pid:+pid;send({op:'unsub',set:sid,pid:p,log:`เอา ${pname(p)} ออกจากคนแทนชุด ${sid}`});return}
+ if(a==='dutyreset'){send({op:'dutyreset',set:sid,log:`ชุด ${sid} กลับไปใช้ตาราง`});return}
+ if(a==='resetall'){send({op:'dutyresetall',set:'',log:'คืนตารางเวรทุกชุด'},'คืนตารางแล้ว');return}
+ if(a==='reset'){ask('ล้างบันทึกทั้งหมด? (รอบ การขาด คนแทน คำสั่งเวร และบันทึก) — ควรกดสำรองข้อมูลไว้ก่อน',()=>send({op:'reset',set:'',log:'ล้างข้อมูลทั้งหมด'},'ล้างข้อมูลแล้ว'));return}
+}
 function summaryText(){
  const t=now(),fa=fairness(),Q=queue(t);
- let s=`ภารกิจ 4 สถานะ ณ ${hm(t)} น.\nเดินรวม ${fa.tot} รอบ (เฉลี่ย ${fa.avg.toFixed(1)}/ชุด)\nประจำจุด: ${activeSets(t).map(x=>x.id).join(', ')||'-'}\nคิวเดินถัดไป: ${Q.map(x=>x.id).join(' > ')||'-'}\n`;
- s+=SETS.map(x=>`ชุด ${x.id}: ${setRounds(x.id)} รอบ · มา ${present(x).length}/10${(S.absent[x.id]||[]).length?' (ขาด '+S.absent[x.id].length+')':''}`).join('\n');
+ let s=`ภารกิจ 4 ณ ${hm(t)} น.\nเดินรวม ${fa.tot} รอบ\nประจำจุด: ${activeSets(t).map(x=>x.id).join(', ')||'-'}\nคิวเดิน: ${Q.map(x=>x.id).join(' > ')||'-'}\n`;
+ s+=SETS.map(x=>`${x.id}: ${setRounds(x.id)} รอบ · มา ${present(x).length}/10${(S.absent[x.id]||[]).length?' (ขาด '+S.absent[x.id].length+')':''}${ovr(x)?(ovr(x).v?' · เรียกเข้า':' · พัก'):''}`).join('\n');
  const lp=lowPeople();if(lp.length)s+=`\nร่วมเดินน้อย: ${lp.map(x=>P[x.pid].n+' '+x.pr+'/'+x.sr).join(', ')}`;return s;
 }
-function copySummary(){const s=summaryText();navigator.clipboard.writeText(s).then(()=>toast('คัดลอกสรุปแล้ว — วางในกลุ่มไลน์ได้เลย')).catch(()=>{const ta=$('m4sum');ta.style.display='block';ta.value=s;ta.rows=14;ta.style.width='100%';ta.select();toast('กดค้างที่ข้อความเพื่อคัดลอก')})}
-/* ---------- wiring ---------- */
-function renderBody(){$('m4clk').textContent=hm(now())+' น.';if(view==='w')renderWorker();else renderCtl()}
-function render(){renderSim();renderBody()}
+function copySummary(){const s=summaryText();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('คัดลอกแล้ว — วางในไลน์ได้เลย')).catch(()=>{const ta=$('m4sum');ta.hidden=false;ta.value=s;ta.rows=14;ta.select();toast('กดค้างที่ข้อความเพื่อคัดลอก')})}
+function exportFile(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mission4-'+hm(now()).replace('.','')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function importFile(f){const r=new FileReader();r.onload=()=>{try{base=Object.assign(m4Blank(),JSON.parse(r.result));saveLocal();recompute();soon();toast('นำเข้าแล้ว')}catch(e){toast('ไฟล์ไม่ถูกต้อง',1)}};r.readAsText(f)}
+
+/* ================= ประกอบหน้า ================= */
+function renderBody(){$('m4clk').textContent=hm(now());if(view==='w')renderWorker();else renderCtl()}
 const root=$('m4p');
 root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&root.contains(b))act(b.dataset.act,b.dataset.s,b.dataset.p)});
 root.addEventListener('change',e=>{if(e.target.id==='m4file'&&e.target.files[0])importFile(e.target.files[0])});
 $('m4dlg').addEventListener('click',e=>{if(e.target.id==='m4dlg')closeDlg()});
 const setView=v=>{view=v;root.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$('m4w').style.display=v==='w'?'':'none';$('m4c').style.display=v==='c'?'':'none';renderBody()};
-root.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.v==='c'?'#m4-ctl':'#m4');setView(b.dataset.v);root.scrollTop=0;if(b.dataset.v==='c'&&API&&!pin)askPin()});
+root.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.v==='c'?'#m4-ctl':'#m4');setView(b.dataset.v);root.scrollTop=0;if(b.dataset.v==='c'&&MODE!=='local'&&!pin)askPin()});
 let isOpen=false,tick=null,pt=null;
-function loop(){clearTimeout(pt);if(!isOpen)return;pull().finally(()=>{pt=setTimeout(loop,document.hidden?30000:view==='c'?4000:10000)})}
-function open(v){document.body.classList.add('m4open');isOpen=true;if(v)setView(v);render();clearInterval(tick);tick=setInterval(()=>{if(sim==null&&!dlgOpen()&&!typing())renderBody();else $('m4clk').textContent=hm(now())+' น.'},20000);if(API)loop();if(v==='c'&&API&&!pin)askPin()}
-function close(){document.body.classList.remove('m4open');isOpen=false;clearInterval(tick);clearTimeout(pt);if(/^#m4/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
+function gasLoop(){clearTimeout(pt);if(!isOpen)return;gasPull().finally(()=>{pt=setTimeout(gasLoop,document.hidden?30000:view==='c'?4000:10000)})}
+function startNet(){if(MODE==='ws'){wantWS=true;wsConnect();if(live!=='on')httpState()}else if(MODE==='gas')gasLoop()}
+function stopNet(){wantWS=false;clearTimeout(pt);if(ws){try{ws.close()}catch(e){}ws=null}}
+function open(v){document.body.classList.add('m4open');isOpen=true;setView(v||view);renderSim();clearInterval(tick);tick=setInterval(()=>{if(sim!=null&&!beforeDay()){sim=null;renderSim()}const a=document.activeElement;if(!dlgOpen()&&!(a&&a.id==='m4q'&&a.value))renderBody();else $('m4clk').textContent=hm(now())},15000);startNet();if(v==='c'&&MODE!=='local'&&!pin)askPin()}
+function close(){document.body.classList.remove('m4open');isOpen=false;clearInterval(tick);stopNet();if(/^#m4/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
 $('m4close').onclick=close;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isOpen&&API)loop()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isOpen){if(MODE==='ws'){wsConnect();if(ws&&ws.readyState===1)try{ws.send(JSON.stringify({t:'ping'}))}catch(e){}}else if(MODE==='gas')gasLoop()}});
+window.addEventListener('online',()=>{if(isOpen&&MODE==='ws')wsConnect()});
 window.openM4=open;
 const bt=document.getElementById('bM4');if(bt)bt.onclick=()=>{open('w');history.replaceState(null,'','#m4')};
 const hs=()=>{if(location.hash==='#m4')open('w');else if(location.hash==='#m4-ctl')open('c')};
 window.addEventListener('hashchange',hs);hs();
-
 }
 
 </script>
