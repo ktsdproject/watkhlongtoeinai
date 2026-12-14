@@ -6,6 +6,8 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 
+// ล้างข้อมูลอัตโนมัติเมื่อเริ่มวันงาน 16 ธ.ค. 2569 เวลา 00.00 น. (เวลาไทย) — ทำครั้งเดียว
+const AUTO_RESET_AT = Date.UTC(2026, 11, 15, 17, 0, 0);
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...CORS } });
 
@@ -13,7 +15,7 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url);
-    if (url.pathname === '/' ) return json({ ok: true, app: 'mission4-live', paths: ['/state', '/ws', '/op'] });
+    if (url.pathname === '/' ) return json({ ok: true, app: 'mission4-live', paths: ['/state', '/ws', '/op', '/log'] });
     const stub = env.ROOM.get(env.ROOM.idFromName('mission4'));
     return stub.fetch(req);
   }
@@ -27,8 +29,22 @@ export class Room extends DurableObject {
     ctx.blockConcurrencyWhile(async () => {
       this.S = (await ctx.storage.get('state')) || m4Blank();
       this.rev = (await ctx.storage.get('rev')) || 1;
+      ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS oplog(rev INTEGER PRIMARY KEY, at INTEGER, op TEXT)');
+      this.resetAt = Number(env.RESET_AT) || AUTO_RESET_AT;
+      this.autoDone = await ctx.storage.get('autoReset');
+      if (!this.autoDone) {
+        if (Date.now() >= this.resetAt) await this.autoReset();
+        else if ((await ctx.storage.getAlarm()) !== this.resetAt) await ctx.storage.setAlarm(this.resetAt);
+      }
     });
   }
+  async autoReset() {
+    if (this.autoDone) return;
+    await this.apply({ op: 'reset', set: '', id: 'autoreset', tm: 0, log: 'ล้างข้อมูลอัตโนมัติ — เริ่มวันงาน 16 ธ.ค. 2569' });
+    this.autoDone = Date.now();
+    await this.ctx.storage.put('autoReset', this.autoDone);
+  }
+  async alarm() { await this.autoReset(); }
   viewers() { return this.ctx.getWebSockets().length; }
   checkPin(pin) {
     const now = Date.now();
@@ -48,11 +64,13 @@ export class Room extends DurableObject {
     m4Reduce(S, op);
     this.S = S; this.rev += 1;
     await this.ctx.storage.put({ state: S, rev: this.rev });
+    try { this.ctx.storage.sql.exec('INSERT OR REPLACE INTO oplog(rev, at, op) VALUES (?, ?, ?)', this.rev, op.at, JSON.stringify(op)); } catch (e) {}
     const msg = JSON.stringify({ t: 'op', rev: this.rev, op, n: this.viewers() });
     for (const ws of this.ctx.getWebSockets()) { try { ws.send(msg); } catch (e) {} }
     return this.rev;
   }
   async fetch(req) {
+    if (!this.autoDone && Date.now() >= this.resetAt) await this.autoReset();
     const url = new URL(req.url);
     if (url.pathname === '/ws') {
       if (req.headers.get('Upgrade') !== 'websocket') return json({ ok: false, err: 'need websocket' }, 426);
@@ -62,8 +80,14 @@ export class Room extends DurableObject {
       return new Response(null, { status: 101, webSocket: client });
     }
     if (url.pathname === '/state') {
+      if (url.searchParams.get('info') === '1') return json({ ok: true, autoResetAt: new Date(this.resetAt).toISOString(), autoResetDone: this.autoDone ? new Date(this.autoDone).toISOString() : null, alarm: await this.ctx.storage.getAlarm() });
       if (url.searchParams.get('since') === String(this.rev)) return json({ ok: true, same: true, rev: String(this.rev), n: this.viewers() });
       return json({ ok: true, rev: String(this.rev), state: this.S, n: this.viewers() });
+    }
+    if (url.pathname === '/log') {
+      // บันทึกทุกคำสั่งตั้งแต่เริ่ม (ไม่ถูกตัด) — ใช้ทำรายงาน
+      const rows = this.ctx.storage.sql.exec('SELECT rev, at, op FROM oplog ORDER BY rev').toArray();
+      return json({ ok: true, rev: String(this.rev), ops: rows.map(r => ({ rev: r.rev, at: r.at, op: JSON.parse(r.op) })) });
     }
     if (url.pathname === '/op' && req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json({ ok: false, err: 'bad json' }); }
@@ -75,6 +99,7 @@ export class Room extends DurableObject {
     return json({ ok: false, err: 'not found' }, 404);
   }
   async webSocketMessage(ws, data) {
+    if (!this.autoDone && Date.now() >= this.resetAt) await this.autoReset();
     let m; try { m = JSON.parse(data); } catch (e) { return; }
     const reply = o => { try { ws.send(JSON.stringify({ ...o, rid: m.rid })); } catch (e) {} };
     if (m.t === 'ping') return reply({ t: 'pong', rev: this.rev, n: this.viewers() });
