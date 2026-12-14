@@ -117,7 +117,7 @@ export class Room extends DurableObject {
 
 /* ===== M4 shared reducer — ใช้ร่วมกันทั้งหน้าเว็บ, Apps Script และ Cloudflare Worker (แก้ให้ตรงกันทุกที่) =====
    ผลลัพธ์ต้องขึ้นกับ op เท่านั้น (ไม่อ่านนาฬิกาเอง) เพื่อให้ทุกเครื่องคำนวณได้เหมือนกัน */
-function m4Blank(){return {v:2,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[]}}
+function m4Blank(){return {v:2,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[],absT:{}}}
 function m4Reduce(S,op){
   var okSet=function(x){return typeof x==='string'&&/^4\.\d{1,2}$/.test(x)};
   var okP=function(x){return (typeof x==='number'&&x>=0&&x<1000)||(typeof x==='string'&&/^x:[a-z0-9]{4,20}$/.test(x))};
@@ -137,6 +137,10 @@ function m4Reduce(S,op){
   } else if(t==='abs'){
     if(!okP(op.pid))throw new Error('bad pid');
     var a=arr('absent'),k=a.indexOf(op.pid); if(k<0)a.push(op.pid); else a.splice(k,1);
+    // ช่วงเวลาที่ขาด [เริ่ม, กลับมา|null]
+    S.absT=S.absT||{}; var key=sid+'|'+op.pid, per=(S.absT[key]||[]).map(function(x){return x.slice()});
+    if(k<0)per.push([num(op.tm),null]); else if(per.length&&per[per.length-1][1]==null)per[per.length-1][1]=num(op.tm);
+    S.absT[key]=per;
   } else if(t==='sub'){
     if(!okP(op.pid))throw new Error('bad pid');
     if(typeof op.pid==='string'&&!S.extra.some(function(x){return x.id===op.pid}))S.extra.push({id:op.pid,n:str(op.n,60)});
