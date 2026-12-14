@@ -2095,6 +2095,10 @@ const LZ_LIFE = 1600;
 
 
 
+
+
+
+
 <!--M4START--><style id="m4css">
 #m4p{--bg:#120b05;--pan:#1f150b;--pan2:#2a1d10;--ln:rgba(243,210,122,.16);--gold:#f3d27a;--ink:#f7ecd6;--mut:#c8b48c;--on:#3ccf7d;--on2:#123d25;--prep:#ffbf3c;--prep2:#4a3307;--bad:#ff8a5c;
  position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:none;overflow:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.45}
@@ -2221,6 +2225,48 @@ body.m4open #m4p{display:block}
 @media (max-width:440px){#modes .m{display:none}#modes>button,#modes>a{padding:9px 12px !important}}
 @media (max-width:640px){#m4p h2{font-size:15px}#m4p .clk{font-size:20px}#m4p .tabs button{padding:7px 10px;font-size:13px}#m4p .ocs{grid-template-columns:1fr}#m4p .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#m4p .tile .sid{font-size:24px}}
 @media (prefers-reduced-motion:reduce){#m4p *,#m4toast{transition:none!important}}
+#m4p .absbox summary .muted{font-weight:400;margin-left:6px}
+#m4p .fchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#m4p .fc{border:1px solid rgba(243,210,122,.35);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+#m4p .fc.on{background:var(--gold);color:#2a1a05;border-color:var(--gold)}
+#m4p .fsep{width:1px;background:var(--ln);margin:0 2px}
+#m4p .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#m4p .ac{background:var(--pan2);border:1px solid var(--ln);border-left:4px solid #5a7f9f;border-radius:12px;padding:10px 12px}
+#m4p .chip.mid{background:var(--prep);color:#2a1a05}#m4p .ac.mid{border-left-color:var(--prep)}
+#m4p .ac.now{border-left-color:var(--bad);background:rgba(255,120,60,.08)}
+#m4p .ah{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#m4p .ah b{font-size:16px;flex:1}
+#m4p .pds{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+#m4p .pd{border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;background:#33414d}#m4p .pd.open{background:var(--bad);color:#2a0d00}
+#m4p .am{font-size:13.5px;margin-top:4px}
+#m4p a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:640px){#m4p .agrid{grid-template-columns:1fr}}
+#m4rep{display:none;position:fixed;inset:0;z-index:75;background:#e9e4da;overflow:auto;color:#1b1206}
+#m4rep.show{display:block}
+#m4rep .rtool{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#2a1d10;justify-content:center}
+#m4rep .rp{background:#fff;max-width:900px;margin:14px auto 60px;padding:28px 30px;font-size:14px;line-height:1.5;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+#m4rep h1{font-size:21px;margin:0 0 2px;color:#5a1a10}#m4rep h2{font-size:16px;margin:20px 0 8px;color:#5a1a10;border-bottom:2px solid #d9b07a;padding-bottom:3px}
+#m4rep h2 small,#m4rep .sub{color:#6b5a44;font-weight:400;font-size:13px}
+#m4rep .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+#m4rep .kp div{border:1px solid #e3d3b5;border-radius:10px;padding:8px;font-size:12px;color:#6b5a44;text-align:center}#m4rep .kp b{display:block;font-size:20px;color:#1b1206}
+#m4rep table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+#m4rep th,#m4rep td{border:1px solid #e3d3b5;padding:5px 7px;text-align:left;vertical-align:top}
+#m4rep th{background:#f6eedd}#m4rep td.n{text-align:center;white-space:nowrap}
+#m4rep tr.grp td{background:#fbf3e2;font-weight:700}#m4rep tr.low td{color:#b23a12}
+#m4rep .rbars .rb{display:flex;align-items:center;gap:8px;height:20px;font-size:12px}
+#m4rep .rb span{width:34px;font-weight:700}#m4rep .rb i{display:block;height:12px;background:#c48a2c;border-radius:3px;min-width:2px}#m4rep .rb b{font-size:12px}
+#m4rep .sig{margin-top:16px;color:#6b5a44}
+@media (max-width:640px){#m4rep .rp{padding:16px 12px;margin:8px}#m4rep .kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ html,body.m4print{height:auto!important;overflow:visible!important;background:#fff!important}
+ body.m4print>*:not(#m4p){display:none!important}
+ body.m4print #m4p{position:static;overflow:visible;background:#fff}
+ body.m4print #m4p>.wrap,body.m4print #m4toast,body.m4print #m4dlg,body.m4print #m4rep .rtool{display:none!important}
+ body.m4print #m4rep{position:static;display:block;background:#fff;overflow:visible}
+ body.m4print #m4rep .rp{box-shadow:none;margin:0;max-width:none;padding:0}
+ body.m4print #m4rd{break-before:page}
+ body.m4print #m4rep tr{break-inside:avoid}
+ @page{size:A4;margin:12mm}
+}
 </style>
 
 <div id="m4p" aria-label="สถานะภารกิจที่ 4">
@@ -2235,6 +2281,7 @@ body.m4open #m4p{display:block}
   <div id="m4w"></div>
   <div id="m4c" style="display:none"></div>
  </div>
+ <div id="m4rep"></div>
  <div id="m4toast" role="status" aria-live="polite"></div>
  <div class="dlg" id="m4dlg"><div class="box" id="m4dlgb" role="dialog" aria-modal="true"></div></div>
 </div>
@@ -2246,7 +2293,7 @@ window.M4_API = 'https://script.google.com/macros/s/AKfycbxBEbkBcYiLgCyCc77Odc6n
 <script id="m4js">
 /* ===== M4 shared reducer — ใช้ร่วมกันทั้งหน้าเว็บ, Apps Script และ Cloudflare Worker (แก้ให้ตรงกันทุกที่) =====
    ผลลัพธ์ต้องขึ้นกับ op เท่านั้น (ไม่อ่านนาฬิกาเอง) เพื่อให้ทุกเครื่องคำนวณได้เหมือนกัน */
-function m4Blank(){return {v:2,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[]}}
+function m4Blank(){return {v:2,rounds:[],absent:{},subs:{},duty:{},extra:[],log:[],absT:{}}}
 function m4Reduce(S,op){
   var okSet=function(x){return typeof x==='string'&&/^4\.\d{1,2}$/.test(x)};
   var okP=function(x){return (typeof x==='number'&&x>=0&&x<1000)||(typeof x==='string'&&/^x:[a-z0-9]{4,20}$/.test(x))};
@@ -2266,6 +2313,10 @@ function m4Reduce(S,op){
   } else if(t==='abs'){
     if(!okP(op.pid))throw new Error('bad pid');
     var a=arr('absent'),k=a.indexOf(op.pid); if(k<0)a.push(op.pid); else a.splice(k,1);
+    // ช่วงเวลาที่ขาด [เริ่ม, กลับมา|null]
+    S.absT=S.absT||{}; var key=sid+'|'+op.pid, per=(S.absT[key]||[]).map(function(x){return x.slice()});
+    if(k<0)per.push([num(op.tm),null]); else if(per.length&&per[per.length-1][1]==null)per[per.length-1][1]=num(op.tm);
+    S.absT[key]=per;
   } else if(t==='sub'){
     if(!okP(op.pid))throw new Error('bad pid');
     if(typeof op.pid==='string'&&!S.extra.some(function(x){return x.id===op.pid}))S.extra.push({id:op.pid,n:str(op.n,60)});
@@ -2433,6 +2484,35 @@ function phaseBox(t){
  return `<div class="phase ph-run">🟢 กำลังถวาย ${t<PZ[0]?'รอบที่ 1 · หยุด '+hm(PZ[0])+' น.':'รอบที่ 2 · จบ '+hm(M4.end)+' น.'}</div>`;
 }
 
+/* ================= ผู้ไม่มาปฏิบัติหน้าที่ ================= */
+let absF='all', absSet='';
+function absenceList(){
+ const t=now(),out=[];
+ for(const s of SETS){const rs=S.rounds.filter(r=>r.set===s.id);
+  for(const pid of s.m){
+   const per=(S.absT||{})[s.id+'|'+pid]||[],nowAbs=(S.absent[s.id]||[]).includes(pid);
+   const miss=rs.filter(r=>!(r.ppl||[]).includes(pid));
+   if(!per.length&&!nowAbs&&!miss.length)continue;
+   const mins=per.reduce((a,[x,y])=>a+Math.max(0,(y==null?t:y)-x),0);
+   out.push({pid,s:s.id,per,nowAbs,miss,tot:rs.length,mins});
+  }}
+ return out.sort((a,b)=>(b.nowAbs-a.nowAbs)||(b.miss.length-a.miss.length)||(b.mins-a.mins));
+}
+function absHTML(){
+ const all=absenceList(),cur=all.filter(x=>x.nowAbs).length;
+ let L=all.filter(x=>(absF!=='now'||x.nowAbs)&&(!absSet||x.s===absSet));
+ const setsWith=[...new Set(all.map(x=>x.s))];
+ const chips=`<div class="fchips"><button class="fc ${absF==='all'?'on':''}" data-act="absf" data-s="all">ทั้งหมด ${all.length}</button><button class="fc ${absF==='now'?'on':''}" data-act="absf" data-s="now">ยังไม่กลับมา ${cur}</button><span class="fsep"></span><button class="fc ${!absSet?'on':''}" data-act="abss" data-s="">ทุกชุด</button>${setsWith.map(id=>`<button class="fc ${absSet===id?'on':''}" data-act="abss" data-s="${id}">${id}</button>`).join('')}</div>`;
+ const card=x=>{const p=P[x.pid];
+  const pers=x.per.length?x.per.map(([a,b])=>`<span class="pd ${b==null?'open':''}">${hm(a)}–${b==null?'ยังไม่กลับ':hm(b)}</span>`).join(''):(x.nowAbs?'<span class="pd open">ไม่ทราบเวลาเริ่ม</span>':'');
+  const mr=x.miss.length?`<div class="am">ไม่ได้ร่วมเดิน <b>${x.miss.length}</b> จาก ${x.tot} รอบของชุด <span class="muted">(${x.miss.slice(0,8).map(r=>hm(r.tm)).join(', ')}${x.miss.length>8?' …':''})</span></div>`:'';
+  return `<div class="ac ${x.nowAbs?'now':x.per.length?'':'mid'}"><div class="ah"><b>${esc(p.n)}</b><span class="chip ${x.nowAbs?'warn':x.per.length?'ok':'mid'}">${x.nowAbs?'ยังไม่กลับมา':x.per.length?'กลับมาแล้ว':'ขาดบางรอบ'}</span></div><div class="muted">ชุด ${x.s} · ${esc(p.u)}${x.mins?` · รวม ${dur(x.mins)}`:''}</div>${pers?`<div class="pds">${pers}</div>`:''}${mr}</div>`};
+ return `<details class="card absbox" id="m4abs" ${absOpen?'open':''}><summary>🚫 ผู้ไม่มาปฏิบัติหน้าที่ <span class="muted">${all.length?`${all.length} คน · ยังไม่กลับมา ${cur} คน`:'ยังไม่มี'}</span></summary>
+ ${all.length?chips+(L.length?`<div class="agrid">${L.map(card).join('')}</div>`:'<p class="muted">ไม่มีรายชื่อตามที่เลือก</p>'):'<p class="muted">ยังไม่มีใครถูกบันทึกว่าขาด และทุกคนร่วมเดินครบทุกรอบของชุด</p>'}
+ <p class="muted">นับจากที่ผู้ควบคุมกด "ขาด" ในหน้าเช็กชื่อ และรอบที่ชุดเดินโดยไม่มีชื่อคนนั้น · ช่วงเวลาเป็นเวลาที่ผู้ควบคุมกดขาด/กดมา</p></details>`;
+}
+let absOpen=window.matchMedia&&matchMedia('(min-width:700px)').matches;
+
 /* ================= หน้าผู้ปฏิบัติ ================= */
 function personStatus(pid,t){
  const p=P[pid],s=setById(p.s),cur=curShift(s,t),nx=nextShift(s,t),o=ovr(s);
@@ -2478,11 +2558,12 @@ function renderWorker(){
   if(rested.length)h+=`<div class="infobox">ผู้ควบคุมสั่งพัก: ${rested.map(s=>'ชุด '+s.id+' ('+untilTxt(ovr(s))+')').join(' · ')}</div>`;
  }
  h+=`<details class="card" ${showAll?'open':''} id="m4all"><summary>🗓️ ตารางเวรทั้ง 11 ชุด</summary>${gantt(t)}<p class="muted">เขียว = ตอนนี้ · เส้นแดง = เวลาปัจจุบัน · ลายส้ม = หยุดถวาย · ตารางเป็นตัวอย่าง ให้ฟังคำสั่งผู้ควบคุมเป็นหลัก</p></details>`;
+ h+=absHTML();
  h+=`<p class="muted center">ผู้ควบคุม: ${M4.heads.map(n=>'<span class="hdB">'+esc(n)+'</span>').join(' ')}</p>`;
  const f=document.activeElement&&document.activeElement.id==='m4q',pos=f?document.activeElement.selectionStart:0;
  $('m4w').innerHTML=h;
  const qi=$('m4q');qi.oninput=()=>{q=qi.value;renderRes()};if(f){qi.focus();try{qi.setSelectionRange(pos,pos)}catch(e){}}
- $('m4all').ontoggle=e=>{showAll=e.target.open};renderRes();
+ $('m4all').ontoggle=e=>{showAll=e.target.open};$('m4abs').ontoggle=e=>{absOpen=e.target.open};renderRes();
 }
 function renderRes(){
  const el=$('m4res');if(!el)return;const t=now(),k=q.trim();
@@ -2528,13 +2609,14 @@ function renderCtl(){
  h+=`<h3>ชุดที่พักอยู่ <span class="muted">· กด "เรียกเข้า" เพื่อสลับกับชุดที่เดินเยอะ</span></h3><div class="card list">${off.map(s=>offRow(s,t)).join('')||'<span class="muted">–</span>'}</div>`;
  const ov=SETS.filter(s=>ovr(s));
  if(ov.length)h+=`<h3>ปรับเวรหน้างานอยู่ <button class="btn sm" data-act="resetall">คืนตารางทั้งหมด</button></h3><div class="card list">${ov.map(s=>{const o=ovr(s);return `<div class="orow"><span class="sid">${s.id}</span><span class="chip ${o.v?'ok':'warn'}">${o.v?'เรียกเข้า':'พัก'}</span><span class="muted">${untilTxt(o)}</span><span class="sp"></span><button class="btn sm" data-act="dutyreset" data-s="${s.id}">คืนตาราง</button></div>`}).join('')}</div>`;
+ h+=`<div class="row"><button class="btn gold" data-act="report">📄 รายงาน / พิมพ์ / ส่งเป็นรูป</button><a class="btn" href="#m4" onclick="setTimeout(()=>{const d=document.getElementById('m4abs');if(d){d.open=true;d.scrollIntoView({block:'start'})}},80)">🚫 ดูผู้ไม่มาปฏิบัติหน้าที่</a></div>`;
  h+=`<details class="card"><summary>⚖️ ความเท่าเทียมรายชุด</summary>${fa.html}</details>`;
  const lp=lowPeople();
  h+=`<details class="card" ${lp.length?'open':''}><summary>👀 คนที่ร่วมเดินน้อยกว่าชุดตัวเอง ${lp.length?'('+lp.length+')':''}</summary>${lp.length?`<table class="pp"><tr><th>ชื่อ</th><th>ชุด</th><th>ร่วมเดิน</th></tr>${lp.map(x=>`<tr><td>${esc(P[x.pid].n)}</td><td>${x.s}</td><td><b class="wtxt">${x.pr}/${x.sr}</b></td></tr>`).join('')}</table>`:'<p class="muted">ยังไม่มี (นับคนที่ร่วมเดินไม่ถึง 60% ของรอบของชุด เมื่อชุดเดินแล้ว 2 รอบขึ้นไป)</p>'}</details>`;
  const helpers=Object.entries(S.subs).flatMap(([sid,arr])=>arr.map(p=>({p,sid})));
  if(helpers.length)h+=`<details class="card"><summary>🤝 คนที่ไปช่วยชุดอื่น (${helpers.length})</summary><table class="pp"><tr><th>ชื่อ</th><th>ชุดเดิม</th><th>ไปช่วย</th><th>รอบ</th></tr>${helpers.map(x=>`<tr><td>${esc(pname(x.p))}</td><td>${pset(x.p)||'–'}</td><td>${x.sid}</td><td>${personRounds(x.p)}</td></tr>`).join('')}</table></details>`;
  h+=`<details class="card"><summary>🕘 บันทึกล่าสุด</summary><div class="log">${S.log.length?S.log.slice(0,80).map(l=>`<div><b>${hm(l.tm)}</b> ${esc(l.t)}</div>`).join(''):'<span class="muted">ยังไม่มีบันทึก</span>'}</div></details>`;
- h+=`<details class="card"><summary>🛠️ เครื่องมือ</summary><div class="row"><button class="btn gold" data-act="copy">📋 คัดลอกสรุปส่งไลน์</button><button class="btn" data-act="export">⬇️ สำรองข้อมูล</button>${MODE==='local'?'<button class="btn" data-act="import">⬆️ นำเข้า</button>':''}<button class="btn red" data-act="reset">ล้างข้อมูลทั้งหมด</button>${pin?'<button class="btn" data-act="logout">ออกจากโหมดผู้ควบคุม</button>':''}</div><textarea id="m4sum" readonly hidden></textarea><input type="file" id="m4file" accept=".json,application/json" hidden><p class="muted">${MODE==='ws'?'เชื่อมต่อแบบสดผ่าน Cloudflare — ทุกเครื่องเห็นทันที':MODE==='gas'?'เชื่อมต่อผ่าน Apps Script — อัปเดตทุก 4–10 วินาที':'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ข้อมูลเก็บในเครื่องนี้เท่านั้น'}</p></div></details>`;
+ h+=`<details class="card"><summary>🛠️ เครื่องมือ</summary><div class="row"><button class="btn gold" data-act="report">📄 รายงาน (พิมพ์ / รูป / Excel)</button><button class="btn" data-act="copy">📋 คัดลอกสรุปส่งไลน์</button><button class="btn" data-act="export">⬇️ สำรองข้อมูล</button>${MODE==='local'?'<button class="btn" data-act="import">⬆️ นำเข้า</button>':''}<button class="btn red" data-act="reset">ล้างข้อมูลทั้งหมด</button>${pin?'<button class="btn" data-act="logout">ออกจากโหมดผู้ควบคุม</button>':''}</div><textarea id="m4sum" readonly hidden></textarea><input type="file" id="m4file" accept=".json,application/json" hidden><p class="muted">${MODE==='ws'?'เชื่อมต่อแบบสดผ่าน Cloudflare — ทุกเครื่องเห็นทันที':MODE==='gas'?'เชื่อมต่อผ่าน Apps Script — อัปเดตทุก 4–10 วินาที':'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ข้อมูลเก็บในเครื่องนี้เท่านั้น'}</p></div></details>`;
  const sy=$('m4p').scrollTop,keep=[...document.querySelectorAll('#m4c details')].map(d=>d.open);
  $('m4c').innerHTML=h;$('m4p').scrollTop=sy;
  const ds=[...document.querySelectorAll('#m4c details')];if(keep.length===ds.length)ds.forEach((d,i)=>{d.open=keep[i]});
@@ -2582,7 +2664,10 @@ function closeDlg(){$('m4dlg').classList.remove('show');soon()}
 function act(a,sid,pid){
  const s=sid?setById(sid):null,t=now();
  if(a==='open'){openSet=openSet===sid?null:sid;renderBody();return}
+ if(a==='absf'){absF=sid;renderBody();return}
+ if(a==='abss'){absSet=sid||'';renderBody();return}
  if(a==='copy'){copySummary();return}
+ if(a==='report'){openReport();return}
  if(a==='export'){exportFile();return}
  if(a==='import'){$('m4file').click();return}
  if(a==='login'){askPin();return}
@@ -2609,6 +2694,80 @@ function summaryText(){
 function copySummary(){const s=summaryText();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('คัดลอกแล้ว — วางในไลน์ได้เลย')).catch(()=>{const ta=$('m4sum');ta.hidden=false;ta.value=s;ta.rows=14;ta.select();toast('กดค้างที่ข้อความเพื่อคัดลอก')})}
 function exportFile(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mission4-'+hm(now()).replace('.','')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function importFile(f){const r=new FileReader();r.onload=()=>{try{base=Object.assign(m4Blank(),JSON.parse(r.result));saveLocal();recompute();soon();toast('นำเข้าแล้ว')}catch(e){toast('ไฟล์ไม่ถูกต้อง',1)}};r.readAsText(f)}
+
+/* ================= รายงาน ================= */
+let repOps=null;
+async function loadFullLog(){
+ if(MODE!=='ws')return null;
+ try{const r=await fetch(SERVER+'/log',{cache:'no-store'});const j=await r.json();return j.ok?j.ops:null}catch(e){return null}
+}
+function repEvents(){
+ // ใช้บันทึกเต็มจากเซิร์ฟเวอร์ (ตั้งแต่ล้างข้อมูลครั้งล่าสุด) ถ้ามี ไม่งั้นใช้ 300 รายการล่าสุดในสถานะ
+ if(repOps&&repOps.length){let i=-1;repOps.forEach((x,k)=>{if(x.op.op==='reset')i=k});return repOps.slice(i+1).filter(x=>x.op.log).map(x=>({tm:x.op.tm,at:x.at,t:x.op.log}))}
+ return S.log.slice().reverse();
+}
+const dt=ms=>{const d=new Date(ms);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+function repHTML(){
+ const t=now(),tot=S.rounds.length,r=SETS.map(s=>setRounds(s.id)),mx=Math.max(1,...r),avg=tot/SETS.length;
+ const ev=repEvents(),first=S.rounds[0],last=S.rounds[S.rounds.length-1];
+ const absN=Object.values(S.absent).reduce((a,b)=>a+b.length,0),subN=Object.values(S.subs).reduce((a,b)=>a+b.length,0);
+ const swaps=ev.filter(e=>/^สลับ|สั่งชุด .* พัก|เรียกชุด/.test(e.t)).length;
+ const rows=SETS.map((s,i)=>{const rs=S.rounds.filter(x=>x.set===s.id),ab=S.absent[s.id]||[],sb=S.subs[s.id]||[];
+  return `<tr><td><b>${s.id}</b></td><td class="n"><b>${r[i]}</b></td><td>${rs.length?hm(rs[0].tm)+'–'+hm(rs[rs.length-1].tm):'–'}</td><td>${ab.length?ab.map(p=>esc(P[p].n)).join(', '):'–'}</td><td>${sb.length?sb.map(p=>esc(pname(p))).join(', '):'–'}</td></tr>`}).join('');
+ const bars=SETS.map((s,i)=>`<div class="rb"><span>${s.id}</span><i style="width:${r[i]/mx*100}%"></i><b>${r[i]}</b></div>`).join('');
+ const ppl=SETS.map(s=>{const sr=setRounds(s.id);return `<tr class="grp"><td colspan="4">ชุด ${s.id} · ชุดเดิน ${sr} รอบ</td></tr>`+s.m.map(pid=>{const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length,all=personRounds(pid),help=all-own,ab=(S.absent[s.id]||[]).includes(pid),low=sr>=2&&own/sr<0.6;
+  const per=((S.absT||{})[s.id+'|'+pid]||[]).map(([a,b])=>hm(a)+'–'+(b==null?'?':hm(b))).join(', ');
+  return `<tr class="${low?'low':''}"><td>${esc(P[pid].n)}</td><td>${esc(P[pid].u)}</td><td class="n">${own}/${sr}${help?` <small>(+ช่วยชุดอื่น ${help})</small>`:''}</td><td>${ab?'ขาด/ไม่อยู่':''}${per?(ab?' · ':'')+'ขาดช่วง '+per:''}${low?' · ร่วมเดินน้อย':''}</td></tr>`}).join('')}).join('');
+ const extra=S.extra.length?`<p>คนนอกรายชื่อที่มาช่วย: ${S.extra.map(x=>esc(x.n)+' ('+personRounds(x.id)+' รอบ)').join(', ')}</p>`:'';
+ const tl=ev.map(e=>`<tr><td class="n">${hm(e.tm)}</td><td>${esc(e.t)}</td></tr>`).join('');
+ return `<div class="rp" id="m4rp">
+ <section id="m4rs">
+  <h1>รายงานภารกิจที่ 4 · การสับเปลี่ยนและเชิญพาน</h1>
+  <p class="sub">พิธีถวายดอกไม้จันทน์ภาคประชาชน วัดคลองเตยใน · 16 ธันวาคม 2569 · ข้อมูล ณ ${hm(t)} น. (พิมพ์ ${dt(Date.now())})</p>
+  <div class="kp"><div><b>${tot}</b>รอบทั้งหมด</div><div><b>${first?hm(first.tm)+'–'+hm(last.tm):'–'}</b>ช่วงเวลาที่เดิน</div><div><b>${absN}</b>คนขาด</div><div><b>${subN}</b>คนแทน</div><div><b>${swaps}</b>ครั้งที่ปรับเวร</div></div>
+  <h2>จำนวนรอบรายชุด <small>(เฉลี่ย ${avg.toFixed(1)} รอบ/ชุด)</small></h2>
+  <div class="rbars">${bars}</div>
+  <table><thead><tr><th>ชุด</th><th>รอบ</th><th>เวลาเดิน</th><th>ขาด</th><th>คนแทน</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="sig">ผู้ควบคุม: ${M4.heads.map(esc).join(' · ')} (หัวหน้าชุด-ควบคุม กำกับดูแล)</p>
+ </section>
+ <section id="m4rd">
+  <h2>การร่วมเดินรายบุคคล</h2>
+  <table class="pt"><thead><tr><th>ชื่อ</th><th>หน่วยงาน</th><th>ร่วมเดิน/รอบของชุด</th><th>หมายเหตุ</th></tr></thead><tbody>${ppl}</tbody></table>${extra}
+  <h2>บันทึกเหตุการณ์ <small>(${ev.length} รายการ${repOps?'':' · เฉพาะ 300 รายการล่าสุด'})</small></h2>
+  <table class="tl"><tbody>${tl||'<tr><td>ยังไม่มีบันทึก</td></tr>'}</tbody></table>
+ </section></div>`;
+}
+async function openReport(){
+ const box=$('m4rep');box.innerHTML='<div class="rtool"><span>กำลังรวบรวมข้อมูล…</span></div>';box.classList.add('show');
+ repOps=await loadFullLog();
+ box.innerHTML=`<div class="rtool"><button class="btn gold" id="rPrint">🖨️ พิมพ์ / บันทึก PDF</button><button class="btn" id="rImg1">📷 รูปสรุป (ส่งไลน์)</button><button class="btn" id="rImg2">📷 รูปทั้งรายงาน</button><button class="btn" id="rCsv">📊 ไฟล์ Excel (CSV)</button><button class="btn" id="rClose">✕ ปิด</button></div>`+repHTML();
+ $('rClose').onclick=()=>box.classList.remove('show');
+ $('rPrint').onclick=()=>{document.body.classList.add('m4print');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('m4print'),500)},50)};
+ $('rImg1').onclick=()=>snap($('m4rs'),'สรุป');
+ $('rImg2').onclick=()=>snap($('m4rp'),'รายงาน');
+ $('rCsv').onclick=csvOut;
+}
+function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function snap(el,name){
+ toast('กำลังสร้างรูป…');
+ const pad=el.style.padding;el.style.padding='24px 28px';
+ try{await loadH2C();const c=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});el.style.padding=pad;
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`ภารกิจ4-${name}-${hm(now()).replace('.','')}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('บันทึกรูปแล้ว')},'image/png');
+ }catch(e){el.style.padding=pad;toast('สร้างรูปไม่ได้ — ใช้ปุ่มพิมพ์แล้วเลือกบันทึกเป็น PDF แทน',1)}
+}
+function csvOut(){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[];
+ L.push(['สรุปรายชุด'],['ชุด','รอบ','ขาด','คนแทน']);
+ for(const s of SETS)L.push([s.id,setRounds(s.id),(S.absent[s.id]||[]).map(p=>P[p].n).join(' / '),(S.subs[s.id]||[]).map(pname).join(' / ')]);
+ L.push([],['รอบที่เดิน'],['เวลา','ชุด','จำนวนคน','รายชื่อ']);
+ for(const r of S.rounds)L.push([hm(r.tm),r.set,r.n,(r.ppl||[]).map(pname).join(' / ')]);
+ L.push([],['รายบุคคล'],['ชุด','ชื่อ','หน่วยงาน','ร่วมเดิน (รอบของชุดตัวเอง)','รอบของชุด','ช่วยชุดอื่น','ขาด']);
+ for(const s of SETS){const sr=setRounds(s.id);for(const pid of s.m){const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length;L.push([s.id,P[pid].n,P[pid].u,own,sr,personRounds(pid)-own,(S.absent[s.id]||[]).includes(pid)?'ขาด':''])}}
+ L.push([],['บันทึกเหตุการณ์'],['เวลา','รายการ']);
+ for(const e of repEvents())L.push([hm(e.tm),e.t]);
+ const b=new Blob(['﻿'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download=`ภารกิจ4-รายงาน-${hm(now()).replace('.','')}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+}
 
 /* ================= ประกอบหน้า ================= */
 function renderBody(){$('m4clk').textContent=hm(now());if(view==='w')renderWorker();else renderCtl()}
