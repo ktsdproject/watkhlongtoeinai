@@ -92,7 +92,7 @@
   /* time buttons replace the slider */
   #tl{flex-wrap:wrap;border-radius:16px!important;row-gap:6px;padding:8px 10px!important}
   #tlPlay,#tlTime,#tlRange,#tl label{display:none!important}
-  #tlBtns{order:-1;flex:1 1 100%;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+  #tlBtns{order:-1;flex:1 1 100%;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}#tlBtns::-webkit-scrollbar{display:none}
   #tlBtns button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
   #tlBtns button small{color:var(--muted);font-weight:400;margin-left:3px}
   #tlBtns button.on{background:linear-gradient(180deg,#e7c25a,#b98a1f);color:#2a1a05;border-color:var(--gold2)}
@@ -2940,5 +2940,5 @@ window.addEventListener('hashchange',hs);hs();
 
 </script>
 <!--M4END-->
-</body>
+<script>(function(){var b=document.getElementById('tlBtns');if(b)b.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&b.scrollWidth>b.clientWidth){b.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})})();</script></body>
 </html>
