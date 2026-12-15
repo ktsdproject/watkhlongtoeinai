@@ -2115,6 +2115,8 @@ const LZ_LIFE = 1600;
 
 
 
+
+
 <!--M4START--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@300;400;600&display=swap"><style id="m4css">
 #m4p{--bg:#120b05;--pan:#1f150b;--pan2:#2a1d10;--ln:rgba(243,210,122,.16);--gold:#f3d27a;--ink:#f7ecd6;--mut:#c8b48c;--on:#3ccf7d;--on2:#123d25;--prep:#ffbf3c;--prep2:#4a3307;--bad:#ff8a5c;
  position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:none;overflow:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.45}
@@ -2362,6 +2364,13 @@ body.m4open #m4p{display:block}
  body.m4print #m4rep tr{break-inside:avoid}
  @page{size:A4;margin:12mm}
 }
+#m4p .fk .fl{flex:1 1 150px}
+#m4p .fctl{flex:1 1 230px;display:flex;gap:8px;align-items:stretch}
+#m4p .fctl .fsel{flex:1;min-width:0}
+#m4p .fsel{font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:#1b1b1b;border:2px solid var(--line,#5a4a25);border-radius:10px;padding:10px 34px 10px 12px;min-height:54px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#d4b46a 50%),linear-gradient(135deg,#d4b46a 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+#m4p .fk.on .fsel{border-color:#d4b46a;background-color:#2a2414}
+#m4p .fk.prep .fsel{border-color:#9a8a5a}
+#m4p .fctl .fp{min-width:110px}
 /* ===== จอในศาลา: ดำ-ขาว-ทอง ตัวหนา อ่านไกลชัด ===== */
 #m4p .cer{--cg:#d4b46a;--cw:#fff;--cm:#b9b3a6;--cb:rgba(212,180,106,.6);font-family:'Sarabun',sans-serif;color:var(--cw);background:#000;border:2px solid var(--cb);border-radius:10px;padding:clamp(14px,1.6vw,34px);margin:10px 0 18px;display:flex;flex-direction:column;gap:clamp(12px,1.3vw,28px)}
 #m4p .cer-hd{flex:none;display:block;position:static;background:none;margin:0;text-align:center;padding-bottom:clamp(8px,1vw,20px);border-bottom:2px solid var(--cb)}
@@ -2390,6 +2399,7 @@ body.m4open #m4p{display:block}
 #m4p .cp-t span{color:var(--cm);font-size:clamp(14px,1.35vw,28px);font-weight:600}
 #m4p .cp-t b{font-size:clamp(52px,5.6vw,120px);font-weight:800;font-variant-numeric:tabular-nums}
 #m4p .cp-ok{color:var(--cg);font-weight:800;font-size:clamp(34px,3.6vw,76px);text-align:right;line-height:1.05}
+#m4p .cp .cp-ok{font-size:clamp(26px,2.6vw,56px)}
 #m4p .cp-ok small{font-size:.42em;font-weight:700;color:var(--cw)}
 #m4p .cprl.n3 .cp-s b,#m4p .cprl.n4 .cp-s b,#m4p .cprl.n5 .cp-s b{font-size:clamp(44px,4.4vw,92px)}
 #m4p .cprl.n3 .cp-t b,#m4p .cprl.n4 .cp-t b,#m4p .cprl.n5 .cp-t b{font-size:clamp(40px,4vw,84px)}
@@ -2496,6 +2506,14 @@ function m4Reduce(S,op){
     }
     delete S.duty[sid];
     m4Fill(S,at,tm,false);
+  } else if(t==='st'){
+    // ผู้ควบคุมกำหนดสถานะเอง: on = เดิน (กำลังปฏิบัติหน้าที่), prep = เรียกเตรียมตัว, q = กลับไปลำดับถัดไป
+    if(['on','prep','q'].indexOf(op.to)<0)throw new Error('bad to');
+    var wasOn=S.on.indexOf(sid)>=0;
+    S.on=S.on.filter(function(x){return x!==sid});S.prep=S.prep.filter(function(p){return p.set!==sid});
+    if(wasOn&&op.to!=='on')S.lastOff[sid]=at;
+    if(op.to==='on'){S.on.push(sid);delete S.duty[sid]}
+    else if(op.to==='prep'){S.prep.push({set:sid,at:at});delete S.duty[sid]}
   } else if(t==='leave'){
     out(sid); m4Fill(S,at,tm,false);
   } else if(t==='duty'){
@@ -2622,8 +2640,9 @@ function askPin(){
 
 /* ================= ช่องปฏิบัติ / เตรียมตัว / คิว ================= */
 const pname=id=>{if(typeof id==='string'&&id.startsWith('x:')){const e=S.extra.find(x=>x.id===id);return e?e.n+' (นอกรายชื่อ)':'คนนอกรายชื่อ'}return P[id]?P[id].n:String(id)};
-const pset=id=>typeof id==='number'&&P[id]?P[id].s:'';
+const pset=id=>typeof id==='number'&&P[id]?'ชุดที่ '+SN(P[id].s):'';
 const setById=id=>SETS.find(s=>s.id===id);
+const SN=id=>String(id).replace(/^4\./,'');const SL=id=>'ชุดที่ '+SN(id);
 const ovr=s=>{const o=S.duty[s.id];if(!o)return null;const t=now();return (o.until==null||t<o.until)?o:null};
 const isRest=s=>m4Rest(S,s.id,now());
 const otherNow=(pid,t)=>typeof pid==='number'&&P[pid]?P[pid].o.find(([a,b])=>t>=a&&t<b):null;
@@ -2636,7 +2655,6 @@ const PREP_MS=10*60*1000; // เวลาเตรียมตัวมาที
 // มุมมองปัจจุบัน: ถ้ายังไม่เริ่มงาน แสดงตัวอย่างจากคิว (ยังไม่บันทึก)
 function view4(){
  const V=clone(S);m4Norm(V);let preview=false;
- if(!V.on.length){m4Fill(V,0,now(),true);preview=true}
  return {on:V.on.map(setById),prep:V.prep.map(p=>({s:setById(p.set),at:p.at})),queue:m4Queue(V,now()).map(setById),cfg:V.cfg,preview};
 }
 const queue=()=>{const v=view4();return v.on.concat(v.prep.map(p=>p.s),v.queue)};
@@ -2679,11 +2697,11 @@ function absHTML(){
  const all=absenceList(),cur=all.filter(x=>x.nowAbs).length;
  let L=all.filter(x=>(absF!=='now'||x.nowAbs)&&(!absSet||x.s===absSet));
  const setsWith=[...new Set(all.map(x=>x.s))];
- const chips=`<div class="fchips"><button class="fc ${absF==='all'?'on':''}" data-act="absf" data-s="all">ทั้งหมด ${all.length}</button><button class="fc ${absF==='now'?'on':''}" data-act="absf" data-s="now">ยังไม่กลับมา ${cur}</button><span class="fsep"></span><button class="fc ${!absSet?'on':''}" data-act="abss" data-s="">ทุกชุด</button>${setsWith.map(id=>`<button class="fc ${absSet===id?'on':''}" data-act="abss" data-s="${id}">${id}</button>`).join('')}</div>`;
+ const chips=`<div class="fchips"><button class="fc ${absF==='all'?'on':''}" data-act="absf" data-s="all">ทั้งหมด ${all.length}</button><button class="fc ${absF==='now'?'on':''}" data-act="absf" data-s="now">ยังไม่กลับมา ${cur}</button><span class="fsep"></span><button class="fc ${!absSet?'on':''}" data-act="abss" data-s="">ทุกชุด</button>${setsWith.map(id=>`<button class="fc ${absSet===id?'on':''}" data-act="abss" data-s="${id}">${SN(id)}</button>`).join('')}</div>`;
  const card=x=>{const p=P[x.pid];
   const pers=x.per.length?x.per.map(([a,b])=>`<span class="pd ${b==null?'open':''}">${hm(a)}–${b==null?'ยังไม่กลับ':hm(b)}</span>`).join(''):(x.nowAbs?'<span class="pd open">ไม่ทราบเวลาเริ่ม</span>':'');
   const mr=x.miss.length?`<div class="am">ไม่ได้ร่วมเดิน <b>${x.miss.length}</b> จาก ${x.tot} รอบของชุด <span class="muted">(${x.miss.slice(0,8).map(r=>hm(r.tm)).join(', ')}${x.miss.length>8?' …':''})</span></div>`:'';
-  return `<div class="ac ${x.nowAbs?'now':x.per.length?'':'mid'}"><div class="ah"><b>${esc(p.n)}</b><span class="chip ${x.nowAbs?'warn':x.per.length?'ok':'mid'}">${x.nowAbs?'ยังไม่กลับมา':x.per.length?'กลับมาแล้ว':'ขาดบางรอบ'}</span></div><div class="muted">ชุด ${x.s} · ${esc(p.u)}${x.mins?` · รวม ${dur(x.mins)}`:''}</div>${pers?`<div class="pds">${pers}</div>`:''}${mr}</div>`};
+  return `<div class="ac ${x.nowAbs?'now':x.per.length?'':'mid'}"><div class="ah"><b>${esc(p.n)}</b><span class="chip ${x.nowAbs?'warn':x.per.length?'ok':'mid'}">${x.nowAbs?'ยังไม่กลับมา':x.per.length?'กลับมาแล้ว':'ขาดบางรอบ'}</span></div><div class="muted">ชุดที่ ${SN(x.s)} · ${esc(p.u)}${x.mins?` · รวม ${dur(x.mins)}`:''}</div>${pers?`<div class="pds">${pers}</div>`:''}${mr}</div>`};
  return `<details class="card absbox" id="m4abs" ${absOpen?'open':''}><summary>ผู้ไม่มาปฏิบัติหน้าที่ <span class="muted">${all.length?`${all.length} คน · ยังไม่กลับมา ${cur} คน`:'ยังไม่มี'}</span></summary>
  ${all.length?chips+(L.length?`<div class="agrid">${L.map(card).join('')}</div>`:'<p class="muted">ไม่มีรายชื่อตามที่เลือก</p>'):'<p class="muted">ยังไม่มีใครถูกบันทึกว่าขาด และทุกคนร่วมเดินครบทุกรอบของชุด</p>'}
  <p class="muted">นับจากที่ผู้ควบคุมกด "ขาด" ในหน้าเช็กชื่อ และรอบที่ชุดเดินโดยไม่มีชื่อคนนั้น · ช่วงเวลาเป็นเวลาที่ผู้ควบคุมกดขาด/กดมา</p></details>`;
@@ -2693,20 +2711,19 @@ let absOpen=false;
 /* ================= จอแสดงผลในศาลา / หน้าผู้ปฏิบัติ ================= */
 function queueList(){
  const v=view4();
- const row=(s,lab)=>`<div class="cq-r"><span class="cq-s">ชุด ${s.id}</span><span class="cq-l">${lab}</span><span class="cq-n">${setRounds(s.id)} รอบ</span></div>`;
+ const row=(s,lab)=>`<div class="cq-r"><span class="cq-s">ชุดที่ ${SN(s.id)}</span><span class="cq-l">${lab}</span><span class="cq-n">${setRounds(s.id)} รอบ</span></div>`;
  return `<div class="cq">${v.on.map(s=>row(s,'กำลังปฏิบัติหน้าที่')).join('')}${v.prep.map(p=>row(p.s,'ต้องเตรียมตัว')).join('')}${v.queue.map((s,i)=>row(s,'ลำดับที่ '+(i+1))).join('')}${rested().map(s=>row(s,'พัก')).join('')}</div>`;
 }
 function renderWorker(){
  const v=view4();
- const prepRow=p=>{const left=p.at?p.at+PREP_MS-Date.now():0,ready=!p.at||left<=0;
-  return `<div class="cp${ready?' ok':''}"><div class="cp-s"><span>ชุด</span><b>${p.s.id}</b></div>${ready?'<div class="cp-ok">พร้อม<br><small>รอสลับเข้าปฏิบัติหน้าที่</small></div>':`<div class="cp-t"><span>เหลือเวลาเตรียมตัว</span><b data-cd="${p.at+PREP_MS}">${mmss(left)}</b><span>นาที</span></div>`}</div>`};
+ const prepRow=p=>`<div class="cp"><div class="cp-s"><span>ชุดที่</span><b>${SN(p.s.id)}</b></div><div class="cp-ok">เตรียมตัว</div></div>`;
  let h=`<div class="cer">
   <header class="cer-hd"><div class="cer-k">พิธีถวายดอกไม้จันทน์ภาคประชาชน · วัดคลองเตยใน</div><div class="cer-t">ภารกิจที่ 4 · การสับเปลี่ยนและเชิญพาน</div></header>
   <div class="cer-main">
-   <section class="cbox cer-on"><div class="cbox-h">ชุดที่กำลังปฏิบัติหน้าที่</div><div class="cbox-b cer-onl n${v.on.length}">${v.on.map(s=>`<div class="co"><span class="co-w">ชุดที่</span><span class="co-n">${s.id}</span></div>`).join('')||'<div class="co-e">ยังไม่เริ่ม</div>'}</div></section>
+   <section class="cbox cer-on"><div class="cbox-h">ชุดที่กำลังปฏิบัติหน้าที่</div><div class="cbox-b cer-onl n${v.on.length}">${v.on.map(s=>`<div class="co"><span class="co-w">ชุดที่</span><span class="co-n">${SN(s.id)}</span></div>`).join('')||'<div class="co-e">–</div>'}</div></section>
    <section class="cbox cer-pr"><div class="cbox-h">ชุดที่ต้องเตรียมตัว <span>ไปรวมที่ศาลาปิ่นแก้ว</span></div><div class="cbox-b cprl n${v.prep.length}">${v.prep.map(prepRow).join('')||'<div class="co-e">–</div>'}</div></section>
   </div>
-  <footer class="cer-ft"><span class="cer-lb2">ลำดับถัดไป</span><div class="cf-l">${v.queue.map(s=>`<span class="cf">${s.id}</span>`).join('')||'<span class="cf">–</span>'}</div>${rested().length?`<span class="cf-r">พัก: ${rested().map(s=>s.id).join(', ')}</span>`:''}</footer>
+  <footer class="cer-ft"><span class="cer-lb2">ลำดับถัดไป</span><div class="cf-l">${v.queue.map(s=>`<span class="cf">${SN(s.id)}</span>`).join('')||'<span class="cf">–</span>'}</div>${rested().length?`<span class="cf-r">พัก: ชุดที่ ${rested().map(s=>SN(s.id)).join(', ')}</span>`:''}</footer>
  </div>`;
  h+=`<div class="cer-more">${absHTML()}<details class="card" ${showAll?'open':''} id="m4all"><summary>ลำดับทั้ง 11 ชุด</summary>${queueList()}</details></div>`;
  $('m4w').innerHTML=h;
@@ -2722,41 +2739,38 @@ function memList(s,t){
 }
 function fairness(){
  const r=SETS.map(s=>setRounds(s.id)),tot=r.reduce((a,b)=>a+b,0),mx=Math.max(1,...r),avg=tot/SETS.length;
- const rows=SETS.map((s,i)=>`<div class="br"><span class="lb">${s.id}</span><div class="tr"><div class="f ${tot>=SETS.length&&r[i]<=avg-2?'low':tot>=SETS.length&&r[i]>=avg+2?'high':''}" style="width:${r[i]/mx*100}%"></div><div class="avg" style="left:${avg/mx*100}%"></div></div><b>${r[i]}</b></div>`).join('');
+ const rows=SETS.map((s,i)=>`<div class="br"><span class="lb">${SN(s.id)}</span><div class="tr"><div class="f ${tot>=SETS.length&&r[i]<=avg-2?'low':tot>=SETS.length&&r[i]>=avg+2?'high':''}" style="width:${r[i]/mx*100}%"></div><div class="avg" style="left:${avg/mx*100}%"></div></div><b>${r[i]}</b></div>`).join('');
  return {tot,avg,html:`<div class="bars">${rows}</div><p class="muted">ขีดทอง = ค่าเฉลี่ย ${avg.toFixed(1)} รอบ · ส้ม = น้อยกว่าเฉลี่ย 2 รอบขึ้นไป · ม่วง = มากกว่าเฉลี่ย 2 รอบขึ้นไป</p>`};
 }
 function lowPeople(){const out=[];for(const s of SETS){const sr=setRounds(s.id);if(sr<2)continue;for(const pid of s.m){const pr=S.rounds.filter(r=>r.set===s.id&&(r.ppl||[]).includes(pid)).length;if(pr/sr<0.6)out.push({pid,s:s.id,pr,sr})}}return out.sort((a,b)=>a.pr/a.sr-b.pr/b.sr)}
 function fCard(s,t,v){
  const r=setRounds(s.id),op=openSet===s.id,pres=present(s).length,ab=(S.absent[s.id]||[]).length;
  const isOn=v.on.includes(s),pp=v.prep.find(p=>p.s===s),qi=v.queue.indexOf(s),rest=isRest(s);
- let cls,chip,main;
- if(isOn){cls='on';chip='กำลังปฏิบัติหน้าที่';main=`<button class="fp" data-act="plus" data-s="${s.id}">✓ เดิน +1</button>`}
- else if(pp){const left=pp.at?pp.at+PREP_MS-Date.now():0;cls='prep';chip=left>0?`เตรียมตัว · <b data-cd="${pp.at+PREP_MS}">${mmss(left)}</b>`:'เตรียมตัว · พร้อม';main=`<button class="fp go" data-act="swapin" data-s="${s.id}">⇄ สลับเข้า</button>`}
- else if(rest){cls='rest';chip='พัก · '+untilTxt(ovr(s));main=`<button class="fp alt" data-act="dutyreset" data-s="${s.id}">กลับเข้าคิว</button>`}
- else {cls='wait';chip='คิวที่ '+(qi+1);main=`<button class="fp ghostb" data-act="swapin" data-s="${s.id}">⇄ เรียกเข้า</button>`}
+ const st=isOn?'on':pp?'prep':'q';
+ const cls=isOn?'on':pp?'prep':rest?'rest':'wait';
+ const chip=isOn?'กำลังปฏิบัติหน้าที่':pp?'ต้องเตรียมตัว':rest?'พัก · '+untilTxt(ovr(s)):'ลำดับถัดไปที่ '+(qi+1);
+ const sel=`<select class="fsel" data-st="${s.id}" aria-label="สถานะชุดที่ ${SN(s.id)}"><option value="q" ${st==='q'?'selected':''}>– ลำดับถัดไป</option><option value="prep" ${st==='prep'?'selected':''}>เรียกเตรียมตัว</option><option value="on" ${st==='on'?'selected':''}>เดิน</option></select>`;
  return `<div class="fk ${cls}">
-  <div class="fl"><div class="fh"><span class="sid">${s.id}</span>${othBadge(s)}</div><span class="chip ${cls}">${chip}</span><span class="fs">${r} รอบ · <span class="${pres<10?'wtxt':''}">มา ${pres}/10</span>${ab?' · ขาด '+ab:''}</span></div>
-  ${main}
-  <button class="fm" data-act="open" data-s="${s.id}" aria-label="เมนูชุด ${s.id}">${op?'▴':'⋯'}</button>
-  ${op?`<div class="mem w100"><div class="row" style="margin:0 0 6px">${isOn?`<button class="btn sm" data-act="plus" data-s="${s.id}">✓ เดิน +1</button><button class="btn sm" data-act="leave" data-s="${s.id}">ออกจากจุด</button>`:''}${rest?'':`<button class="btn sm" data-act="rest" data-s="${s.id}">พักชุดนี้</button>`}<button class="btn sm ghost" data-act="undo" data-s="${s.id}">−1 ยกเลิกรอบล่าสุด</button></div>${memList(s,t)}</div>`:''}
+  <div class="fl"><div class="fh"><span class="sid">ชุดที่ ${SN(s.id)}</span>${othBadge(s)}</div><span class="chip ${cls}">${chip}</span><span class="fs">เดินแล้ว <b>${r}</b> รอบ · <span class="${pres<10?'wtxt':''}">มา ${pres}/10</span>${ab?' · ขาด '+ab:''}</span></div>
+  <div class="fctl">${sel}${isOn?`<button class="fp" data-act="plus" data-s="${s.id}">+1 รอบ</button>`:''}</div>
+  <button class="fm" data-act="open" data-s="${s.id}" aria-label="เมนูชุดที่ ${SN(s.id)}">${op?'▴':'⋯'}</button>
+  ${op?`<div class="mem w100"><div class="row" style="margin:0 0 6px">${rest?`<button class="btn sm" data-act="dutyreset" data-s="${s.id}">เลิกพัก</button>`:`<button class="btn sm" data-act="rest" data-s="${s.id}">พักชุดนี้</button>`}<button class="btn sm ghost" data-act="undo" data-s="${s.id}">−1 ยกเลิกรอบล่าสุด</button></div>${memList(s,t)}</div>`:''}
  </div>`;
 }
 function renderCtl(){
  const t=now(),v=view4(),fa=fairness(),R=rested();
  let h='';
  if(MODE!=='local'&&!pin)h+=`<div class="warnbox">ดูได้อย่างเดียว · <button class="btn sm gold" data-act="login">ใส่ PIN ผู้ควบคุม</button></div>`;
- if(!S.on.length)h+=`<div class="alert"><b>ยังไม่เริ่มงาน</b> — กดเริ่มเพื่อให้ชุด ${v.on.map(s=>s.id).join(', ')} ปฏิบัติหน้าที่ และชุด ${v.prep.map(p=>p.s.id).join(', ')||'–'} เริ่มเตรียมตัว<div class="row"><button class="btn gold" data-act="start">▶ เริ่มงาน</button></div></div>`;
- h+=`<div class="cfgbar"><span>จำนวนชุด</span><div class="stp"><span>กำลังปฏิบัติ</span><button data-act="cfg" data-s="on" data-p="-1" aria-label="ลด">−</button><b>${v.cfg.on}</b><button data-act="cfg" data-s="on" data-p="1" aria-label="เพิ่ม">+</button></div><div class="stp"><span>ต้องเตรียมตัว</span><button data-act="cfg" data-s="prep" data-p="-1" aria-label="ลด">−</button><b>${v.cfg.prep}</b><button data-act="cfg" data-s="prep" data-p="1" aria-label="เพิ่ม">+</button></div></div>`;
  const short=v.on.filter(s=>present(s).length<10);
- if(short.length)h+=`<div class="warnbox">⚠️ คนไม่ครบ: ${short.map(s=>'ชุด '+s.id+' (มา '+present(s).length+')').join(' · ')} — กด ⋯ แล้ว "+ ใช้คนแทน"</div>`;
- h+=`<h3>ทุกชุด <span class="muted">· ลำดับคงที่ 4.1–4.11 · ชุดเตรียมตัวกด "⇄ สลับเข้า" เมื่อพร้อมปฏิบัติ</span></h3><div class="fgrid">${SETS.map(s=>fCard(s,t,v)).join('')}</div>`;
+ if(short.length)h+=`<div class="warnbox">⚠️ คนไม่ครบ: ${short.map(s=>'ชุดที่ '+SN(s.id)+' (มา '+present(s).length+')').join(' · ')} — กด ⋯ แล้ว "+ ใช้คนแทน"</div>`;
+ h+=`<h3>ทุกชุด <span class="muted">· เลือกสถานะ: เดิน / เรียกเตรียมตัว / – ลำดับถัดไป · ชุดที่เดินอยู่กด "+1 รอบ" ทุกครั้งที่เชิญพานครบ 1 รอบ</span></h3><div class="fgrid">${SETS.map(s=>fCard(s,t,v)).join('')}</div>`;
  if(R.length)h+=`<div class="row"><button class="btn sm" data-act="resetall">ให้ทุกชุดกลับเข้าคิว</button></div>`;
  h+=`<div class="row"><button class="btn gold" data-act="report">📄 รายงาน / พิมพ์ / ส่งเป็นรูป</button><a class="btn" href="#m4" onclick="setTimeout(()=>{const d=document.getElementById('m4abs');if(d){d.open=true;d.scrollIntoView({block:'start'})}},80)">ดูผู้ไม่มาปฏิบัติหน้าที่</a></div>`;
  h+=`<details class="card"><summary>⚖️ ความเท่าเทียมรายชุด</summary>${fa.html}</details>`;
  const lp=lowPeople();
- h+=`<details class="card" ${lp.length?'open':''}><summary>👀 คนที่ร่วมเดินน้อยกว่าชุดตัวเอง ${lp.length?'('+lp.length+')':''}</summary>${lp.length?`<table class="pp"><tr><th>ชื่อ</th><th>ชุด</th><th>ร่วมเดิน</th></tr>${lp.map(x=>`<tr><td>${esc(P[x.pid].n)}</td><td>${x.s}</td><td><b class="wtxt">${x.pr}/${x.sr}</b></td></tr>`).join('')}</table>`:'<p class="muted">ยังไม่มี (นับคนที่ร่วมเดินไม่ถึง 60% ของรอบของชุด เมื่อชุดเดินแล้ว 2 รอบขึ้นไป)</p>'}</details>`;
+ h+=`<details class="card" ${lp.length?'open':''}><summary>👀 คนที่ร่วมเดินน้อยกว่าชุดตัวเอง ${lp.length?'('+lp.length+')':''}</summary>${lp.length?`<table class="pp"><tr><th>ชื่อ</th><th>ชุด</th><th>ร่วมเดิน</th></tr>${lp.map(x=>`<tr><td>${esc(P[x.pid].n)}</td><td>${SN(x.s)}</td><td><b class="wtxt">${x.pr}/${x.sr}</b></td></tr>`).join('')}</table>`:'<p class="muted">ยังไม่มี (นับคนที่ร่วมเดินไม่ถึง 60% ของรอบของชุด เมื่อชุดเดินแล้ว 2 รอบขึ้นไป)</p>'}</details>`;
  const helpers=Object.entries(S.subs).flatMap(([sid,arr])=>arr.map(p=>({p,sid})));
- if(helpers.length)h+=`<details class="card"><summary>🤝 คนที่ไปช่วยชุดอื่น (${helpers.length})</summary><table class="pp"><tr><th>ชื่อ</th><th>ชุดเดิม</th><th>ไปช่วย</th><th>รอบ</th></tr>${helpers.map(x=>`<tr><td>${esc(pname(x.p))}</td><td>${pset(x.p)||'–'}</td><td>${x.sid}</td><td>${personRounds(x.p)}</td></tr>`).join('')}</table></details>`;
+ if(helpers.length)h+=`<details class="card"><summary>🤝 คนที่ไปช่วยชุดอื่น (${helpers.length})</summary><table class="pp"><tr><th>ชื่อ</th><th>ชุดเดิม</th><th>ไปช่วย</th><th>รอบ</th></tr>${helpers.map(x=>`<tr><td>${esc(pname(x.p))}</td><td>${pset(x.p)||'–'}</td><td>${SN(x.sid)}</td><td>${personRounds(x.p)}</td></tr>`).join('')}</table></details>`;
  h+=`<details class="card"><summary>🕘 บันทึกล่าสุด</summary><div class="log">${S.log.length?S.log.slice(0,80).map(l=>`<div><b>${hm(l.tm)}</b> ${esc(l.t)}</div>`).join(''):'<span class="muted">ยังไม่มีบันทึก</span>'}</div></details>`;
  h+=`<details class="card"><summary>🛠️ เครื่องมือ</summary><div class="row"><button class="btn gold" data-act="report">📄 รายงาน (พิมพ์ / รูป / Excel)</button><button class="btn" data-act="copy">📋 คัดลอกสรุปส่งไลน์</button><button class="btn" data-act="export">⬇️ สำรองข้อมูล</button>${MODE==='local'?'<button class="btn" data-act="import">⬆️ นำเข้า</button>':''}<button class="btn red" data-act="reset">ล้างข้อมูลทั้งหมด</button>${pin?'<button class="btn" data-act="logout">ออกจากโหมดผู้ควบคุม</button>':''}</div><textarea id="m4sum" readonly hidden></textarea><input type="file" id="m4file" accept=".json,application/json" hidden><p class="muted">${MODE==='ws'?'เชื่อมต่อแบบสดผ่าน Cloudflare — ทุกเครื่องเห็นทันที':MODE==='gas'?'เชื่อมต่อผ่าน Apps Script — อัปเดตทุก 4–10 วินาที':'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ข้อมูลเก็บในเครื่องนี้เท่านั้น'}</p></div></details>`;
  h+=`<div class="kpis"><div class="kpi"><span>เดินรวม</span><b>${fa.tot}</b></div><div class="kpi"><span>ขาดรวม</span><b>${Object.values(S.absent).reduce((a,b)=>a+b.length,0)}</b></div><div class="kpi"><span>พักอยู่</span><b>${R.length} ชุด</b></div></div>`;
@@ -2771,21 +2785,21 @@ function durPick(){return `<div class="durs" role="radiogroup" aria-label="น�
 const pickedUntil=()=>{const v=(document.querySelector('input[name=m4dur]:checked')||{}).value;return v?now()+Number(v):null};
 const uTxt=u=>u==null?'จนกว่าจะสั่งคืน':'ถึง '+hm(u);
 function restDialog(sid){
- $('m4dlgb').innerHTML=`<div class="dh"><b>ให้ชุด ${sid} พัก</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">ชุด ${sid} ออกจากจุด/คิวชั่วคราว (เดินแล้ว ${setRounds(sid)} รอบ) · ครบเวลาแล้วกลับเข้าคิวเอง</p>${durPick()}<div class="right"><button class="btn" id="m4dno">ยกเลิก</button><button class="btn gold" id="m4restok">ให้พัก</button></div>`;
+ $('m4dlgb').innerHTML=`<div class="dh"><b>ให้ชุดที่ ${SN(sid)} พัก</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">ชุดที่ ${SN(sid)} ออกจากจุด/คิวชั่วคราว (เดินแล้ว ${setRounds(sid)} รอบ) · ครบเวลาแล้วกลับเข้าคิวเอง</p>${durPick()}<div class="right"><button class="btn" id="m4dno">ยกเลิก</button><button class="btn gold" id="m4restok">ให้พัก</button></div>`;
  $('m4dlg').classList.add('show');$('m4dx').onclick=closeDlg;$('m4dno').onclick=closeDlg;
- $('m4restok').onclick=()=>{const u=pickedUntil();closeDlg();send({op:'duty',set:sid,v:false,until:u,log:`สั่งชุด ${sid} พัก (${uTxt(u)})`},`ชุด ${sid} พัก`)};
+ $('m4restok').onclick=()=>{const u=pickedUntil();closeDlg();send({op:'duty',set:sid,v:false,until:u,log:`สั่งชุดที่ ${SN(sid)} พัก (${uTxt(u)})`},`ชุดที่ ${SN(sid)} พัก`)};
 }
 function swapDialog(sid){
  const v=view4();
- if(v.on.length<v.cfg.on||!v.on.length){send({op:'swap',set:sid,log:`ชุด ${sid} เข้าปฏิบัติหน้าที่`},`ชุด ${sid} เข้าปฏิบัติหน้าที่`);return}
- if(v.on.length===1){const o=v.on[0].id;send({op:'swap',set:sid,set2:o,log:`สลับ: ชุด ${sid} เข้าปฏิบัติแทนชุด ${o}`},`ชุด ${sid} เข้าแทน ${o}`);return}
- $('m4dlgb').innerHTML=`<div class="dh"><b>ชุด ${sid} เข้าปฏิบัติแทนชุดไหน</b><button class="x" id="m4dx">ปิด</button></div><div class="list">${v.on.map(s=>`<button class="pick" data-swap="${s.id}"><span class="sid">${s.id}</span><span><b>${setRounds(s.id)}</b> รอบ</span><span class="muted">มา ${present(s).length}/10</span><span class="go">ให้ออก</span></button>`).join('')}</div>`;
+ if(v.on.length<v.cfg.on||!v.on.length){send({op:'swap',set:sid,log:`ชุดที่ ${SN(sid)} เข้าปฏิบัติหน้าที่`},`ชุดที่ ${SN(sid)} เข้าปฏิบัติหน้าที่`);return}
+ if(v.on.length===1){const o=v.on[0].id;send({op:'swap',set:sid,set2:o,log:`สลับ: ชุดที่ ${SN(sid)} เข้าปฏิบัติแทนชุด ${o}`},`ชุดที่ ${SN(sid)} เข้าแทน ${o}`);return}
+ $('m4dlgb').innerHTML=`<div class="dh"><b>ชุดที่ ${SN(sid)} เข้าปฏิบัติแทนชุดไหน</b><button class="x" id="m4dx">ปิด</button></div><div class="list">${v.on.map(s=>`<button class="pick" data-swap="${s.id}"><span class="sid">${SN(s.id)}</span><span><b>${setRounds(s.id)}</b> รอบ</span><span class="muted">มา ${present(s).length}/10</span><span class="go">ให้ออก</span></button>`).join('')}</div>`;
  $('m4dlg').classList.add('show');$('m4dx').onclick=closeDlg;
- $('m4dlgb').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const o=b.dataset.swap;closeDlg();send({op:'swap',set:sid,set2:o,log:`สลับ: ชุด ${sid} เข้าปฏิบัติแทนชุด ${o}`},`ชุด ${sid} เข้าแทน ${o}`)});
+ $('m4dlgb').querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const o=b.dataset.swap;closeDlg();send({op:'swap',set:sid,set2:o,log:`สลับ: ชุดที่ ${SN(sid)} เข้าปฏิบัติแทนชุด ${o}`},`ชุดที่ ${SN(sid)} เข้าแทน ${o}`)});
 }
 function othDialog(sid){
  const s=setById(sid),L=othersOf(s);
- $('m4dlgb').innerHTML=`<div class="dh"><b>ชุด ${sid} · สมาชิกที่มีหน้าที่อื่น</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">สีส้ม = ชนกับช่วงปฏิบัติภารกิจ 4 (09.00–16.30 · 17.30–21.00 น.)</p><div class="list">${L.map(x=>`<div class="mr"><span class="nm"><b>${esc(P[x.pid].n)}</b><small class="${x.clash?'wtxt':'muted'}">${hm(x.o[0])}–${hm(x.o[1])} น. · ${esc(x.o[2])}</small></span></div>`).join('')}</div>`;
+ $('m4dlgb').innerHTML=`<div class="dh"><b>ชุดที่ ${SN(sid)} · สมาชิกที่มีหน้าที่อื่น</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">สีส้ม = ชนกับช่วงปฏิบัติภารกิจ 4 (09.00–16.30 · 17.30–21.00 น.)</p><div class="list">${L.map(x=>`<div class="mr"><span class="nm"><b>${esc(P[x.pid].n)}</b><small class="${x.clash?'wtxt':'muted'}">${hm(x.o[0])}–${hm(x.o[1])} น. · ${esc(x.o[2])}</small></span></div>`).join('')}</div>`;
  $('m4dlg').classList.add('show');$('m4dx').onclick=closeDlg;
 }
 function subDialog(sid){
@@ -2794,12 +2808,12 @@ function subDialog(sid){
  const want=g=>(need[g]||0)>0?0:1;
  const cands=P.filter(p=>p.s!==sid&&!used.has(p.id)&&!(S.absent[p.s]||[]).includes(p.id)).map(p=>({p,busy:view4().on.concat(view4().prep.map(x=>x.s)).includes(setById(p.s)),oth:otherNow(p.id,t),r:personRounds(p.id)})).sort((a,b)=>(a.busy-b.busy)||(!!a.oth-!!b.oth)||(want(a.p.g)-want(b.p.g))||(a.r-b.r));
  const needTxt=Object.entries(need).filter(([g,n])=>n>0).map(([g,n])=>(g==='ญ'?'หญิง (แถวผ้าขาว)':g==='ช'?'ชาย (แถวพานเปล่า)':'ไม่ระบุ')+' '+n+' คน').join(' · ');
- const row=c=>`<div class="mr"><span class="nm">${esc(c.p.n)} <span class="muted">ชุด ${c.p.s} ${c.p.g}</span>${c.busy?'<small class="wtxt">ชุดตัวเองปฏิบัติ/เตรียมตัวอยู่</small>':''}${c.oth?`<small class="wtxt">มีภารกิจอื่น: ${esc(c.oth[2])}</small>`:''}</span><span class="pr">${c.r}</span><button class="tg in" data-pick="${c.p.id}">เลือก</button></div>`;
- $('m4dlgb').innerHTML=`<div class="dh"><b>คนแทนให้ชุด ${sid}</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">คนจากชุดที่ยังไม่ถึงคิว ไม่มีภารกิจอื่น และเดินน้อยที่สุดขึ้นก่อน${needTxt?` · <b class="wtxt">ขาด ${needTxt}</b> คนที่ตรงแถวขึ้นก่อน`:''}</p><input class="q" id="m4dq" placeholder="ค้นหาชื่อ…"><div id="m4dl"></div><div class="row"><input class="q" id="m4dx2" placeholder="หรือพิมพ์ชื่อคนนอกรายชื่อ"><button class="btn gold" id="m4dadd">เพิ่ม</button></div>`;
- const draw=()=>{const k=$('m4dq').value.trim();$('m4dl').innerHTML=cands.filter(c=>!k||c.p.n.includes(k)||c.p.s===k).slice(0,40).map(row).join('')||'<p class="muted">ไม่พบ</p>'};
+ const row=c=>`<div class="mr"><span class="nm">${esc(c.p.n)} <span class="muted">ชุดที่ ${SN(c.p.s)} ${c.p.g}</span>${c.busy?'<small class="wtxt">ชุดตัวเองปฏิบัติ/เตรียมตัวอยู่</small>':''}${c.oth?`<small class="wtxt">มีภารกิจอื่น: ${esc(c.oth[2])}</small>`:''}</span><span class="pr">${c.r}</span><button class="tg in" data-pick="${c.p.id}">เลือก</button></div>`;
+ $('m4dlgb').innerHTML=`<div class="dh"><b>คนแทนให้ชุดที่ ${SN(sid)}</b><button class="x" id="m4dx">ปิด</button></div><p class="muted">คนจากชุดที่ยังไม่ถึงคิว ไม่มีภารกิจอื่น และเดินน้อยที่สุดขึ้นก่อน${needTxt?` · <b class="wtxt">ขาด ${needTxt}</b> คนที่ตรงแถวขึ้นก่อน`:''}</p><input class="q" id="m4dq" placeholder="ค้นหาชื่อ…"><div id="m4dl"></div><div class="row"><input class="q" id="m4dx2" placeholder="หรือพิมพ์ชื่อคนนอกรายชื่อ"><button class="btn gold" id="m4dadd">เพิ่ม</button></div>`;
+ const draw=()=>{const k=$('m4dq').value.trim();$('m4dl').innerHTML=cands.filter(c=>!k||c.p.n.includes(k)||c.p.s===k||SN(c.p.s)===k).slice(0,40).map(row).join('')||'<p class="muted">ไม่พบ</p>'};
  draw();$('m4dq').oninput=draw;
- $('m4dl').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const pid=+b.dataset.pick;closeDlg();send({op:'sub',set:sid,pid,log:`${P[pid].n} (ชุด ${P[pid].s}) ไปแทนในชุด ${sid}`},'เพิ่มคนแทนแล้ว')};
- $('m4dadd').onclick=()=>{const n=$('m4dx2').value.trim().slice(0,60);if(!n)return;closeDlg();send({op:'sub',set:sid,pid:'x:'+uid(),n,log:`${n} (นอกรายชื่อ) ไปแทนในชุด ${sid}`},'เพิ่มคนแทนแล้ว')};
+ $('m4dl').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;const pid=+b.dataset.pick;closeDlg();send({op:'sub',set:sid,pid,log:`${P[pid].n} (ชุดที่ ${SN(P[pid].s)}) ไปแทนในชุดที่ ${SN(sid)}`},'เพิ่มคนแทนแล้ว')};
+ $('m4dadd').onclick=()=>{const n=$('m4dx2').value.trim().slice(0,60);if(!n)return;closeDlg();send({op:'sub',set:sid,pid:'x:'+uid(),n,log:`${n} (นอกรายชื่อ) ไปแทนในชุดที่ ${SN(sid)}`},'เพิ่มคนแทนแล้ว')};
  $('m4dx').onclick=closeDlg;$('m4dlg').classList.add('show');
 }
 function ask(msg,yes){$('m4dlgb').innerHTML=`<p style="font-size:16px">${esc(msg)}</p><div class="right"><button class="btn" id="m4no">ยกเลิก</button><button class="btn red" id="m4yes">ยืนยัน</button></div>`;$('m4dlg').classList.add('show');$('m4no').onclick=closeDlg;$('m4yes').onclick=()=>{closeDlg();yes()}}
@@ -2818,23 +2832,24 @@ function act(a,sid,pid){
  if(a==='logout'){pin=null;try{localStorage.removeItem(PKEY)}catch(e){}soon();return}
  if(MODE!=='local'&&!pin){askPin();return}
  if(a==='sub'){subDialog(sid);return}
+ if(a==='st'){const L={on:'เดิน',prep:'เรียกเตรียมตัว',q:'กลับไปลำดับถัดไป'};send({op:'st',set:sid,to:pid,log:`ชุดที่ ${SN(sid)} ${L[pid]}`},`ชุดที่ ${SN(sid)} ${L[pid]}`);return}
  if(a==='swapin'){swapDialog(sid);return}
  if(a==='start'){send({op:'start',set:'',log:'เริ่มงาน'},'เริ่มงานแล้ว');return}
- if(a==='leave'){send({op:'leave',set:sid,log:`ชุด ${sid} ออกจากจุด`},`ชุด ${sid} ออกจากจุด`);return}
+ if(a==='leave'){send({op:'leave',set:sid,log:`ชุดที่ ${SN(sid)} ออกจากจุด`},`ชุดที่ ${SN(sid)} ออกจากจุด`);return}
  if(a==='cfg'){const c=view4().cfg,n={on:c.on,prep:c.prep};n[sid]=Math.max(sid==='on'?1:0,Math.min(5,n[sid]+(+pid)));if(n.on===c.on&&n.prep===c.prep)return;send({op:'cfg',on:n.on,prep:n.prep,log:`ตั้งจำนวน: ปฏิบัติ ${n.on} ชุด · เตรียมตัว ${n.prep} ชุด`},'ตั้งจำนวนแล้ว');return}
  if(a==='rest'){restDialog(sid);return}
- if(a==='plus'){const ppl=present(s),n=setRounds(sid)+1;send({op:'plus',set:sid,ppl,log:`ชุด ${sid} เดินรอบที่ ${n} (มา ${ppl.length})`},`ชุด ${sid} รอบที่ ${n} ✓`);return}
- if(a==='undo'){const r=S.rounds.filter(r=>r.set===sid);if(!r.length)return;const last=r[r.length-1];ask(`ยกเลิกรอบล่าสุดของชุด ${sid} (${hm(last.tm)} น.)?`,()=>send({op:'undo',set:sid,rid:last.id,log:`ยกเลิกรอบล่าสุดของชุด ${sid}`},'ยกเลิกแล้ว'));return}
- if(a==='abs'){pid=+pid;const k=(S.absent[sid]||[]).includes(pid);send({op:'abs',set:sid,pid,log:`${P[pid].n} (ชุด ${sid}) ${k?'กลับมาแล้ว':'ขาด'}`});return}
- if(a==='unsub'){const p=isNaN(+pid)?pid:+pid;send({op:'unsub',set:sid,pid:p,log:`เอา ${pname(p)} ออกจากคนแทนชุด ${sid}`});return}
- if(a==='dutyreset'){send({op:'dutyreset',set:sid,log:`ชุด ${sid} กลับเข้าคิว`},`ชุด ${sid} กลับเข้าคิวแล้ว`);return}
+ if(a==='plus'){const ppl=present(s),n=setRounds(sid)+1;send({op:'plus',set:sid,ppl,log:`ชุดที่ ${SN(sid)} เดินรอบที่ ${n} (มา ${ppl.length})`},`ชุดที่ ${SN(sid)} รอบที่ ${n} ✓`);return}
+ if(a==='undo'){const r=S.rounds.filter(r=>r.set===sid);if(!r.length)return;const last=r[r.length-1];ask(`ยกเลิกรอบล่าสุดของชุดที่ ${SN(sid)} (${hm(last.tm)} น.)?`,()=>send({op:'undo',set:sid,rid:last.id,log:`ยกเลิกรอบล่าสุดของชุดที่ ${SN(sid)}`},'ยกเลิกแล้ว'));return}
+ if(a==='abs'){pid=+pid;const k=(S.absent[sid]||[]).includes(pid);send({op:'abs',set:sid,pid,log:`${P[pid].n} (ชุดที่ ${SN(sid)}) ${k?'กลับมาแล้ว':'ขาด'}`});return}
+ if(a==='unsub'){const p=isNaN(+pid)?pid:+pid;send({op:'unsub',set:sid,pid:p,log:`เอา ${pname(p)} ออกจากคนแทนชุดที่ ${SN(sid)}`});return}
+ if(a==='dutyreset'){send({op:'dutyreset',set:sid,log:`ชุดที่ ${SN(sid)} กลับเข้าคิว`},`ชุดที่ ${SN(sid)} กลับเข้าคิวแล้ว`);return}
  if(a==='resetall'){send({op:'dutyresetall',set:'',log:'ทุกชุดกลับเข้าคิว'},'ทุกชุดกลับเข้าคิวแล้ว');return}
  if(a==='reset'){ask('ล้างบันทึกทั้งหมด? (รอบ การขาด คนแทน คำสั่งเวร และบันทึก) — ควรกดสำรองข้อมูลไว้ก่อน',()=>send({op:'reset',set:'',log:'ล้างข้อมูลทั้งหมด'},'ล้างข้อมูลแล้ว'));return}
 }
 function summaryText(){
  const t=now(),fa=fairness(),Q=queue();
  const v=view4();let s=`ภารกิจ 4 ณ ${hm(t)} น.\nเดินรวม ${fa.tot} รอบ\nกำลังปฏิบัติ: ${v.on.map(x=>x.id).join(', ')||'-'}\nเตรียมตัว: ${v.prep.map(x=>x.s.id).join(', ')||'-'}\nคิว: ${v.queue.map(x=>x.id).join(' > ')||'-'}\n`;
- s+=SETS.map(x=>`${x.id}: ${setRounds(x.id)} รอบ · มา ${present(x).length}/10${(S.absent[x.id]||[]).length?' (ขาด '+S.absent[x.id].length+')':''}${isRest(x)?' · พัก':''}`).join('\n');
+ s+=SETS.map(x=>`ชุดที่ ${SN(x.id)}: ${setRounds(x.id)} รอบ · มา ${present(x).length}/10${(S.absent[x.id]||[]).length?' (ขาด '+S.absent[x.id].length+')':''}${isRest(x)?' · พัก':''}`).join('\n');
  const lp=lowPeople();if(lp.length)s+=`\nร่วมเดินน้อย: ${lp.map(x=>P[x.pid].n+' '+x.pr+'/'+x.sr).join(', ')}`;return s;
 }
 function copySummary(){const s=summaryText();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('คัดลอกแล้ว — วางในไลน์ได้เลย')).catch(()=>{const ta=$('m4sum');ta.hidden=false;ta.value=s;ta.rows=14;ta.select();toast('กดค้างที่ข้อความเพื่อคัดลอก')})}
@@ -2859,9 +2874,9 @@ function repHTML(){
  const absN=Object.values(S.absent).reduce((a,b)=>a+b.length,0),subN=Object.values(S.subs).reduce((a,b)=>a+b.length,0);
  const swaps=ev.filter(e=>/^สลับ|สั่งชุด .* พัก|เรียกชุด/.test(e.t)).length;
  const rows=SETS.map((s,i)=>{const rs=S.rounds.filter(x=>x.set===s.id),ab=S.absent[s.id]||[],sb=S.subs[s.id]||[];
-  return `<tr><td><b>${s.id}</b></td><td class="n"><b>${r[i]}</b></td><td>${rs.length?hm(rs[0].tm)+'–'+hm(rs[rs.length-1].tm):'–'}</td><td>${ab.length?ab.map(p=>esc(P[p].n)).join(', '):'–'}</td><td>${sb.length?sb.map(p=>esc(pname(p))).join(', '):'–'}</td></tr>`}).join('');
- const bars=SETS.map((s,i)=>`<div class="rb"><span>${s.id}</span><i style="width:${r[i]/mx*100}%"></i><b>${r[i]}</b></div>`).join('');
- const ppl=SETS.map(s=>{const sr=setRounds(s.id);return `<tr class="grp"><td colspan="4">ชุด ${s.id} · ชุดเดิน ${sr} รอบ</td></tr>`+s.m.map(pid=>{const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length,all=personRounds(pid),help=all-own,ab=(S.absent[s.id]||[]).includes(pid),low=sr>=2&&own/sr<0.6;
+  return `<tr><td><b>${SN(s.id)}</b></td><td class="n"><b>${r[i]}</b></td><td>${rs.length?hm(rs[0].tm)+'–'+hm(rs[rs.length-1].tm):'–'}</td><td>${ab.length?ab.map(p=>esc(P[p].n)).join(', '):'–'}</td><td>${sb.length?sb.map(p=>esc(pname(p))).join(', '):'–'}</td></tr>`}).join('');
+ const bars=SETS.map((s,i)=>`<div class="rb"><span>${SN(s.id)}</span><i style="width:${r[i]/mx*100}%"></i><b>${r[i]}</b></div>`).join('');
+ const ppl=SETS.map(s=>{const sr=setRounds(s.id);return `<tr class="grp"><td colspan="4">ชุดที่ ${SN(s.id)} · ชุดเดิน ${sr} รอบ</td></tr>`+s.m.map(pid=>{const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length,all=personRounds(pid),help=all-own,ab=(S.absent[s.id]||[]).includes(pid),low=sr>=2&&own/sr<0.6;
   const per=((S.absT||{})[s.id+'|'+pid]||[]).map(([a,b])=>hm(a)+'–'+(b==null?'?':hm(b))).join(', ');
   return `<tr class="${low?'low':''}"><td>${esc(P[pid].n)}</td><td>${esc(P[pid].u)}</td><td class="n">${own}/${sr}${help?` <small>(+ช่วยชุดอื่น ${help})</small>`:''}</td><td>${ab?'ขาด/ไม่อยู่':''}${per?(ab?' · ':'')+'ขาดช่วง '+per:''}${low?' · ร่วมเดินน้อย':''}</td></tr>`}).join('')}).join('');
  const extra=S.extra.length?`<p>คนนอกรายชื่อที่มาช่วย: ${S.extra.map(x=>esc(x.n)+' ('+personRounds(x.id)+' รอบ)').join(', ')}</p>`:'';
@@ -2904,11 +2919,11 @@ async function snap(el,name){
 function csvOut(){
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[];
  L.push(['สรุปรายชุด'],['ชุด','รอบ','ขาด','คนแทน']);
- for(const s of SETS)L.push([s.id,setRounds(s.id),(S.absent[s.id]||[]).map(p=>P[p].n).join(' / '),(S.subs[s.id]||[]).map(pname).join(' / ')]);
+ for(const s of SETS)L.push(['ชุดที่ '+SN(s.id),setRounds(s.id),(S.absent[s.id]||[]).map(p=>P[p].n).join(' / '),(S.subs[s.id]||[]).map(pname).join(' / ')]);
  L.push([],['รอบที่เดิน'],['เวลา','ชุด','จำนวนคน','รายชื่อ']);
  for(const r of S.rounds)L.push([hm(r.tm),r.set,r.n,(r.ppl||[]).map(pname).join(' / ')]);
  L.push([],['รายบุคคล'],['ชุด','ชื่อ','หน่วยงาน','ร่วมเดิน (รอบของชุดตัวเอง)','รอบของชุด','ช่วยชุดอื่น','ขาด']);
- for(const s of SETS){const sr=setRounds(s.id);for(const pid of s.m){const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length;L.push([s.id,P[pid].n,P[pid].u,own,sr,personRounds(pid)-own,(S.absent[s.id]||[]).includes(pid)?'ขาด':''])}}
+ for(const s of SETS){const sr=setRounds(s.id);for(const pid of s.m){const own=S.rounds.filter(x=>x.set===s.id&&(x.ppl||[]).includes(pid)).length;L.push(['ชุดที่ '+SN(s.id),P[pid].n,P[pid].u,own,sr,personRounds(pid)-own,(S.absent[s.id]||[]).includes(pid)?'ขาด':''])}}
  L.push([],['บันทึกเหตุการณ์'],['เวลา','รายการ']);
  for(const e of repEvents())L.push([hm(e.tm),e.t]);
  const b=new Blob(['﻿'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
@@ -2919,6 +2934,7 @@ function csvOut(){
 function renderBody(){$('m4clk').textContent=hm(now());if(view==='w')renderWorker();else renderCtl()}
 const root=$('m4p');
 root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&root.contains(b))act(b.dataset.act,b.dataset.s,b.dataset.p)});
+root.addEventListener('change',e=>{const el=e.target.closest('select[data-st]');if(el)act('st',el.dataset.st,el.value)});
 root.addEventListener('change',e=>{if(e.target.id==='m4file'&&e.target.files[0])importFile(e.target.files[0])});
 $('m4dlg').addEventListener('click',e=>{if(e.target.id==='m4dlg')closeDlg()});
 const setView=v=>{view=v;root.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$('m4w').style.display=v==='w'?'':'none';$('m4c').style.display=v==='c'?'':'none';renderBody()};
